@@ -1039,24 +1039,29 @@ footer .wa-foot{color:inherit}
     <nav class="tabs" id="mainNav" aria-label="أقسام المنصة">
       <a href="#home" data-v="home">🏠 الرئيسية</a>
       <div class="dd" data-group="learn">
-        <button type="button" class="dd-btn" aria-expanded="false">📚 الصفوف والدروس <span class="car">▾</span></button>
+        <button type="button" class="dd-btn" aria-expanded="false">📚 التعليم والتعلّم <span class="car">▾</span></button>
         <div class="dd-menu">
           <a href="#grade-1" data-v="grade"><b>الصفوف 1–12</b><small>الخطة والدروس وتجارب كل صف</small></a>
+          <a href="#practices" data-v="practices"><b>الممارسات التدريسية</b><small>تجارب الزملاء والزميلات من الميدان</small></a>
           <a href="#ld" data-v="ld"><b>صعوبات التعلم</b><small>الرصد والاستراتيجيات وخطط الدعم</small></a>
-          <a href="#prep" data-v="prep"><b>حضّر درسك</b><small>الأهداف من الدليل، والتمايز، والاستراتيجيات، وإدارة الصف</small></a>
           <a href="#assess" data-v="assess"><b>أدوات التقويم المستمر</b><small>المعايير وحاسبة الدرجات وفق الوثيقة</small></a>
-          <a href="#tools" data-v="tools"><b>أدوات وورش</b><small>ورش، أدلة، كتب تفاعلية</small></a>
-          <a href="#bulletins" data-v="bulletins"><b>نشرات تربوية</b><small>النشرات التوجيهية والومضات الإشرافية</small></a>
-          <a href="#resources" data-v="resources"><b>مرجعيات</b><small>النشرة التوجيهية ووثيقة التقويم والتقويم الدراسي</small></a>
+          <a href="#prep" data-v="prep"><b>حضّر درسك</b><small>الأهداف من الدليل، والتمايز، والاستراتيجيات، وإدارة الصف</small></a>
         </div>
       </div>
       <div class="dd" data-group="community">
         <button type="button" class="dd-btn" aria-expanded="false">💬 المجتمع <span class="car">▾</span></button>
         <div class="dd-menu">
-          <a href="#practices" data-v="practices"><b>تجارب الميدان</b><small>ممارسات الزملاء ونماذج المشرفة</small></a>
           <a href="#discuss" data-v="discuss"><b>غرفة النقاش</b><small>آلية سير الدروس وتبادل الخبرة</small></a>
-          <a href="#needs" data-v="needs"><b>الاحتياجات التدريبية</b><small>سجّل/ي ما تحتاجه من تدريب</small></a>
           <a href="#ideas" data-v="needs"><b>مقترحات تطوير المنصة</b><small>اقترح/ي فكرة وأيّد/ي أفكار الزملاء</small></a>
+          <a href="#needs" data-v="needs"><b>الاحتياجات التدريبية</b><small>سجّل/ي ما تحتاجه من تدريب</small></a>
+        </div>
+      </div>
+      <div class="dd" data-group="res">
+        <button type="button" class="dd-btn" aria-expanded="false">🧰 الموارد <span class="car">▾</span></button>
+        <div class="dd-menu">
+          <a href="#tools" data-v="tools"><b>أدوات وورش</b><small>ورش، أدلة، كتب تفاعلية</small></a>
+          <a href="#bulletins" data-v="bulletins"><b>نشرات تربوية</b><small>النشرات التوجيهية والومضات الإشرافية</small></a>
+          <a href="#resources" data-v="resources"><b>مرجعيات</b><small>النشرة التوجيهية ووثيقة التقويم</small></a>
         </div>
       </div>
       <a href="basma.html" class="basma-link"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg> بصمة أثر</a>
@@ -3227,7 +3232,7 @@ buildStatic();route();renderAll();
 <script>
 (function(){
   var nav=document.getElementById("mainNav"),burger=document.querySelector(".burger");
-  var GROUPS={assess:["الصفوف والدروس"],bulletins:["الصفوف والدروس"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
+  var GROUPS={assess:["التعليم والتعلّم"],bulletins:["الموارد"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
   function closeAll(ex){document.querySelectorAll(".dd.open").forEach(function(x){if(x!==ex){x.classList.remove("open");x.querySelector(".dd-btn").setAttribute("aria-expanded","false");}});}
   document.querySelectorAll(".dd-btn").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var dd=b.parentNode,o=!dd.classList.contains("open");closeAll(dd);dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});
   document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeAll();});
@@ -3312,8 +3317,8 @@ buildStatic();route();renderAll();
  // منتقي المظهر في «مظاهر أثر» أسفل الصفحة.
  const openSearch=()=>document.querySelector('.me button[aria-label="البحث في المنصة"]')?.click();document.getElementById('homeSearch')?.addEventListener('click',openSearch);
  // Header labels stay compact; 3D artwork carries the section identity in cards.
- document.querySelectorAll('#mainNav > a,#mainNav .dd-btn').forEach(node=>{for(const text of node.childNodes){if(text.nodeType===Node.TEXT_NODE)text.textContent=text.textContent.replace(/^[\s🏠📚💬⭐]+/u,'');}});
- const more=document.createElement('a');more.href='#tools';more.textContent='الأدوات والموارد';more.dataset.v='tools';document.querySelector('#mainNav > .star')?.before(more);
+ document.querySelectorAll('#mainNav > a,#mainNav .dd-btn').forEach(node=>{for(const text of node.childNodes){if(text.nodeType===Node.TEXT_NODE)text.textContent=text.textContent.replace(/^[\s🏠📚💬⭐🧰]+/u,'');}});
+
  let stage='all';const grid=document.getElementById('gradeTiles');
  const stageNames={first:'الحلقة الأولى',second:'الحلقة الثانية',post:'ما بعد الأساسي'};
  const gradeIcons={1:'hardware',2:'graphics',3:'digitalfiles',4:'graphics',5:'digitalfiles',6:'data',7:'ai',8:'code',9:'data',10:'code',11:'digitalfiles',12:'ai'};
