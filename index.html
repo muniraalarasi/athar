@@ -963,6 +963,26 @@ nav.tabs>a.basma-link{font-weight:700}
 [data-mode="dark"] :is(.pp-ideas,.kitc.prepc){background:var(--soft)}
 [data-mode="dark"] .pp-diff .dsup,[data-mode="dark"] .pp-diff .dcore,[data-mode="dark"] .pp-diff .dext,[data-mode="dark"] .pp-mgmt .mg{background:var(--soft)}
 </style>
+<style>
+/* ===== نشرات تربوية + مجموعة واتساب (من نسخة أ. منيرة، بألوان المظهر) ===== */
+.bul-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bul{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.bul-cv{border:0;padding:0;background:var(--soft);cursor:pointer;height:230px;overflow:hidden;display:block;width:100%}
+.bul-cv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.bul:hover .bul-cv img{transform:scale(1.03)}
+.bul .bd{padding:12px 14px;flex:1}.bul .bd h3{margin:6px 0 4px;font-size:16px}
+.bul .ft{display:flex;gap:6px;padding:0 14px 14px}
+.wa-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border-inline-start:5px solid #1fa855;background:linear-gradient(90deg,color-mix(in srgb,#1fa855 9%,var(--paper)),var(--paper) 70%)}
+.wa-card .wa-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#1fa855;color:#fff;flex:none}
+.wa-card .wa-ic svg{width:30px;height:30px}
+.wa-card .wa-tx{flex:1;min-width:220px}.wa-card .wa-tx b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}.wa-card .wa-tx small{color:var(--muted)}
+.wa-acts{display:flex;gap:8px;flex:none;flex-wrap:wrap}
+.btn.wa-btn{background:#1fa855;color:#fff;border-color:#1fa855}.btn.wa-btn:hover{filter:brightness(1.07);color:#fff}
+.sup-bul-link{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-top:6px;text-decoration:none;color:var(--ink)}
+.sup-bul-link b{font-family:var(--display);color:var(--teal);font-size:17px}.sup-bul-link small{display:block;color:var(--muted)}
+footer .wa-foot{color:inherit}
+#waJoin .wa-card{border:0;border-inline-start:5px solid #1fa855;box-shadow:none;border-radius:14px}
+</style>
 </head>
 <body>
 
@@ -986,6 +1006,7 @@ nav.tabs>a.basma-link{font-weight:700}
           <a href="#prep" data-v="prep"><b>حضّر درسك</b><small>الأهداف من الدليل، والتمايز، والاستراتيجيات، وإدارة الصف</small></a>
           <a href="#assess" data-v="assess"><b>أدوات التقويم المستمر</b><small>المعايير وحاسبة الدرجات وفق الوثيقة</small></a>
           <a href="#tools" data-v="tools"><b>أدوات وورش</b><small>ورش، أدلة، كتب تفاعلية</small></a>
+          <a href="#bulletins" data-v="bulletins"><b>نشرات تربوية</b><small>النشرات التوجيهية والومضات الإشرافية</small></a>
           <a href="#resources" data-v="resources"><b>مرجعيات</b><small>النشرة التوجيهية ووثيقة التقويم والتقويم الدراسي</small></a>
         </div>
       </div>
@@ -1061,7 +1082,7 @@ nav.tabs>a.basma-link{font-weight:700}
     </div>
 
     <div class="sec sup-strip">
-      <div class="sec-h"><div><span class="section-kicker">نرتقي بالممارسة معًا</span><h2>ومضات من ركن الإشراف</h2><p>أحدث الومضات الإشرافية ومبادرات مشرفات تقنية المعلومات</p></div><a class="btn s" href="#supervisor">استكشف الركن</a></div>
+      <div class="sec-h"><div><span class="section-kicker">نرتقي بالممارسة معًا</span><h2>ومضات من ركن الإشراف</h2><p>أحدث الومضات الإشرافية ومبادرات مشرفات تقنية المعلومات</p></div><span class="actions" style="margin:0"><a class="btn s" href="#bulletins">📰 النشرات التربوية</a><a class="btn s" href="#supervisor">استكشف الركن</a></span></div>
       <div class="sup-cols">
         <div><h3 class="mini-h">ومضات إشرافية</h3><div class="flashes" id="homeFlashes"></div></div>
         <div><h3 class="mini-h">مبادرات المشرفات</h3><div class="inits" id="homeInits"></div></div>
@@ -1092,6 +1113,12 @@ nav.tabs>a.basma-link{font-weight:700}
       <div class="card kpi"><span class="v num" id="k-rooms">0</span><span class="l">نقاشًا حول الدروس</span></div>
       <div class="card kpi"><span class="v num" id="k-schools">0</span><span class="l">مدرسة مشاركة</span></div>
       <div class="card kpi"><span class="v num" id="k-visitors">0</span><span class="l">زائرًا للمنصة</span></div>
+    </div>
+
+    <div class="sec" id="waJoin">
+      <div class="card wa-card"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 19.6L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></span>
+        <div class="wa-tx"><b>انضم/ي إلى مجموعة المنصة على واتساب</b><small>«منصة أثر التعليمية (معلمي تقنية المعلومات)» للتواصل والإعلانات</small></div>
+        <span class="wa-acts"><a class="btn wa-btn" href="https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s" target="_blank" rel="noopener noreferrer">انضمام</a><button class="btn" type="button" id="waQrBtn">رمز QR</button></span></div>
     </div>
 
     <div class="sec" id="importantLinks" style="margin-bottom:28px">
@@ -1252,6 +1279,7 @@ nav.tabs>a.basma-link{font-weight:700}
       <a class="btn" href="https://youtube.com/@mm_53" target="_blank" rel="noopener noreferrer">قناة معين على يوتيوب</a>
     </div>
     <div class="chips sup-jump" role="navigation" aria-label="أقسام ركن الإشراف">
+      <a class="chip" href="#bulletins" style="text-decoration:none">📰 النشرات التوجيهية</a>
       <button class="chip" type="button" data-scroll="supModels">🎬 نماذج تطبيقية</button>
       <button class="chip" type="button" data-scroll="supFlashes">🖼️ ومضات إشرافية</button>
       <button class="chip" type="button" data-scroll="supLd">🤝 ومضات صعوبات التعلم</button>
@@ -1261,6 +1289,15 @@ nav.tabs>a.basma-link{font-weight:700}
     <div class="sec" id="supFlashes"><div class="sec-h"><div><h2>ومضات إشرافية</h2><p>ممارسات تدريسية داخل مختبر الحاسوب · اضغط/ي على الومضة لتكبيرها أو تنزيلها</p></div></div><div class="flashes" id="flashes"></div></div>
     <div class="sec" id="supLd"><div class="sec-h"><div><h2>ومضات دعم طلبة صعوبات التعلم</h2><p>سلسلة من ست ومضات للموقف الصفي · <a href="#ld">الدخول إلى قسم صعوبات التعلم</a></p></div></div><div class="flashes" id="flashesLd"></div></div>
     <div class="sec" id="supInits"><div class="sec-h"><div><h2>مبادرات مشرفات تقنية المعلومات</h2><p>مبادرات وقنوات وورش تدريبية تخدم المعلم والمعلمة في الموقف الصفي</p></div><button class="btn pri owner-only" type="button" id="addInit">+ إضافة مبادرة</button></div><div class="inits" id="inits"></div></div>
+  </section>
+
+  <!-- BULLETINS -->
+  <section class="view" id="v-bulletins">
+    <div class="sec-h"><div><span class="eyebrow">إعداد مشرفة مادة تقنية المعلومات أ. منيرة الحراصي</span><h2>📰 نشرات تربوية</h2><p>نشرات توجيهية وومضات إشرافية في مكان واحد؛ اضغط/ي للعرض أو التنزيل</p></div></div>
+    <h3 class="mini-h">النشرات التوجيهية</h3>
+    <div class="bul-grid" id="bulGrid"></div>
+    <h3 class="mini-h" style="margin-top:20px">ومضات إشرافية</h3>
+    <div class="flashes" id="flashes"></div>
   </section>
 
   <!-- DISCUSS -->
@@ -1373,7 +1410,7 @@ nav.tabs>a.basma-link{font-weight:700}
   <a href="#supervisor" data-b="supervisor"><span>⭐</span>الإشراف</a>
 </nav>
 
-<section class="community-invite wrap"><span class="icon3d icon-onlinechat" aria-hidden="true"></span><div><span class="section-kicker">معًا تكتمل الفكرة</span><h2>ما تتقنه اليوم، قد يُلهم غيرك غدًا.</h2><p>شارك/ي تجربة أو افتح/ي نقاشًا. لكل مشاركة أثر.</p></div><button type="button" class="btn pri" data-act="new-practice">أضف/أضيفي أثرك</button></section><footer><div class="wrap"><span>«منصة أثر» · مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات</span><span>مالكات المنصة: أ. منيرة الحراصي، مشرفة تقنية المعلومات · أ. عبير اليحمدي، معلمة تقنية المعلومات · أ. نجلاء الزدجالي، معلمة تقنية المعلومات</span></div></footer>
+<section class="community-invite wrap"><span class="icon3d icon-onlinechat" aria-hidden="true"></span><div><span class="section-kicker">معًا تكتمل الفكرة</span><h2>ما تتقنه اليوم، قد يُلهم غيرك غدًا.</h2><p>شارك/ي تجربة أو افتح/ي نقاشًا. لكل مشاركة أثر.</p></div><button type="button" class="btn pri" data-act="new-practice">أضف/أضيفي أثرك</button></section><footer><div class="wrap"><span>«منصة أثر» · مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات</span><span>مالكات المنصة: أ. منيرة الحراصي، مشرفة تقنية المعلومات · أ. عبير اليحمدي، معلمة تقنية المعلومات · أ. نجلاء الزدجالي، معلمة تقنية المعلومات</span><a class="wa-foot" href="https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s" target="_blank" rel="noopener noreferrer">💬 مجموعة المنصة على واتساب</a></div></footer>
 
 <!-- Detail dialog -->
 <dialog id="dDetail" aria-labelledby="dTitle">
@@ -1672,6 +1709,7 @@ function route(){
   else if(["home","tools","practices","ld","supervisor","discuss","needs","resources"].includes(h))v=h;
   else if(h==="initiatives")v="supervisor";
   else if(h==="assess")v="assess";
+  else if(h==="bulletins"){v="bulletins";renderBulletins();}
   else if(h==="prep"){v="home";try{history.replaceState(null,"","#home");}catch(e){}setTimeout(()=>{openPrep(myGrades()[0]||st.curGrade||1,"","");},30);}
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   const tab=v==="room"?"discuss":v;
@@ -1817,7 +1855,7 @@ function renderHome(){
 }
 
 function flashCard(f){const isLd=typeof LD_POSTERS!=="undefined"&&LD_POSTERS.includes(f);const arr=isLd?LD_POSTERS:FLASHES;const n=String(arr.indexOf(f)+1).padStart(2,"0");
-  return el("button",{class:"card flash fx"+(isLd?" fx-ld":""),type:"button","aria-label":"ومضة: "+f.t,onclick:()=>{$("#imgTitle").textContent=f.t;$("#imgBig").src=f.img;$("#imgBig").alt=f.t;const A=$("#imgActs");A.replaceChildren(el("a",{class:"btn s",href:f.hd||f.img,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"),downloads?el("button",{class:"btn s pri",type:"button",onclick:ev=>dlFile(f.hd||f.img,"ومضة-"+f.t.replace(/\s+/g,"-")+".jpg",ev.currentTarget)},"⬇ تنزيل للطباعة"):null);$("#dImg").showModal();}},el("span",{class:"fx-cover"},el("span",{class:"fx-win"},el("img",{src:f.img,alt:"",loading:"lazy"})),el("span",{class:"fx-shine","aria-hidden":"true"}),el("span",{class:"fx-badge",text:isLd?"صعوبات التعلم":"ومضة إشرافية"}),el("span",{class:"fx-num","aria-hidden":"true",text:n}),el("span",{class:"fx-veil"},el("b",{text:f.t}),el("small",{text:"عرض الومضة ←"}))));}
+  return el("button",{class:"card flash fx"+(isLd?" fx-ld":""),type:"button","aria-label":"ومضة: "+f.t,onclick:()=>{$("#imgTitle").textContent=f.t;$("#imgBig").style.maxHeight="";$("#imgBig").style.objectFit="";$("#imgBig").src=f.img;$("#imgBig").alt=f.t;const A=$("#imgActs");A.replaceChildren(el("a",{class:"btn s",href:f.hd||f.img,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"),downloads?el("button",{class:"btn s pri",type:"button",onclick:ev=>dlFile(f.hd||f.img,"ومضة-"+f.t.replace(/\s+/g,"-")+".jpg",ev.currentTarget)},"⬇ تنزيل للطباعة"):null);$("#dImg").showModal();}},el("span",{class:"fx-cover"},el("span",{class:"fx-win"},el("img",{src:f.img,alt:"",loading:"lazy"})),el("span",{class:"fx-shine","aria-hidden":"true"}),el("span",{class:"fx-badge",text:isLd?"صعوبات التعلم":"ومضة إشرافية"}),el("span",{class:"fx-num","aria-hidden":"true",text:n}),el("span",{class:"fx-veil"},el("b",{text:f.t}),el("small",{text:"عرض الومضة ←"}))));}
 
 function initCard(i){
   const link=safeUrl(i.link);const isYT=link&&/youtu/.test(link);
@@ -1915,6 +1953,17 @@ function renderSupervisor(){
   if(!ms.length)M.append(emptyBox(loaded.models?"لا توجد نماذج بعد":"جارٍ التحميل…",""));
   ms.forEach(p=>M.append(pcard(p)));
   const F=$("#flashes");F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));const FL=$("#flashesLd");if(FL){FL.replaceChildren();LD_POSTERS.forEach(f=>FL.append(flashCard(f)));}
+}
+const BULLETINS=[
+  {n:1,t:"مفاتيح صياغة المفردة التعليمية",d:"مستويات التذكر والفهم والتطبيق والاستدلال، وأفعالها الإجرائية، وأمثلة لمفردات امتحانية.",img:"bulletins/nashra-1-cover.jpg",f:"bulletins/nashra-1.png",kind:"صورة"},
+  {n:2,t:"تفعيل مهارات التعلم للمستقبل داخل الحصة الدراسية",d:"أمثلة تطبيقية من دروس تقنية المعلومات ودور المعلم/ة في تنمية مهارات المستقبل.",img:"bulletins/nashra-2-cover-01.jpg",f:"bulletins/nashra-2.pdf",kind:"PDF · 10 صفحات"},
+  {n:3,t:"رحلة في وثيقة التقويم",d:"صياغة أنشطة وأسئلة ترتقي بالتفكير وفق وثيقة التقويم التربوي.",img:"bulletins/nashra-3-cover-01.jpg",f:"bulletins/nashra-3.pdf",kind:"PDF · 13 صفحة"}];
+function renderBulletins(){
+  const G=$("#bulGrid");if(G){G.replaceChildren(...BULLETINS.map(b=>el("div",{class:"card bul"},
+    el("button",{class:"bul-cv",type:"button","aria-label":"عرض "+b.t,onclick:()=>{if(/\.png$/.test(b.f)){$("#imgTitle").textContent="النشرة التوجيهية "+b.n+": "+b.t;$("#imgBig").src=b.f;$("#imgBig").alt=b.t;$("#imgActs").replaceChildren(el("a",{class:"btn s",href:b.f,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"));$("#dImg").showModal();}else window.open(b.f,"_blank","noopener");}},el("img",{src:b.img,alt:"",loading:"lazy"})),
+    el("div",{class:"bd"},el("div",{class:"tagrow"},el("span",{class:"tag v",text:"النشرة التوجيهية "+b.n}),el("span",{class:"tag",text:b.kind})),el("h3",{text:b.t}),el("p",{class:"sm muted",text:b.d})),
+    el("div",{class:"ft"},el("a",{class:"btn s pri",href:b.f,target:"_blank",rel:"noopener"},"📖 عرض"),downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(b.f,"النشرة-التوجيهية-"+b.n+(/\.png$/.test(b.f)?".png":".pdf"),ev.currentTarget)},"⬇ تنزيل"):el("a",{class:"btn s",href:b.f,download:""},"⬇ تنزيل")))));}
+  const F=$("#flashes");if(F){F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));}
 }
 function renderInits(){const I=$("#inits");I.replaceChildren();if(!initiatives.length)I.append(emptyBox(loaded.initiatives?"لا توجد مبادرات بعد":"جارٍ التحميل…",""));initiatives.forEach(i=>I.append(initCard(i)));}
 
@@ -2886,6 +2935,7 @@ function calcPrint(d,cl,totalOf){let A=$("#printArea");if(!A){A=el("div",{id:"pr
   document.body.classList.add("printing");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("printing"),300);},80);}
 
 
+$("#waQrBtn").addEventListener("click",()=>{$("#imgTitle").textContent="مجموعة «منصة أثر» على واتساب";$("#imgBig").src="img/whatsapp-qr.png";$("#imgBig").style.maxHeight="62vh";$("#imgBig").style.objectFit="contain";$("#imgBig").alt="رمز QR للانضمام إلى مجموعة واتساب";$("#imgActs").replaceChildren(el("a",{class:"btn s pri",href:"https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s",target:"_blank",rel:"noopener noreferrer"},"انضمام عبر الرابط"));$("#dImg").showModal();});
 $("#ppSave").addEventListener("click",prepSave);$("#ppPrint").addEventListener("click",prepPrint);$("#ppReset").addEventListener("click",prepReset);
 
 /* ---------- Visitors ---------- */
@@ -3050,7 +3100,7 @@ buildStatic();route();renderAll();
 <script>
 (function(){
   var nav=document.getElementById("mainNav"),burger=document.querySelector(".burger");
-  var GROUPS={assess:["الصفوف والدروس"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
+  var GROUPS={assess:["الصفوف والدروس"],bulletins:["الصفوف والدروس"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
   function closeAll(ex){document.querySelectorAll(".dd.open").forEach(function(x){if(x!==ex){x.classList.remove("open");x.querySelector(".dd-btn").setAttribute("aria-expanded","false");}});}
   document.querySelectorAll(".dd-btn").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var dd=b.parentNode,o=!dd.classList.contains("open");closeAll(dd);dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});
   document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeAll();});
