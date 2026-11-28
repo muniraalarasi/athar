@@ -1038,6 +1038,28 @@ footer .wa-foot{color:inherit}
 #myBadges:not(.open) .bdg-grid{display:none}
 #myBadges:not(.open) .sec-h{margin-bottom:6px}
 </style>
+<style>
+/* ===== اختر صفّك: عرض مختصر — كل حلقة في سطر واحد ===== */
+#homeGrades .grade-filters{display:none!important}
+#homeGrades .bandkey{display:none}
+#gradeTiles .gband{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;margin:0!important;padding:12px 0;border-top:1px dashed var(--line)}
+#gradeTiles .gband:first-child{border-top:0;padding-top:4px}
+#gradeTiles .gband-h{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+#gradeTiles .gband-h:after{display:none}
+#gradeTiles .gband-h b{font-size:16px}
+#gradeTiles .gband-h small{font-size:12px;padding:0 10px}
+#gradeTiles .gband-h .dot{display:none}
+#gradeTiles .gband-h b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:4px;background:var(--bc);margin-inline-end:7px;vertical-align:middle}
+#gradeTiles .gband-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#gradeTiles .gband .gt{column-gap:9px!important;padding:9px 10px!important;border-radius:14px!important}
+#gradeTiles .gband .gt .gn{width:36px!important;height:36px!important;font-size:18px!important;border-radius:10px!important}
+#gradeTiles .gband .gt .gl{font-size:15px!important;white-space:nowrap}
+#gradeTiles .gband .gt .gl:before{content:"الصف ";font-weight:600;font-size:12px;color:var(--muted);display:block;line-height:1.1}
+#gradeTiles .gband .gt .gm{font-size:11.5px!important;white-space:nowrap}
+#gradeTiles .gband .gt .grade-visual,#gradeTiles .gband .gt .grade-band{display:none!important}
+@media (max-width:960px){#gradeTiles .gband{grid-template-columns:1fr;gap:8px}#gradeTiles .gband-h{flex-direction:row;align-items:center}#gradeTiles .gband-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){#gradeTiles .gband-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -1925,7 +1947,7 @@ function renderHome(){
   {const hs=$("#homeSem");if(hs)hs.replaceChildren(semSwitch());const ht=$("#homeSemTxt");if(ht)ht.textContent="خطة الفصل الدراسي "+SEM_N[SEM]+" 2026/2027 ودروسها وتجاربها"+(hasSem(SEM)?"":" (تُضاف قريبًا)");}
   $("#k-schools").textContent=new Set(Object.values(profiles).map(p=>p&&s(p.school).trim()).filter(Boolean)).size;
   const gt=$("#gradeTiles");gt.replaceChildren();
-  for(let g=1;g<=12;g++){const c=ps.filter(p=>n(p.grade)===g).length;const L=allLessonNames(g).length;gt.append(el("a",{class:"gt",href:"#grade-"+g,style:"--band:"+band(g).c},el("span",{class:"gn num",text:String(g)}),el("span",{class:"gl",text:"الصف "+GN[g]}),el("span",{class:"gm",text:L+" درسًا · "+c+" تجربة"})));}
+  for(let g=1;g<=12;g++){const c=ps.filter(p=>n(p.grade)===g).length;const L=allLessonNames(g).length;gt.append(el("a",{class:"gt",href:"#grade-"+g,style:"--band:"+band(g).c},el("span",{class:"gn num",text:String(g)}),el("span",{class:"gl",text:GN[g],title:"الصف "+GN[g]}),el("span",{class:"gm",text:L+" درسًا · "+c+" تجربة"})));}
   const lt=$("#latest");lt.replaceChildren();
   const latest=ps.filter(p=>p.src==="teacher").slice(0,3);
   const show=latest.length?latest:ps.slice(0,3);
@@ -3388,18 +3410,18 @@ buildStatic();route();renderAll();
 /* ١) الهوية: تركوازي وذهبي */
 :root[data-tone]{--c1:#225c78;--c2:#163f52;--c3:#d9a64e;--tone:#225c78;--tone-ink:#163f52;--tone-soft:#e3eff3;--teal:#225c78;--teal-2:#163f52;--teal-soft:#e3eff3;--violet:#225c78;--violet-soft:#e3eff3;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f2cf8a;--gold-ink:#9a6a17;--ink:#16303b;--muted:#5a7380;--page:#eef5f7;--soft:#eaf2f5;--line:#d6e4e9;--fx1:#225c78;--fx2:#d9a64e;--fx3:#5fb0c9}
 /* ٢) زمردي: أخضر هادئ ولمسات كريمية */
-:root[data-tone=sky]{--c1:#2563eb;--c2:#1e3a8a;--c3:#facc15;--tone:#2563eb;--tone-ink:#1e3a8a;--tone-soft:#dbeafe;--teal:#2563eb;--teal-2:#1e3a8a;--teal-soft:#dbeafe;--violet:#2563eb;--violet-soft:#dbeafe;--accent:#facc15;--gold:#facc15;--gold-soft:#fef3c7;--gold-ink:#8a6a00;--ink:#0f1f3d;--muted:#52607a;--page:#eef4ff;--soft:#e8f0ff;--line:#d3e0fb;--fx1:#2563eb;--fx2:#facc15;--fx3:#60a5fa}
-:root[data-tone=green]{--c1:#16a34a;--c2:#0b5d2e;--c3:#facc15;--tone:#16a34a;--tone-ink:#0b5d2e;--tone-soft:#dcfce7;--teal:#16a34a;--teal-2:#0b5d2e;--teal-soft:#dcfce7;--violet:#16a34a;--violet-soft:#dcfce7;--accent:#facc15;--gold:#facc15;--gold-soft:#fef3c7;--gold-ink:#8a6a00;--ink:#0f2a1a;--muted:#4b6b57;--page:#ecfdf3;--soft:#e9f9ef;--line:#cdeedb;--fx1:#16a34a;--fx2:#facc15;--fx3:#4ade80}
-:root[data-tone=orange]{--c1:#ea580c;--c2:#9a3412;--c3:#0ea5e9;--tone:#ea580c;--tone-ink:#9a3412;--tone-soft:#ffedd5;--teal:#ea580c;--teal-2:#9a3412;--teal-soft:#ffedd5;--violet:#ea580c;--violet-soft:#ffedd5;--accent:#0ea5e9;--gold:#0ea5e9;--gold-soft:#e0f2fe;--gold-ink:#0369a1;--ink:#2b1a10;--muted:#7a5a48;--page:#fff4ea;--soft:#fff0e3;--line:#f7dcc6;--fx1:#f97316;--fx2:#fbbf24;--fx3:#fb923c}
-:root[data-tone=purple]{--c1:#7c3aed;--c2:#4c1d95;--c3:#ec4899;--tone:#7c3aed;--tone-ink:#4c1d95;--tone-soft:#ede9fe;--teal:#7c3aed;--teal-2:#4c1d95;--teal-soft:#ede9fe;--violet:#7c3aed;--violet-soft:#ede9fe;--accent:#ec4899;--gold:#ec4899;--gold-soft:#fce7f3;--gold-ink:#be185d;--ink:#24123f;--muted:#6b5a85;--page:#f6f2ff;--soft:#f1ebff;--line:#e2d8fb;--fx1:#7c3aed;--fx2:#f472b6;--fx3:#a78bfa}
+:root[data-tone=sky]{--c1:#2f5d8c;--c2:#1b3a5c;--c3:#d9a64e;--tone:#2f5d8c;--tone-ink:#1b3a5c;--tone-soft:#e3ecf5;--teal:#2f5d8c;--teal-2:#1b3a5c;--teal-soft:#e3ecf5;--violet:#2f5d8c;--violet-soft:#e3ecf5;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#172a3d;--muted:#56677a;--page:#edf2f7;--soft:#eef3f8;--line:#d6e1ec;--fx1:#2f5d8c;--fx2:#d9a64e;--fx3:#7fa7cf}
+:root[data-tone=green]{--c1:#2e7d5b;--c2:#1a4d38;--c3:#d9a64e;--tone:#2e7d5b;--tone-ink:#1a4d38;--tone-soft:#e2f1ea;--teal:#2e7d5b;--teal-2:#1a4d38;--teal-soft:#e2f1ea;--violet:#2e7d5b;--violet-soft:#e2f1ea;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#16302a;--muted:#55706a;--page:#ecf4f0;--soft:#edf5f1;--line:#d3e6dc;--fx1:#2e7d5b;--fx2:#d9a64e;--fx3:#7cc0a0}
+:root[data-tone=orange]{--c1:#b4593b;--c2:#6f3222;--c3:#d9a64e;--tone:#b4593b;--tone-ink:#6f3222;--tone-soft:#f6e6df;--teal:#b4593b;--teal-2:#6f3222;--teal-soft:#f6e6df;--violet:#b4593b;--violet-soft:#f6e6df;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#2e1e19;--muted:#75625b;--page:#f8efea;--soft:#f9f1ed;--line:#ecd9d0;--fx1:#b4593b;--fx2:#d9a64e;--fx3:#e0a08a}
+:root[data-tone=purple]{--c1:#6a4c93;--c2:#3e2a5e;--c3:#d9a64e;--tone:#6a4c93;--tone-ink:#3e2a5e;--tone-soft:#ece6f4;--teal:#6a4c93;--teal-2:#3e2a5e;--teal-soft:#ece6f4;--violet:#6a4c93;--violet-soft:#ece6f4;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#261d36;--muted:#6b6280;--page:#f2eff7;--soft:#f3f0f8;--line:#e0d8ec;--fx1:#6a4c93;--fx2:#d9a64e;--fx3:#a993c9}
 /* ٣) عنابي: عنابي ووردي ترابي */
 /* ٤) ليلي: أزرق ليلي وبرتقالي */
 /* الوضع الليلي لكل مظهر */
 :root[data-mode=dark][data-tone]{--tone:#8cc4d9;--tone-ink:#e4f3f8;--tone-soft:#1d3a47;--teal:#8cc4d9;--teal-2:#b5dcea;--teal-soft:#1d3a47;--violet:#8cc4d9;--violet-soft:#1d3a47;--accent:#e2b866;--gold:#e2b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e6f0f3;--muted:#9fb6be;--page:#0e1c22;--paper:#15262e;--soft:#1b2f38;--line:#2a434e}
-:root[data-mode=dark][data-tone=sky]{--tone:#60a5fa;--tone-ink:#dbeafe;--tone-soft:#16305a;--teal:#60a5fa;--teal-2:#dbeafe;--teal-soft:#16305a;--violet:#60a5fa;--violet-soft:#16305a;--accent:#fde047;--gold:#fde047;--gold-soft:#3a3410;--gold-ink:#fde68a;--ink:#e7eef8;--muted:#a3b4ca;--page:#0b1527;--paper:#112038;--soft:#162a47;--line:#273f63}
-:root[data-mode=dark][data-tone=green]{--tone:#4ade80;--tone-ink:#dcfce7;--tone-soft:#123d24;--teal:#4ade80;--teal-2:#dcfce7;--teal-soft:#123d24;--violet:#4ade80;--violet-soft:#123d24;--accent:#fde047;--gold:#fde047;--gold-soft:#3a3410;--gold-ink:#fde68a;--ink:#e8f8ee;--muted:#9fc3ad;--page:#0b1a11;--paper:#11251a;--soft:#163022;--line:#24452f}
-:root[data-mode=dark][data-tone=orange]{--tone:#fb923c;--tone-ink:#ffedd5;--tone-soft:#44230f;--teal:#fb923c;--teal-2:#ffedd5;--teal-soft:#44230f;--violet:#fb923c;--violet-soft:#44230f;--accent:#38bdf8;--gold:#38bdf8;--gold-soft:#0f2f45;--gold-ink:#7dd3fc;--ink:#fbefe6;--muted:#cdb2a0;--page:#1b120c;--paper:#251912;--soft:#2e2017;--line:#4a3324}
-:root[data-mode=dark][data-tone=purple]{--tone:#a78bfa;--tone-ink:#ede9fe;--tone-soft:#2e1f57;--teal:#a78bfa;--teal-2:#ede9fe;--teal-soft:#2e1f57;--violet:#a78bfa;--violet-soft:#2e1f57;--accent:#f9a8d4;--gold:#f9a8d4;--gold-soft:#4a1d38;--gold-ink:#fbcfe8;--ink:#f1ecff;--muted:#b9add6;--page:#130d22;--paper:#1b1430;--soft:#231a3d;--line:#372a5c}
+:root[data-mode=dark][data-tone=sky]{--tone:#8fb6dd;--tone-ink:#e3ecf5;--tone-soft:#1a2e45;--teal:#8fb6dd;--teal-2:#e3ecf5;--teal-soft:#1a2e45;--violet:#8fb6dd;--violet-soft:#1a2e45;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e6edf5;--muted:#a4b3c4;--page:#0c1622;--paper:#122033;--soft:#172a40;--line:#29405a}
+:root[data-mode=dark][data-tone=green]{--tone:#7fcfa8;--tone-ink:#e2f1ea;--tone-soft:#163a2c;--teal:#7fcfa8;--teal-2:#e2f1ea;--teal-soft:#163a2c;--violet:#7fcfa8;--violet-soft:#163a2c;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e4f1ea;--muted:#a2bdb1;--page:#0b1712;--paper:#11231b;--soft:#163024;--line:#264a3a}
+:root[data-mode=dark][data-tone=orange]{--tone:#e79a7f;--tone-ink:#f6e6df;--tone-soft:#3e2219;--teal:#e79a7f;--teal-2:#f6e6df;--teal-soft:#3e2219;--violet:#e79a7f;--violet-soft:#3e2219;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#f3e6e0;--muted:#c3aba2;--page:#170f0c;--paper:#22160f;--soft:#2c1d15;--line:#4a3227}
+:root[data-mode=dark][data-tone=purple]{--tone:#b9a3dd;--tone-ink:#ece6f4;--tone-soft:#2c2142;--teal:#b9a3dd;--teal-2:#ece6f4;--teal-soft:#2c2142;--violet:#b9a3dd;--violet-soft:#2c2142;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#ece7f4;--muted:#b2a8c4;--page:#110d19;--paper:#1a1427;--soft:#221a33;--line:#3a2f52}
 /* لمسات اللون الثاني تتبع المظهر */
 .section-kicker{color:var(--gold-ink)!important}
 .atelier-hero h2 span:after{background:color-mix(in srgb,var(--gold-soft) 70%,transparent)!important}
@@ -3646,10 +3668,10 @@ body:has(#v-home.on) .me .srch-btn[aria-label="البحث في المنصة"]{di
 
 /* ===== لمسات حيّة: الأيقونات حسب المظهر، ظهور الأقسام، لمعة البطاقات ===== */
 :root[data-tone=iris] .icon3d{filter:hue-rotate(-30deg) saturate(.9)}
-:root[data-tone=sky] .icon3d{filter:hue-rotate(-8deg) saturate(1.3)}
-:root[data-tone=green] .icon3d{filter:hue-rotate(-95deg) saturate(1.15)}
-:root[data-tone=orange] .icon3d{filter:hue-rotate(160deg) saturate(1.3)}
-:root[data-tone=purple] .icon3d{filter:hue-rotate(32deg) saturate(1.15)}
+:root[data-tone=sky] .icon3d{filter:hue-rotate(-12deg) saturate(.9)}
+:root[data-tone=green] .icon3d{filter:hue-rotate(-80deg) saturate(.85)}
+:root[data-tone=orange] .icon3d{filter:hue-rotate(165deg) saturate(.85)}
+:root[data-tone=purple] .icon3d{filter:hue-rotate(40deg) saturate(.8)}
 html.fxr-on .fxr{opacity:0;translate:0 22px}
 html.fxr-on .fxr.fxr-in{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
 html.fx-still .fxr,html.fx-still .fxr.fxr-in{opacity:1!important;translate:none!important;transition:none!important}
@@ -3679,10 +3701,10 @@ html:not([data-mode=dark]) .mast .btn.cta{background:var(--accent)!important;col
 html:not([data-mode=dark]) .mast .owner-tag{color:rgba(255,255,255,.8)}
 /* خلفية الصفحة أوضح لونًا في كل مظهر */
 :root[data-tone=iris]:not([data-mode=dark]){--page:#e6f1f4}
-:root[data-tone=sky]:not([data-mode=dark]){--page:#e8f0ff}
-:root[data-tone=green]:not([data-mode=dark]){--page:#e3f9ec}
-:root[data-tone=orange]:not([data-mode=dark]){--page:#ffeedf}
-:root[data-tone=purple]:not([data-mode=dark]){--page:#f0e9ff}
+:root[data-tone=sky]:not([data-mode=dark]){--page:#e9f0f7}
+:root[data-tone=green]:not([data-mode=dark]){--page:#e8f3ee}
+:root[data-tone=orange]:not([data-mode=dark]){--page:#f7ece6}
+:root[data-tone=purple]:not([data-mode=dark]){--page:#efeaf6}
 
 /* ===================== افتتاح المنصة ===================== */
 html.ls-on,html.ls-on body{overflow:hidden}
@@ -3810,10 +3832,10 @@ html.fx-still .fx-btn .fx-paused{display:inline-block}
  const root=document.documentElement;
  const THEMES=[
   {k:'iris',n:'الهوية',d:'تركوازي وذهبي',c:['#225c78','#d9a64e','#e8f1f4']},
-  {k:'sky',n:'أزرق',d:'أزرق مشرق وأصفر',c:['#2563eb','#facc15','#dbeafe']},
-  {k:'green',n:'أخضر',d:'أخضر حيوي وأصفر',c:['#16a34a','#facc15','#dcfce7']},
-  {k:'orange',n:'برتقالي',d:'برتقالي دافئ وسماوي',c:['#ea580c','#0ea5e9','#ffedd5']},
-  {k:'purple',n:'بنفسجي',d:'بنفسجي ووردي',c:['#7c3aed','#ec4899','#ede9fe']}
+  {k:'sky',n:'أزرق',d:'أزرق كحلي هادئ وذهبي',c:['#2f5d8c','#d9a64e','#e3ecf5']},
+  {k:'green',n:'زمردي',d:'أخضر زمردي وذهبي',c:['#2e7d5b','#d9a64e','#e2f1ea']},
+  {k:'orange',n:'تيراكوتا',d:'طيني دافئ وذهبي',c:['#b4593b','#d9a64e','#f6e6df']},
+  {k:'purple',n:'أرجواني',d:'أرجواني هادئ وذهبي',c:['#6a4c93','#d9a64e','#ece6f4']}
  ];
  const valid=k=>THEMES.some(t=>t.k===k);
  let theme=valid(root.dataset.tone)?root.dataset.tone:'iris';
