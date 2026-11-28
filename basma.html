@@ -384,7 +384,7 @@ function addPoint(sid,r){D.points.push({id:uid(),sid,v:r.v,r:r.t,t:Date.now()});
 
 /* وضع الحصة */
 let CT="pick",timer={left:0,total:0,run:false,h:null},lastGroups=null;
-function openCM(tab){if(tab){CT=tab;document.querySelectorAll("#cmTabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===tab))}const c=cls(D.cur);if(!c||(!studs(c.id).length&&CT!=="timer")){toast("اختاري صفًا فيه طلاب أولًا");return}$("#cmTitle").textContent=c?"وضع الحصة · "+c.name:"وضع الحصة";$("#cm").classList.add("on");document.body.style.overflow="hidden";cmRender()}
+function openCM(tab){if(tab){CT=tab;document.querySelectorAll("#cmTabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===tab))}const c=cls(D.cur);if(CT!=="timer"&&(!c||!studs(c.id).length)){toast("اختاري صفًا فيه طلاب أولًا");return}$("#cmTitle").textContent=c?"وضع الحصة · "+c.name:"وضع الحصة";$("#cm").classList.add("on");document.body.style.overflow="hidden";cmRender()}
 function closeCM(){$("#cm").classList.remove("on");document.body.style.overflow="";render()}
 $("#openCM").onclick=()=>openCM();document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>openCM(b.dataset.tool));$("#cmClose").onclick=closeCM;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cm").classList.contains("on"))closeCM()});
@@ -484,6 +484,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 load();sideBackup&&setTimeout(sideBackup,0);
 $("#today").textContent=new Date().toLocaleDateString("ar-OM",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const h=(location.hash||"").slice(1);go(TITLES[h]?h:"home");
+if(/^(pick|groups|timer)$/.test(h)){try{history.replaceState(null,"","#home")}catch(e){}if(h==="timer"||(cls(D.cur)&&studs(D.cur).length))openCM(h);else{go("classes");toast("أضيفي صفًا وطلابًا أولًا لاستخدام "+(h==="pick"?"القرعة":"المجموعات"))}}
 }
 </script>
 </body>

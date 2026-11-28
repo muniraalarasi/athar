@@ -1023,6 +1023,16 @@ footer .wa-foot{color:inherit}
 [data-mode="dark"] .bdg.on .bdg-ic{background:color-mix(in srgb,var(--bc) 22%,var(--paper))}
 .lbr .nm b .bdg-ics{margin-inline-start:4px}
 </style>
+<style>
+/* ===== قائمة بصمة أثر ===== */
+.basma-dd .dd-menu{min-width:440px;display:none;grid-template-columns:1fr 1fr;gap:2px 6px}
+.basma-dd.open .dd-menu{display:grid}
+@media (hover:hover){.basma-dd:hover .dd-menu{display:grid}}
+.basma-dd .dd-menu .bm-open,.basma-dd .dd-menu .bm-sep{grid-column:1/-1}
+.basma-dd .dd-menu .bm-open{background:var(--teal-soft)}
+.basma-dd .bm-sep{display:block;font-size:12px;font-weight:700;color:var(--muted);padding:8px 12px 2px;border-top:1px solid var(--line);margin-top:4px}
+@media (max-width:760px){.basma-dd .dd-menu{min-width:0;grid-template-columns:1fr}.basma-dd:hover .dd-menu{display:none}.basma-dd.open .dd-menu{display:grid}}
+</style>
 </head>
 <body>
 
@@ -1064,7 +1074,23 @@ footer .wa-foot{color:inherit}
           <a href="#resources" data-v="resources"><b>مرجعيات</b><small>النشرة التوجيهية ووثيقة التقويم</small></a>
         </div>
       </div>
-      <a href="basma.html" class="basma-link"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg> بصمة أثر</a>
+      <div class="dd basma-dd" data-group="basma">
+        <button type="button" class="dd-btn basma-link" aria-expanded="false"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg> بصمة أثر <span class="car">▾</span></button>
+        <div class="dd-menu">
+          <a href="basma.html" class="bm-open"><b>فتح لوحة بصمة أثر</b><small>لوحة المعلم: البيانات محفوظة على جهازك</small></a>
+          <span class="bm-sep">لوحة الصف</span>
+          <a href="basma.html#classes"><b>الصفوف</b><small>إضافة الصفوف وأوصافها</small></a>
+          <a href="basma.html#students"><b>الطلاب</b><small>أسماء الطلاب لكل صف</small></a>
+          <a href="basma.html#att"><b>الحضور</b><small>تحضير الطلاب يوميًا</small></a>
+          <a href="basma.html#points"><b>النقاط</b><small>نقاط التحفيز وأسبابها</small></a>
+          <a href="basma.html#path"><b>مسار الإنجاز</b><small>من مستكشف رقمي إلى صانع الأثر</small></a>
+          <a href="basma.html#sched"><b>جدول الحصص</b><small>حصص الأسبوع وأوقاتها</small></a>
+          <span class="bm-sep">أدوات الحصة</span>
+          <a href="basma.html#pick"><b>القرعة</b><small>اختيار طالب عشوائيًا بعدالة</small></a>
+          <a href="basma.html#groups"><b>المجموعات</b><small>تكوين مجموعات عشوائية</small></a>
+          <a href="basma.html#timer"><b>المؤقت</b><small>مؤقت للنشاط على شاشة العرض</small></a>
+        </div>
+      </div>
       <a href="#supervisor" data-v="supervisor" class="star">⭐ ركن الإشراف</a>
     </nav>
   </div>
@@ -3232,7 +3258,7 @@ buildStatic();route();renderAll();
 <script>
 (function(){
   var nav=document.getElementById("mainNav"),burger=document.querySelector(".burger");
-  var GROUPS={assess:["التعليم والتعلّم"],bulletins:["الموارد"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
+  var GROUPS={basma:["بصمة أثر"],assess:["التعليم والتعلّم"],bulletins:["الموارد"],grade:["التعليم والتعلّم"],practices:["التعليم والتعلّم"],ld:["التعليم والتعلّم"],discuss:["المجتمع"],room:["المجتمع","غرفة النقاش","#discuss"],needs:["المجتمع"],tools:["الموارد"],resources:["الموارد"],supervisor:[]};
   function closeAll(ex){document.querySelectorAll(".dd.open").forEach(function(x){if(x!==ex){x.classList.remove("open");x.querySelector(".dd-btn").setAttribute("aria-expanded","false");}});}
   document.querySelectorAll(".dd-btn").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var dd=b.parentNode,o=!dd.classList.contains("open");closeAll(dd);dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});
   document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeAll();});
