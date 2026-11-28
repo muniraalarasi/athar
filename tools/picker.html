@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختيار الأسماء | منصة أثر</title>
+<style>
+:root{--teal:#0e7c78;--ink:#16302f;--soft:#f3f8f7;--gold:#c07a12}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:linear-gradient(160deg,#f3fbf9,#fff8ec);color:var(--ink);min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:18px;display:grid;grid-template-columns:300px 1fr;gap:16px}
+h1{grid-column:1/-1;margin:4px 0;font-size:24px;color:var(--teal)}
+.card{background:#fff;border:1px solid #dfe9e7;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+textarea{width:100%;min-height:260px;border:1px solid #cfdedb;border-radius:12px;padding:10px;font:inherit;font-size:15px}
+label{display:flex;gap:6px;align-items:center;font-size:14px;margin:8px 0}
+button{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#e7f2f0;color:var(--teal);font-weight:700}
+button.pri{background:var(--teal);color:#fff;font-size:20px;padding:14px 26px}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:420px}
+.name{font-size:clamp(40px,8vw,84px);font-weight:800;text-align:center;min-height:1.3em;color:var(--ink)}
+.name.win{color:var(--gold);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.done{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.done span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px}
+.muted{color:#6a7c7a;font-size:13px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎯 اختيار الأسماء العشوائي</h1>
+  <div class="card">
+    <b>أسماء الطلبة</b>
+    <p class="muted">اسم في كل سطر (يمكن اللصق من Excel). تُحفظ على هذا الجهاز.</p>
+    <textarea id="list" placeholder="أحمد&#10;مريم&#10;سالم"></textarea>
+    <label><input type="checkbox" id="norep" checked> عدم تكرار الاسم حتى يُختار الجميع</label>
+    <button type="button" id="reset">↺ بدء جولة جديدة</button>
+  </div>
+  <div class="card stage">
+    <div class="name" id="name" aria-live="polite">جاهز/ة؟</div>
+    <button class="pri" type="button" id="go">🎲 اختر اسمًا</button>
+    <div class="muted" id="left"></div>
+    <div class="done" id="done"></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let used=[];
+const K="athar-picker";try{const d=JSON.parse(localStorage.getItem(K)||"{}");$("#list").value=d.list||"";used=d.used||[];}catch(e){}
+const names=()=>$("#list").value.split(/\r?\n/).map(x=>x.replace(/\t.*/,"").trim()).filter(Boolean);
+function save(){try{localStorage.setItem(K,JSON.stringify({list:$("#list").value,used}));}catch(e){}}
+function show(){const all=names();used=used.filter(x=>all.includes(x));$("#left").textContent=all.length?("المتبقي في الجولة: "+(all.length-used.length)+" من "+all.length):"أضف/أضيفي الأسماء أولًا";
+  $("#done").replaceChildren(...used.map(x=>{const s=document.createElement("span");s.textContent=x;return s;}));}
+$("#list").addEventListener("input",()=>{save();show();});
+$("#reset").addEventListener("click",()=>{used=[];save();show();$("#name").textContent="جولة جديدة!";});
+$("#go").addEventListener("click",()=>{const all=names();if(!all.length){$("#name").textContent="أضف الأسماء";return;}
+  let pool=$("#norep").checked?all.filter(x=>!used.includes(x)):all;if(!pool.length){used=[];pool=all;}
+  const N=$("#name");N.classList.remove("win");let i=0;const t=setInterval(()=>{N.textContent=all[Math.floor(Math.random()*all.length)];if(++i>16){clearInterval(t);
+    const w=pool[Math.floor(Math.random()*pool.length)];N.textContent=w;N.classList.add("win");if($("#norep").checked)used.push(w);save();show();}},70);});
+show();
+</script>
+</body>
+</html>
