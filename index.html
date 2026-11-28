@@ -1033,6 +1033,11 @@ footer .wa-foot{color:inherit}
 .basma-dd .bm-sep{display:block;font-size:12px;font-weight:700;color:var(--muted);padding:8px 12px 2px;border-top:1px solid var(--line);margin-top:4px}
 @media (max-width:760px){.basma-dd .dd-menu{min-width:0;grid-template-columns:1fr}.basma-dd:hover .dd-menu{display:none}.basma-dd.open .dd-menu{display:grid}}
 </style>
+<style>
+/* ===== ترتيب الرئيسية: الشارات مطوية افتراضيًا ===== */
+#myBadges:not(.open) .bdg-grid{display:none}
+#myBadges:not(.open) .sec-h{margin-bottom:6px}
+</style>
 </head>
 <body>
 
@@ -1136,6 +1141,11 @@ footer .wa-foot{color:inherit}
     </div>
 
     <div class="sec">
+      <div class="sec-h"><div><span class="section-kicker">من حصة إلى حصة</span><h2>تجارب تُلهم الميدان</h2><p>ممارسات نفّذها الزملاء والزميلات داخل المختبر</p></div><a class="btn s" href="#practices">عرض التجارب</a></div>
+      <div class="grid" id="latest"></div>
+    </div>
+
+    <div class="sec">
       <div class="sec-h"><div><span class="section-kicker">لحصة أكثر تفاعلًا</span><h2>حقيبتك التعليمية</h2><p>أدوات للموقف الصفي، وورش وأدلة، وإبداعات الزملاء</p></div><a class="btn s" href="#tools">عرض الموارد</a></div>
       <div class="seg" role="tablist" aria-label="نوع المورد">
         <button type="button" role="tab" aria-selected="true" data-pane="paneTools"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg> بصمة أثر</button>
@@ -1145,11 +1155,6 @@ footer .wa-foot{color:inherit}
       <div class="pane" id="paneTools"><a class="card basma-promo" href="basma.html"><span class="bp-ico" aria-hidden="true"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg></span><span class="bp-txt"><b>بصمة أثر · لوحة المعلم</b><span>أدِر/ي صفوفك داخل الحصة: الطلاب والحضور، ونقاط التحفيز ومسار الإنجاز، والقرعة والمجموعات والمؤقت. البيانات تُحفظ على جهازك.</span><span class="bp-tags"><i>الصفوف والطلاب</i><i>الحضور</i><i>نقاط التحفيز</i><i>مسار الإنجاز</i><i>القرعة</i><i>المجموعات</i><i>المؤقت</i></span></span><span class="btn pri">افتح/ي بصمة أثر ←</span></a><div class="tools" id="homeTools" hidden></div></div>
       <div class="pane" id="paneWork" hidden><div class="inits" id="homeWorkshops"></div></div>
       <div class="pane" id="paneShow" hidden><div class="actions owner-only" style="margin:0 0 10px"><button class="btn s" type="button" data-act="new-show">+ إضافة منصة أو مورد</button></div><div class="inits" id="homeShow"></div></div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-h"><div><span class="section-kicker">من حصة إلى حصة</span><h2>تجارب تُلهم الميدان</h2><p>ممارسات نفّذها الزملاء والزميلات داخل المختبر</p></div><a class="btn s" href="#practices">عرض التجارب</a></div>
-      <div class="grid" id="latest"></div>
     </div>
 
     <div class="sec sup-strip">
@@ -1180,21 +1185,13 @@ footer .wa-foot{color:inherit}
 
     <div class="sec" id="myBadges"></div>
 
-    <div class="kpis kstrip" style="margin-top:34px">
-      <div class="card kpi"><span class="v num" id="k-teachers">0</span><span class="l">عضوًا مشاركًا</span></div>
-      <div class="card kpi"><span class="v num" id="k-practices">0</span><span class="l">تجربة وممارسة منشورة</span></div>
-      <div class="card kpi"><span class="v num" id="k-rooms">0</span><span class="l">نقاشًا حول الدروس</span></div>
-      <div class="card kpi"><span class="v num" id="k-schools">0</span><span class="l">مدرسة مشاركة</span></div>
-      <div class="card kpi"><span class="v num" id="k-visitors">0</span><span class="l">زائرًا للمنصة</span></div>
-    </div>
-
     <div class="sec" id="waJoin">
       <div class="card wa-card"><span class="wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 19.6L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></span>
         <div class="wa-tx"><b>انضم/ي إلى مجموعة المنصة على واتساب</b><small>«منصة أثر التعليمية (معلمي تقنية المعلومات)» للتواصل والإعلانات</small></div>
         <span class="wa-acts"><a class="btn wa-btn" href="https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s" target="_blank" rel="noopener noreferrer">انضمام</a><button class="btn" type="button" id="waQrBtn">رمز QR</button></span></div>
     </div>
 
-    <div class="sec" id="importantLinks" style="margin-bottom:28px">
+    <div class="sec" id="importantLinks" style="margin-bottom:18px">
       <div class="sec-h"><div><h2>روابط مهمة</h2><p>منصات وأنظمة نحتاجها يوميًا في عملنا</p></div></div>
       <div class="qlinks">
         <a class="card qlink" href="https://lms.moe.gov.om/" target="_blank" rel="noopener"><span class="ql"><img src="data:image/webp;base64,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" alt="شعار منصة نور" loading="lazy"></span><span><b>منصة نور</b><small>المحتوى الرقمي والدروس</small></span><span class="go">فتح الرابط ↖</span></a>
@@ -1204,6 +1201,15 @@ footer .wa-foot{color:inherit}
         <a class="card qlink" href="https://pext-hrss.mol.gov.om/OA_HTML/AppsLocalLogin.jsp" target="_blank" rel="noopener"><span class="ql"><img src="data:image/webp;base64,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" alt="شعار مورد" loading="lazy"></span><span><b>مورد</b><small>نظام الموارد البشرية</small></span><span class="go">فتح الرابط ↖</span></a>
       </div>
     </div>
+    <h3 class="mini-h" style="margin-top:4px">المنصة بالأرقام</h3>
+    <div class="kpis kstrip" id="homeStats" style="margin:8px 0 34px">
+      <div class="card kpi"><span class="v num" id="k-teachers">0</span><span class="l">عضوًا مشاركًا</span></div>
+      <div class="card kpi"><span class="v num" id="k-practices">0</span><span class="l">تجربة وممارسة منشورة</span></div>
+      <div class="card kpi"><span class="v num" id="k-rooms">0</span><span class="l">نقاشًا حول الدروس</span></div>
+      <div class="card kpi"><span class="v num" id="k-schools">0</span><span class="l">مدرسة مشاركة</span></div>
+      <div class="card kpi"><span class="v num" id="k-visitors">0</span><span class="l">زائرًا للمنصة</span></div>
+    </div>
+
   </section>
 
   <!-- GRADE -->
@@ -3045,6 +3051,8 @@ function renderMyBadges(){
   const head=el("div",{class:"sec-h"},el("div",null,el("h2",{text:"🏅 شاراتي"}),el("p",{text:"شارات تقدير تُمنح تلقائيًا كلما شاركت تجاربك وأسهمت في النقاش، ولكل شارة شهادة قابلة للطباعة"})),
     el("button",{class:"btn s",type:"button",onclick:openBadgeBoard},"👥 شارات المجتمع"));
   B.append(head);
+  {const open=B.classList.contains("open");const tg=el("button",{class:"btn s",type:"button","aria-expanded":String(open),onclick:()=>{const o=B.classList.toggle("open");tg.setAttribute("aria-expanded",String(o));tg.textContent=o?"إخفاء الشارات ▴":"عرض كل الشارات ▾";}},open?"إخفاء الشارات ▴":"عرض كل الشارات ▾");
+   const btns=el("span",{class:"actions",style:"margin:0"});btns.append(tg,head.lastChild);head.append(btns);}
   if(!myId||!(profiles[myId]&&profiles[myId].name)){B.append(el("div",{class:"card tw-empty"},el("b",{text:"سجّل/ي الدخول وأكمل/ي بياناتك لتبدأ/ي جمع الشارات."})));B.append(badgeGrid({},false));return;}
   const st=S[myId]||{};const got=earned(st);
   B.append(el("p",{class:"sm",style:"margin:0 0 8px"},"حصلت على ",el("b",{class:"num",text:String(got.length)})," من ",el("b",{class:"num",text:String(BDG.length)})," شارة"));
