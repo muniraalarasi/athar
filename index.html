@@ -1091,6 +1091,67 @@ footer.owners-foot li span{font-size:17px!important;color:var(--muted);line-heig
 @media (max-width:860px){footer.owners-foot ul{grid-template-columns:1fr}}
 @media (max-width:760px){footer.owners-foot{padding-bottom:90px}}
 </style>
+<style>
+/* ===== أغلفة متحركة للومضات والنشرات ونماذج المشرفة ===== */
+.acov{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:184px;padding:16px 18px;overflow:hidden;isolation:isolate;color:#fff;text-align:right;border-radius:inherit;border-end-start-radius:0;border-end-end-radius:0}
+.acov::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(125deg,var(--c2),var(--c1) 40%,color-mix(in srgb,var(--c1) 45%,var(--c3)) 75%,var(--c2));background-size:260% 260%;animation:acovGrad 12s ease-in-out infinite;animation-delay:calc(var(--i)*-1.9s)}
+.acov-o{position:absolute;z-index:-2;border-radius:50%;filter:blur(20px);opacity:.55;animation:acovFloat 9s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+.acov-o.o1{width:150px;height:150px;background:var(--c3);top:-50px;right:-30px}
+.acov-o.o2{width:120px;height:120px;background:#fff;opacity:.18;bottom:-50px;left:25%;animation-duration:12s}
+.acov-dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px);background-size:16px 16px;animation:acovDots 20s linear infinite;mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.acov-peek{position:absolute;left:14px;top:18px;width:33%;max-width:150px;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:9px;border:3px solid #fff;box-shadow:0 14px 26px rgba(0,0,0,.32);transform:rotate(-7deg);animation:acovPeek 6.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s);transition:transform .4s}
+.acov-num{position:absolute;top:8px;right:16px;font-size:54px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);font-family:var(--display);letter-spacing:-1px}
+.acov-tx{display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:54%}
+.acov-k{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(4px)}
+.acov-tx b{font-size:18px;line-height:1.35;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.25);color:#fff}
+.acov-tx small{font-size:12px;opacity:.85}
+.acov-shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:acovShine 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+:is(.acard,.pcard,.bul):hover .acov-peek{transform:rotate(0) scale(1.07) translateY(-4px)}
+:is(.acard,.pcard,.bul):hover .acov::before{animation-duration:4s}
+@keyframes acovGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes acovFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-22px,14px) scale(1.15)}}
+@keyframes acovDots{to{background-position:160px 80px}}
+@keyframes acovPeek{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-7px)}}
+@keyframes acovShine{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+/* بطاقة الومضة */
+.flash.acard{display:flex!important;flex-direction:column;padding:0!important;overflow:hidden;border-radius:18px!important;text-align:right;transition:transform .25s,box-shadow .25s}
+.flash.acard:hover{transform:translateY(-4px)!important;box-shadow:0 18px 30px -18px color-mix(in srgb,var(--c2) 70%,transparent)!important}
+.flash.acard>img,.flash.acard>div{display:none!important}
+.acard-ld .acov::before{background:linear-gradient(125deg,color-mix(in srgb,var(--c2) 70%,var(--c3)),var(--c1) 45%,var(--c3) 85%,var(--c2))!important;background-size:260% 260%!important}
+.acard-bd{display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px}
+.acard-bd b{font-size:16.5px;color:var(--ink);line-height:1.45;font-family:var(--display)}
+.acard-bd small{font-size:13.5px;color:var(--tone,var(--teal));font-weight:700}
+/* النشرات */
+.acard-bd{flex-direction:row!important;align-items:center;justify-content:space-between;padding:11px 16px!important}
+.acard-tag{font-size:12px;color:var(--muted);font-weight:600}
+.acov-num{font-size:44px!important;top:10px!important}
+.acov-tx b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bul .bd h3{display:none}
+.bul .bul-cv{height:auto!important;padding:0!important;background:none!important;display:block;width:100%;border-radius:18px 18px 0 0;overflow:hidden}
+.bul .bul-cv img.acov-peek{width:36%;height:auto}
+.bul .bd .tagrow{display:none}
+/* نماذج المشرفة */
+.pcard>.acov{height:176px}
+@media (max-width:600px){.acov{height:170px}.acov-tx b{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){.acov::before,.acov-o,.acov-dots,.acov-peek,.acov-shine{animation:none!important}}
+html.fx-still .acov::before,html.fx-still :is(.acov-o,.acov-dots,.acov-peek,.acov-shine){animation:none!important}
+/* ===== الاحتياجات التدريبية: ترتيب أوضح ===== */
+#v-needs>.two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+#v-needs>.two>.card:last-child{position:sticky;top:120px}
+#needForm .f{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#needForm .f>.full{grid-column:1/-1}
+#needCats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#needCats label{display:flex;align-items:center;gap:9px;min-height:46px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:14.5px;font-weight:600;line-height:1.4;cursor:pointer;transition:border-color .2s,background .2s}
+#needCats label:hover{border-color:color-mix(in srgb,var(--tone) 45%,var(--line))}
+#needCats label:has(input:checked){border-color:var(--tone);background:var(--tone-soft);color:var(--tone-ink)}
+#needCats input{width:18px;height:18px;accent-color:var(--tone);flex:none;margin:0}
+#needForm textarea{min-height:96px}
+#needForm .actions .btn.pri{min-width:180px;justify-content:center}
+#myNeeds>p:only-child{padding:26px 14px;text-align:center;border:1.5px dashed var(--line);border-radius:14px;background:var(--soft)}
+#myNeeds>p:only-child::before{content:"🎯";display:block;font-size:30px;margin-bottom:6px}
+@media (max-width:960px){#v-needs>.two{grid-template-columns:1fr}#v-needs>.two>.card:last-child{position:static}}
+@media (max-width:600px){#needCats{grid-template-columns:1fr}#needForm .f{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -1426,7 +1487,7 @@ footer.owners-foot li span{font-size:17px!important;color:var(--muted);line-heig
     <h3 class="mini-h">النشرات التوجيهية</h3>
     <div class="bul-grid" id="bulGrid"></div>
     <h3 class="mini-h" style="margin-top:20px">ومضات إشرافية</h3>
-    <div class="flashes" id="flashes"></div>
+    <div class="flashes" id="bulFlashes"></div>
   </section>
 
   <!-- DISCUSS -->
@@ -1958,7 +2019,7 @@ function pcard(p){
   const who=p.src==="model"?(s(p.by)||"المشرفة منيرة الحراصي"):(profName(p.uid)+(profSchool(p.uid)?" · "+profSchool(p.uid):""));
   return el("button",{class:"card pcard",type:"button",onclick:()=>openDetail(p.pid)},
     el("div",{class:"strip",style:"background:"+t.c}),
-    firstImg?el("img",{class:"thumb",src:firstImg,alt:"",loading:"lazy"}):el("div",{class:"pcover",style:"--pc:"+t.c},el("span",{class:"pc-ico","aria-hidden":"true",text:({intro:"🚀",practical:"🖥️",coop:"🤝",diff:"🧩",ld:"💜",fair:"🎯",formative:"📝",assess:"✅",ai:"🤖",games:"🎮",ct:"🧠",project:"🛠️",citizen:"🛡️",reinforce:"⭐",flipped:"🎬",lab:"🧪",other:"✨"})[p.type]||"✨"}),el("b",{class:"pc-t",text:s(p.title)||"تجربة"}),el("span",{class:"pc-k",text:t.t})),
+    (p.src==="model"&&firstImg)?acov({i:(s(p.title).length%7),img:firstImg,kicker:p.video?"نموذج المشرفة · فيديو":"نموذج المشرفة",title:t.t}):firstImg?el("img",{class:"thumb",src:firstImg,alt:"",loading:"lazy"}):el("div",{class:"pcover",style:"--pc:"+t.c},el("span",{class:"pc-ico","aria-hidden":"true",text:({intro:"🚀",practical:"🖥️",coop:"🤝",diff:"🧩",ld:"💜",fair:"🎯",formative:"📝",assess:"✅",ai:"🤖",games:"🎮",ct:"🧠",project:"🛠️",citizen:"🛡️",reinforce:"⭐",flipped:"🎬",lab:"🧪",other:"✨"})[p.type]||"✨"}),el("b",{class:"pc-t",text:s(p.title)||"تجربة"}),el("span",{class:"pc-k",text:t.t})),
     el("div",{class:"bd"},
       el("div",{class:"tagrow"},el("span",{class:"tag",style:"background:"+t.c+"1a;color:"+t.c,text:t.t}),el("span",{class:"tag v",text:gname(n(p.grade))}),p.src==="model"?el("span",{class:"tag w",text:"نموذج المشرفة"}):null,p.video?el("span",{class:"tag g",text:"🎬 فيديو"}):null),
       el("h3",{text:s(p.title)||"تجربة"}),
@@ -1994,8 +2055,16 @@ function renderHome(){
   const hf=$("#homeFlashes");hf.replaceChildren();FLASHES.forEach(f=>hf.append(flashCard(f)));
 }
 
-function flashCard(f){const isLd=typeof LD_POSTERS!=="undefined"&&LD_POSTERS.includes(f);const arr=isLd?LD_POSTERS:FLASHES;const n=String(arr.indexOf(f)+1).padStart(2,"0");
-  return el("button",{class:"card flash fx"+(isLd?" fx-ld":""),type:"button","aria-label":"ومضة: "+f.t,onclick:()=>{$("#imgTitle").textContent=f.t;$("#imgBig").style.maxHeight="";$("#imgBig").style.objectFit="";$("#imgBig").src=f.img;$("#imgBig").alt=f.t;const A=$("#imgActs");A.replaceChildren(el("a",{class:"btn s",href:f.hd||f.img,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"),downloads?el("button",{class:"btn s pri",type:"button",onclick:ev=>dlFile(f.hd||f.img,"ومضة-"+f.t.replace(/\s+/g,"-")+".jpg",ev.currentTarget)},"⬇ تنزيل للطباعة"):null);$("#dImg").showModal();}},el("span",{class:"fx-cover"},el("span",{class:"fx-win"},el("img",{src:f.img,alt:"",loading:"lazy"})),el("span",{class:"fx-shine","aria-hidden":"true"}),el("span",{class:"fx-badge",text:isLd?"صعوبات التعلم":"ومضة إشرافية"}),el("span",{class:"fx-num","aria-hidden":"true",text:n}),el("span",{class:"fx-veil"},el("b",{text:f.t}),el("small",{text:"عرض الومضة ←"}))));}
+function acov(o){const c=el("span",{class:"acov",style:"--i:"+(o.i||0),"aria-hidden":"true"},
+  el("i",{class:"acov-o o1"}),el("i",{class:"acov-o o2"}),el("i",{class:"acov-dots"}),
+  o.img?el("img",{class:"acov-peek",src:o.img,alt:"",loading:"lazy"}):null,
+  o.num?el("span",{class:"acov-num",text:o.num}):null,
+  el("span",{class:"acov-tx"},el("span",{class:"acov-k",text:o.kicker||""}),el("b",{text:o.title||""}),o.sub?el("small",{text:o.sub}):null),
+  el("i",{class:"acov-shine"}));return c;}
+function flashCard(f){const isLd=typeof LD_POSTERS!=="undefined"&&LD_POSTERS.includes(f);const arr=isLd?LD_POSTERS:FLASHES;const idx=arr.indexOf(f);const n=String(idx+1).padStart(2,"0");
+  return el("button",{class:"card flash acard"+(isLd?" acard-ld":""),type:"button","aria-label":"ومضة: "+f.t,onclick:()=>{$("#imgTitle").textContent=f.t;$("#imgBig").style.maxHeight="";$("#imgBig").style.objectFit="";$("#imgBig").src=f.img;$("#imgBig").alt=f.t;const A=$("#imgActs");A.replaceChildren(el("a",{class:"btn s",href:f.hd||f.img,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"),downloads?el("button",{class:"btn s pri",type:"button",onclick:ev=>dlFile(f.hd||f.img,"ومضة-"+f.t.replace(/\s+/g,"-")+".jpg",ev.currentTarget)},"⬇ تنزيل للطباعة"):null);$("#dImg").showModal();}},
+    acov({i:idx+(isLd?3:0),img:f.img,num:n,kicker:isLd?"ومضة · صعوبات التعلم":"ومضة إشرافية",title:f.t}),
+    el("span",{class:"acard-bd"},el("small",{text:"عرض الومضة ←"}),el("span",{class:"acard-tag",text:isLd?"صعوبات التعلم":"ممارسة تدريسية"})));}
 
 function initCard(i){
   const link=safeUrl(i.link);const isYT=link&&/youtu/.test(link);
@@ -2100,10 +2169,10 @@ const BULLETINS=[
   {n:3,t:"رحلة في وثيقة التقويم",d:"صياغة أنشطة وأسئلة ترتقي بالتفكير وفق وثيقة التقويم التربوي.",img:"bulletins/nashra-3-cover-01.jpg",f:"bulletins/nashra-3.pdf",kind:"PDF · 13 صفحة"}];
 function renderBulletins(){
   const G=$("#bulGrid");if(G){G.replaceChildren(...BULLETINS.map(b=>el("div",{class:"card bul"},
-    el("button",{class:"bul-cv",type:"button","aria-label":"عرض "+b.t,onclick:()=>{if(/\.png$/.test(b.f)){$("#imgTitle").textContent="النشرة التوجيهية "+b.n+": "+b.t;$("#imgBig").src=b.f;$("#imgBig").alt=b.t;$("#imgActs").replaceChildren(el("a",{class:"btn s",href:b.f,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"));$("#dImg").showModal();}else window.open(b.f,"_blank","noopener");}},el("img",{src:b.img,alt:"",loading:"lazy"})),
+    el("button",{class:"bul-cv",type:"button","aria-label":"عرض "+b.t,onclick:()=>{if(/\.png$/.test(b.f)){$("#imgTitle").textContent="النشرة التوجيهية "+b.n+": "+b.t;$("#imgBig").src=b.f;$("#imgBig").alt=b.t;$("#imgActs").replaceChildren(el("a",{class:"btn s",href:b.f,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"));$("#dImg").showModal();}else window.open(b.f,"_blank","noopener");}},acov({i:b.n*2,img:b.img,num:String(b.n).padStart(2,"0"),kicker:"النشرة التوجيهية "+b.n,title:b.t,sub:b.kind})),
     el("div",{class:"bd"},el("div",{class:"tagrow"},el("span",{class:"tag v",text:"النشرة التوجيهية "+b.n}),el("span",{class:"tag",text:b.kind})),el("h3",{text:b.t}),el("p",{class:"sm muted",text:b.d})),
     el("div",{class:"ft"},el("a",{class:"btn s pri",href:b.f,target:"_blank",rel:"noopener"},"📖 عرض"),downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(b.f,"النشرة-التوجيهية-"+b.n+(/\.png$/.test(b.f)?".png":".pdf"),ev.currentTarget)},"⬇ تنزيل"):el("a",{class:"btn s",href:b.f,download:""},"⬇ تنزيل")))));}
-  const F=$("#flashes");if(F){F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));}
+  const F=$("#bulFlashes");if(F){F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));}
 }
 function renderInits(){const I=$("#inits");I.replaceChildren();if(!initiatives.length)I.append(emptyBox(loaded.initiatives?"لا توجد مبادرات بعد":"جارٍ التحميل…",""));initiatives.forEach(i=>I.append(initCard(i)));}
 
