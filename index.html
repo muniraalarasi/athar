@@ -1025,13 +1025,26 @@ footer .wa-foot{color:inherit}
 </style>
 <style>
 /* ===== قائمة بصمة أثر ===== */
-.basma-dd .dd-menu{min-width:440px;display:none;grid-template-columns:1fr 1fr;gap:2px 6px}
-.basma-dd.open .dd-menu{display:grid}
-@media (hover:hover){.basma-dd:hover .dd-menu{display:grid}}
-.basma-dd .dd-menu .bm-open,.basma-dd .dd-menu .bm-sep{grid-column:1/-1}
-.basma-dd .dd-menu .bm-open{background:var(--teal-soft)}
-.basma-dd .bm-sep{display:block;font-size:12px;font-weight:700;color:var(--muted);padding:8px 12px 2px;border-top:1px solid var(--line);margin-top:4px}
-@media (max-width:760px){.basma-dd .dd-menu{min-width:0;grid-template-columns:1fr}.basma-dd:hover .dd-menu{display:none}.basma-dd.open .dd-menu{display:grid}}
+.basma-dd .dd-menu.bm-menu{width:430px;min-width:0;padding:10px;display:none}
+.basma-dd.open .dd-menu.bm-menu{display:block}
+@media (hover:hover){.basma-dd:hover .dd-menu.bm-menu{display:block}}
+.bm-menu .bm-open{display:flex!important;align-items:center;gap:12px;padding:12px 14px!important;border-radius:14px!important;background:linear-gradient(120deg,var(--c2),var(--c1))!important;color:#fff!important;margin-bottom:6px}
+.bm-menu .bm-open .bm-ic{width:38px;height:38px;padding:8px;border-radius:11px;background:rgba(255,255,255,.18);stroke:#fff}
+.bm-menu .bm-open span{flex:1;display:flex;flex-direction:column}
+.bm-menu .bm-open b{color:#fff!important;font-size:15.5px}
+.bm-menu .bm-open small{color:rgba(255,255,255,.82)!important;font-size:12.5px}
+.bm-menu .bm-open i{font-style:normal;font-size:18px;opacity:.85}
+.bm-menu .bm-open:hover{filter:brightness(1.08)}
+.bm-grp{padding:6px 2px 2px}
+.bm-sep{display:block;font-size:12px;font-weight:700;color:var(--muted);padding:4px 6px 6px}
+.bm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bm-grid a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 6px!important;border-radius:12px!important;border:1px solid var(--line);background:var(--paper);text-align:center;white-space:nowrap!important}
+.bm-grid a b{font-size:13.5px!important;color:var(--ink)!important;font-weight:700}
+.bm-grid a:hover{border-color:color-mix(in srgb,var(--tone) 45%,var(--line));background:var(--tone-soft)!important}
+.bm-ic{width:28px;height:28px;padding:5px;border-radius:10px;fill:none;stroke:var(--tone);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:var(--tone-soft);flex:none}
+.bm-tools .bm-ic{stroke:var(--gold-ink,var(--c2));background:var(--gold-soft)}
+.bm-grid a:hover .bm-ic{background:var(--paper)}
+@media (max-width:760px){.basma-dd .dd-menu.bm-menu{width:auto}.basma-dd:hover .dd-menu.bm-menu{display:none}.basma-dd.open .dd-menu.bm-menu{display:block}.bm-grid a{padding:10px 4px!important}}
 </style>
 <style>
 /* ===== ترتيب الرئيسية: الشارات مطوية افتراضيًا ===== */
@@ -1195,19 +1208,23 @@ html.fx-still .acov::before,html.fx-still :is(.acov-o,.acov-dots,.acov-peek,.aco
       </div>
       <div class="dd basma-dd" data-group="basma">
         <button type="button" class="dd-btn basma-link" aria-expanded="false"><svg class="fp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3M8 11a4 4 0 0 1 8 0v1a10 10 0 0 0 2 6M12 11v2a14 14 0 0 0 2.5 8M8 15a18 18 0 0 0 1.8 6M4.9 19a22 22 0 0 1-.9-7v-1a8 8 0 0 1 12-6.95"/></svg> بصمة أثر <span class="car">▾</span></button>
-        <div class="dd-menu">
-          <a href="basma.html" class="bm-open"><b>فتح لوحة بصمة أثر</b><small>لوحة المعلم: البيانات محفوظة على جهازك</small></a>
-          <span class="bm-sep">لوحة الصف</span>
-          <a href="basma.html#classes"><b>الصفوف</b><small>إضافة الصفوف وأوصافها</small></a>
-          <a href="basma.html#students"><b>الطلاب</b><small>أسماء الطلاب لكل صف</small></a>
-          <a href="basma.html#att"><b>الحضور</b><small>تحضير الطلاب يوميًا</small></a>
-          <a href="basma.html#points"><b>النقاط</b><small>نقاط التحفيز وأسبابها</small></a>
-          <a href="basma.html#path"><b>مسار الإنجاز</b><small>من مستكشف رقمي إلى صانع الأثر</small></a>
-          <a href="basma.html#sched"><b>جدول الحصص</b><small>حصص الأسبوع وأوقاتها</small></a>
-          <span class="bm-sep">أدوات الحصة</span>
-          <a href="basma.html#pick"><b>القرعة</b><small>اختيار طالب عشوائيًا بعدالة</small></a>
-          <a href="basma.html#groups"><b>المجموعات</b><small>تكوين مجموعات عشوائية</small></a>
-          <a href="basma.html#timer"><b>المؤقت</b><small>مؤقت للنشاط على شاشة العرض</small></a>
+        <div class="dd-menu bm-menu">
+          <a href="basma.html" class="bm-open"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span><b>فتح لوحة بصمة أثر</b><small>لوحة المعلم · البيانات محفوظة على جهازك</small></span><i aria-hidden="true">←</i></a>
+          <div class="bm-grp"><span class="bm-sep">لوحة الصف</span>
+          <div class="bm-grid">
+            <a href="basma.html#classes" title="إضافة الصفوف وأوصافها"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg><b>الصفوف</b></a>
+            <a href="basma.html#students" title="أسماء الطلاب لكل صف"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg><b>الطلاب</b></a>
+            <a href="basma.html#att" title="تحضير الطلاب يوميًا"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg><b>الحضور</b></a>
+            <a href="basma.html#points" title="نقاط التحفيز وأسبابها"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/></svg><b>النقاط</b></a>
+            <a href="basma.html#path" title="من مستكشف رقمي إلى صانع الأثر"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h4v-4h4v-4h4V9h4V5h2"/></svg><b>مسار الإنجاز</b></a>
+            <a href="basma.html#sched" title="حصص الأسبوع وأوقاتها"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>جدول الحصص</b></a>
+          </div></div>
+          <div class="bm-grp"><span class="bm-sep">أدوات الحصة</span>
+          <div class="bm-grid bm-tools">
+            <a href="basma.html#pick" title="اختيار طالب عشوائيًا بعدالة"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4l3 3-3 3M18 20l3-3-3-3M3 7h3a5 5 0 0 1 5 5 5 5 0 0 0 5 5h5M21 7h-5a5 5 0 0 0-3 1M9 16a5 5 0 0 1-3 1H3"/></svg><b>القرعة</b></a>
+            <a href="basma.html#groups" title="تكوين مجموعات عشوائية"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="2.6"/><circle cx="5" cy="9.5" r="2"/><circle cx="19" cy="9.5" r="2"/><path d="M8 20v-1.5a4 4 0 0 1 8 0V20M2 20v-1a3 3 0 0 1 4.2-2.7M22 20v-1a3 3 0 0 0-4.2-2.7"/></svg><b>المجموعات</b></a>
+            <a href="basma.html#timer" title="مؤقت للنشاط على شاشة العرض"><svg class="bm-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><b>المؤقت</b></a>
+          </div></div>
         </div>
       </div>
       <a href="#supervisor" data-v="supervisor" class="star">⭐ ركن الإشراف</a>
