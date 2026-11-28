@@ -1072,6 +1072,25 @@ footer .wa-foot{color:inherit}
 @media (max-width:960px){#importantLinks .qlinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){#importantLinks .qlinks{grid-template-columns:1fr;gap:8px}#importantLinks .qlink{flex-direction:row;text-align:start;padding:10px 12px;gap:12px}#importantLinks .qlink .ql{width:44px;height:44px}#importantLinks .wa-acts{width:100%}#importantLinks .wa-acts .btn{flex:1;justify-content:center}}
 </style>
+<style>
+/* ===== مظاهر بلونين مدموجين ===== */
+html[data-tone=sky]:not([data-mode=dark]) .mast{background:linear-gradient(115deg,#143a57 0%,#1f5f8b 55%,color-mix(in srgb,#1f5f8b 55%,#e07a5f) 85%,color-mix(in srgb,#1f5f8b 35%,#e07a5f) 100%)!important}
+html[data-tone=green]:not([data-mode=dark]) .mast{background:linear-gradient(115deg,#164f45 0%,#23806f 55%,color-mix(in srgb,#23806f 55%,#8b7fd1) 85%,color-mix(in srgb,#23806f 35%,#8b7fd1) 100%)!important}
+html[data-tone=orange]:not([data-mode=dark]) .mast{background:linear-gradient(115deg,#651c2c 0%,#a8324a 55%,color-mix(in srgb,#a8324a 55%,#2aa6a0) 85%,color-mix(in srgb,#a8324a 35%,#2aa6a0) 100%)!important}
+html[data-tone=purple]:not([data-mode=dark]) .mast{background:linear-gradient(115deg,#352a63 0%,#5b4a9e 55%,color-mix(in srgb,#5b4a9e 55%,#3fa7d6) 85%,color-mix(in srgb,#5b4a9e 35%,#3fa7d6) 100%)!important}
+</style>
+<style>
+/* ===== ذيل الصفحة: أسماء المالكات فقط ===== */
+footer.owners-foot{padding:28px 0 84px;border-top:1px solid var(--line);background:var(--paper)}
+footer.owners-foot .wrap{display:block!important;text-align:center}
+footer.owners-foot h2{font-size:19px!important;color:var(--muted);font-weight:700;margin:0 0 14px}
+footer.owners-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+footer.owners-foot li{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+footer.owners-foot li b{font-size:21px!important;color:var(--ink);font-weight:800;line-height:1.5}
+footer.owners-foot li span{font-size:17px!important;color:var(--muted);line-height:1.5}
+@media (max-width:860px){footer.owners-foot ul{grid-template-columns:1fr}}
+@media (max-width:760px){footer.owners-foot{padding-bottom:90px}}
+</style>
 </head>
 <body>
 
@@ -1520,7 +1539,14 @@ footer .wa-foot{color:inherit}
   <a href="#supervisor" data-b="supervisor"><span>⭐</span>الإشراف</a>
 </nav>
 
-<footer><div class="wrap"><span>«منصة أثر» · مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات</span><span>مالكات المنصة: أ. منيرة الحراصي، مشرفة تقنية المعلومات · أ. عبير اليحمدي، معلمة تقنية المعلومات · أ. نجلاء الزدجالي، معلمة تقنية المعلومات</span><a class="wa-foot" href="https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s" target="_blank" rel="noopener noreferrer">💬 مجموعة المنصة على واتساب</a></div></footer>
+<footer class="owners-foot"><div class="wrap">
+  <h2>مالكات المنصة</h2>
+  <ul>
+    <li><b>الأستاذة منيرة بنت محمد الحراصية</b><span>مشرفة المادة (قسم إشراف العلوم التطبيقية)</span></li>
+    <li><b>الأستاذة عبير بنت صالح اليحمدية</b><span>مدرسة مزن المعرفة للصفوف 1–4</span></li>
+    <li><b>الأستاذة نجلاء بنت حمدان الزدجالية</b><span>مدرسة التآلف للصفوف 1–4</span></li>
+  </ul>
+</div></footer>
 
 <!-- Detail dialog -->
 <dialog id="dDetail" aria-labelledby="dTitle">
@@ -3419,18 +3445,18 @@ buildStatic();route();renderAll();
 /* ١) الهوية: تركوازي وذهبي */
 :root[data-tone]{--c1:#225c78;--c2:#163f52;--c3:#d9a64e;--tone:#225c78;--tone-ink:#163f52;--tone-soft:#e3eff3;--teal:#225c78;--teal-2:#163f52;--teal-soft:#e3eff3;--violet:#225c78;--violet-soft:#e3eff3;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f2cf8a;--gold-ink:#9a6a17;--ink:#16303b;--muted:#5a7380;--page:#eef5f7;--soft:#eaf2f5;--line:#d6e4e9;--fx1:#225c78;--fx2:#d9a64e;--fx3:#5fb0c9}
 /* ٢) زمردي: أخضر هادئ ولمسات كريمية */
-:root[data-tone=sky]{--c1:#2f5d8c;--c2:#1b3a5c;--c3:#d9a64e;--tone:#2f5d8c;--tone-ink:#1b3a5c;--tone-soft:#e3ecf5;--teal:#2f5d8c;--teal-2:#1b3a5c;--teal-soft:#e3ecf5;--violet:#2f5d8c;--violet-soft:#e3ecf5;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#172a3d;--muted:#56677a;--page:#edf2f7;--soft:#eef3f8;--line:#d6e1ec;--fx1:#2f5d8c;--fx2:#d9a64e;--fx3:#7fa7cf}
-:root[data-tone=green]{--c1:#2e7d5b;--c2:#1a4d38;--c3:#d9a64e;--tone:#2e7d5b;--tone-ink:#1a4d38;--tone-soft:#e2f1ea;--teal:#2e7d5b;--teal-2:#1a4d38;--teal-soft:#e2f1ea;--violet:#2e7d5b;--violet-soft:#e2f1ea;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#16302a;--muted:#55706a;--page:#ecf4f0;--soft:#edf5f1;--line:#d3e6dc;--fx1:#2e7d5b;--fx2:#d9a64e;--fx3:#7cc0a0}
-:root[data-tone=orange]{--c1:#b4593b;--c2:#6f3222;--c3:#d9a64e;--tone:#b4593b;--tone-ink:#6f3222;--tone-soft:#f6e6df;--teal:#b4593b;--teal-2:#6f3222;--teal-soft:#f6e6df;--violet:#b4593b;--violet-soft:#f6e6df;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#2e1e19;--muted:#75625b;--page:#f8efea;--soft:#f9f1ed;--line:#ecd9d0;--fx1:#b4593b;--fx2:#d9a64e;--fx3:#e0a08a}
-:root[data-tone=purple]{--c1:#6a4c93;--c2:#3e2a5e;--c3:#d9a64e;--tone:#6a4c93;--tone-ink:#3e2a5e;--tone-soft:#ece6f4;--teal:#6a4c93;--teal-2:#3e2a5e;--teal-soft:#ece6f4;--violet:#6a4c93;--violet-soft:#ece6f4;--accent:#d9a64e;--gold:#d9a64e;--gold-soft:#f8eed8;--gold-ink:#7a5410;--ink:#261d36;--muted:#6b6280;--page:#f2eff7;--soft:#f3f0f8;--line:#e0d8ec;--fx1:#6a4c93;--fx2:#d9a64e;--fx3:#a993c9}
+:root[data-tone=sky]{--c1:#1f5f8b;--c2:#143a57;--c3:#e07a5f;--tone:#1f5f8b;--tone-ink:#143a57;--tone-soft:#e1ecf4;--teal:#1f5f8b;--teal-2:#143a57;--teal-soft:#e1ecf4;--violet:#b4513a;--violet-soft:#fbe8e1;--accent:#ec9878;--gold:#ec9878;--gold-soft:#fbe8e1;--gold-ink:#b4513a;--ink:#15293a;--muted:#566a7b;--page:#f1f4f7;--soft:#eef3f7;--line:#d9e3eb;--fx1:#1f5f8b;--fx2:#e07a5f;--fx3:#e07a5f}
+:root[data-tone=green]{--c1:#23806f;--c2:#164f45;--c3:#8b7fd1;--tone:#23806f;--tone-ink:#164f45;--tone-soft:#ddf0ec;--teal:#23806f;--teal-2:#164f45;--teal-soft:#ddf0ec;--violet:#5f51b0;--violet-soft:#ece9fa;--accent:#b3a9ec;--gold:#b3a9ec;--gold-soft:#ece9fa;--gold-ink:#5f51b0;--ink:#14302b;--muted:#55706b;--page:#f0f5f4;--soft:#edf5f3;--line:#d3e5e1;--fx1:#23806f;--fx2:#8b7fd1;--fx3:#8b7fd1}
+:root[data-tone=orange]{--c1:#a8324a;--c2:#651c2c;--c3:#2aa6a0;--tone:#a8324a;--tone-ink:#651c2c;--tone-soft:#f7e1e5;--teal:#a8324a;--teal-2:#651c2c;--teal-soft:#f7e1e5;--violet:#1b7c77;--violet-soft:#dcf3f1;--accent:#5cc4bd;--gold:#5cc4bd;--gold-soft:#dcf3f1;--gold-ink:#1b7c77;--ink:#2e171d;--muted:#755d63;--page:#f8f1f2;--soft:#f8eff1;--line:#ecd7db;--fx1:#a8324a;--fx2:#2aa6a0;--fx3:#2aa6a0}
+:root[data-tone=purple]{--c1:#5b4a9e;--c2:#352a63;--c3:#3fa7d6;--tone:#5b4a9e;--tone-ink:#352a63;--tone-soft:#ebe7f6;--teal:#5b4a9e;--teal-2:#352a63;--teal-soft:#ebe7f6;--violet:#1d7aa8;--violet-soft:#dff0f9;--accent:#72c0e4;--gold:#72c0e4;--gold-soft:#dff0f9;--gold-ink:#1d7aa8;--ink:#231d38;--muted:#696282;--page:#f3f1f8;--soft:#f2f0f8;--line:#dfd9ee;--fx1:#5b4a9e;--fx2:#3fa7d6;--fx3:#3fa7d6}
 /* ٣) عنابي: عنابي ووردي ترابي */
 /* ٤) ليلي: أزرق ليلي وبرتقالي */
 /* الوضع الليلي لكل مظهر */
 :root[data-mode=dark][data-tone]{--tone:#8cc4d9;--tone-ink:#e4f3f8;--tone-soft:#1d3a47;--teal:#8cc4d9;--teal-2:#b5dcea;--teal-soft:#1d3a47;--violet:#8cc4d9;--violet-soft:#1d3a47;--accent:#e2b866;--gold:#e2b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e6f0f3;--muted:#9fb6be;--page:#0e1c22;--paper:#15262e;--soft:#1b2f38;--line:#2a434e}
-:root[data-mode=dark][data-tone=sky]{--tone:#8fb6dd;--tone-ink:#e3ecf5;--tone-soft:#1a2e45;--teal:#8fb6dd;--teal-2:#e3ecf5;--teal-soft:#1a2e45;--violet:#8fb6dd;--violet-soft:#1a2e45;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e6edf5;--muted:#a4b3c4;--page:#0c1622;--paper:#122033;--soft:#172a40;--line:#29405a}
-:root[data-mode=dark][data-tone=green]{--tone:#7fcfa8;--tone-ink:#e2f1ea;--tone-soft:#163a2c;--teal:#7fcfa8;--teal-2:#e2f1ea;--teal-soft:#163a2c;--violet:#7fcfa8;--violet-soft:#163a2c;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#e4f1ea;--muted:#a2bdb1;--page:#0b1712;--paper:#11231b;--soft:#163024;--line:#264a3a}
-:root[data-mode=dark][data-tone=orange]{--tone:#e79a7f;--tone-ink:#f6e6df;--tone-soft:#3e2219;--teal:#e79a7f;--teal-2:#f6e6df;--teal-soft:#3e2219;--violet:#e79a7f;--violet-soft:#3e2219;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#f3e6e0;--muted:#c3aba2;--page:#170f0c;--paper:#22160f;--soft:#2c1d15;--line:#4a3227}
-:root[data-mode=dark][data-tone=purple]{--tone:#b9a3dd;--tone-ink:#ece6f4;--tone-soft:#2c2142;--teal:#b9a3dd;--teal-2:#ece6f4;--teal-soft:#2c2142;--violet:#b9a3dd;--violet-soft:#2c2142;--accent:#e3b866;--gold:#e3b866;--gold-soft:#3a2f1a;--gold-ink:#f2cf8a;--ink:#ece7f4;--muted:#b2a8c4;--page:#110d19;--paper:#1a1427;--soft:#221a33;--line:#3a2f52}
+:root[data-mode=dark][data-tone=sky]{--tone:#86b7dc;--tone-ink:#e6eef5;--tone-soft:#16304a;--teal:#86b7dc;--teal-2:#e6eef5;--teal-soft:#16304a;--violet:#f2a58a;--violet-soft:#40241b;--accent:#f2a58a;--gold:#f2a58a;--gold-soft:#40241b;--gold-ink:#f2a58a;--ink:#e6eef5;--muted:#a5b5c4;--page:#0c1520;--paper:#122030;--soft:#172a3e;--line:#29405a}
+:root[data-mode=dark][data-tone=green]{--tone:#79cdbd;--tone-ink:#e3f1ee;--tone-soft:#123a33;--teal:#79cdbd;--teal-2:#e3f1ee;--teal-soft:#123a33;--violet:#b3a9ec;--violet-soft:#2a2547;--accent:#b3a9ec;--gold:#b3a9ec;--gold-soft:#2a2547;--gold-ink:#b3a9ec;--ink:#e3f1ee;--muted:#a1bdb6;--page:#0b1614;--paper:#11221f;--soft:#162e29;--line:#264a43}
+:root[data-mode=dark][data-tone=orange]{--tone:#e58a9c;--tone-ink:#f4e5e8;--tone-soft:#401820;--teal:#e58a9c;--teal-2:#f4e5e8;--teal-soft:#401820;--violet:#6fd2cb;--violet-soft:#123a38;--accent:#6fd2cb;--gold:#6fd2cb;--gold-soft:#123a38;--gold-ink:#6fd2cb;--ink:#f4e5e8;--muted:#c4a9af;--page:#170b0e;--paper:#221115;--soft:#2d171c;--line:#4b2a31}
+:root[data-mode=dark][data-tone=purple]{--tone:#b3a5e6;--tone-ink:#ece8f6;--tone-soft:#2a2248;--teal:#b3a5e6;--teal-2:#ece8f6;--teal-soft:#2a2248;--violet:#7fcbef;--violet-soft:#12344a;--accent:#7fcbef;--gold:#7fcbef;--gold-soft:#12344a;--gold-ink:#7fcbef;--ink:#ece8f6;--muted:#b0a8c6;--page:#100d1a;--paper:#191428;--soft:#211a35;--line:#382e55}
 /* لمسات اللون الثاني تتبع المظهر */
 .section-kicker{color:var(--gold-ink)!important}
 .atelier-hero h2 span:after{background:color-mix(in srgb,var(--gold-soft) 70%,transparent)!important}
@@ -3710,10 +3736,10 @@ html:not([data-mode=dark]) .mast .btn.cta{background:var(--accent)!important;col
 html:not([data-mode=dark]) .mast .owner-tag{color:rgba(255,255,255,.8)}
 /* خلفية الصفحة أوضح لونًا في كل مظهر */
 :root[data-tone=iris]:not([data-mode=dark]){--page:#e6f1f4}
-:root[data-tone=sky]:not([data-mode=dark]){--page:#e9f0f7}
-:root[data-tone=green]:not([data-mode=dark]){--page:#e8f3ee}
-:root[data-tone=orange]:not([data-mode=dark]){--page:#f7ece6}
-:root[data-tone=purple]:not([data-mode=dark]){--page:#efeaf6}
+:root[data-tone=sky]:not([data-mode=dark]){--page:#eef3f7}
+:root[data-tone=green]:not([data-mode=dark]){--page:#eef5f3}
+:root[data-tone=orange]:not([data-mode=dark]){--page:#f7eef0}
+:root[data-tone=purple]:not([data-mode=dark]){--page:#f0edf8}
 
 /* ===================== افتتاح المنصة ===================== */
 html.ls-on,html.ls-on body{overflow:hidden}
@@ -3841,10 +3867,10 @@ html.fx-still .fx-btn .fx-paused{display:inline-block}
  const root=document.documentElement;
  const THEMES=[
   {k:'iris',n:'الهوية',d:'تركوازي وذهبي',c:['#225c78','#d9a64e','#e8f1f4']},
-  {k:'sky',n:'أزرق',d:'أزرق كحلي هادئ وذهبي',c:['#2f5d8c','#d9a64e','#e3ecf5']},
-  {k:'green',n:'زمردي',d:'أخضر زمردي وذهبي',c:['#2e7d5b','#d9a64e','#e2f1ea']},
-  {k:'orange',n:'تيراكوتا',d:'طيني دافئ وذهبي',c:['#b4593b','#d9a64e','#f6e6df']},
-  {k:'purple',n:'أرجواني',d:'أرجواني هادئ وذهبي',c:['#6a4c93','#d9a64e','#ece6f4']}
+  {k:'sky',n:'بحر ومرجان',d:'أزرق البحر مع المرجاني',c:['#1f5f8b','#e07a5f','#e1ecf4']},
+  {k:'green',n:'نعناع ولافندر',d:'أخضر النعناع مع اللافندر',c:['#23806f','#8b7fd1','#ddf0ec']},
+  {k:'orange',n:'رمّان وفيروز',d:'أحمر الرمان مع الفيروزي',c:['#a8324a','#2aa6a0','#f7e1e5']},
+  {k:'purple',n:'بنفسج وسماء',d:'البنفسجي مع السماوي',c:['#5b4a9e','#3fa7d6','#ebe7f6']}
  ];
  const valid=k=>THEMES.some(t=>t.k===k);
  let theme=valid(root.dataset.tone)?root.dataset.tone:'iris';

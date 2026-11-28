@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("athar-tone");document.documentElement.dataset.tone=/^(iris|sky|coral|royal)$/.test(t)?t:"iris";}catch(e){document.documentElement.dataset.tone="iris";}</script>
+<script>try{var t=localStorage.getItem("athar-tone");document.documentElement.dataset.tone=/^(iris|sky|green|orange|purple)$/.test(t)?t:"iris";}catch(e){document.documentElement.dataset.tone="iris";}</script>
 <style>
 /* بصمة أثر: لوحة معلم بهوية منصة أثر (أخضر مزرق + ذهبي)، البيانات على جهاز المعلم */
 :root{--ink:#16303b;--muted:#5a7380;--page:#eef3f4;--paper:#fff;--soft:#f3f7f8;--line:#dbe6e9;--teal:#163f52;--teal2:#225c78;--tsoft:#e4eff3;--gold:#d9a64e;--gsoft:#f8eed8;--good:#1f8a4c;--gdsoft:#e6f5ec;--bad:#b3261e;--bdsoft:#fdecea;--warn:#9a6200;--wsoft:#fdf3e1;--r:16px}
@@ -120,13 +120,15 @@ dialog::backdrop{background:rgba(10,30,40,.5)}
 
 /* ===== ألوان بصمة أثر تتبع مظهر منصة أثر ===== */
 :root[data-tone]{--teal:#163f52;--teal2:#225c78;--tsoft:#e4eff3;--gold:#d9a64e;--gsoft:#f8eed8;--deep:#0f2e3d;--gink:#3a2806;--gink2:#7a5410;--ink:#16303b;--muted:#5a7380;--page:#eef3f4;--soft:#f3f7f8;--line:#dbe6e9}
-:root[data-tone=sky]{--teal:#123f7a;--teal2:#1f6fd1;--tsoft:#e2eeff;--gold:#f5b400;--gsoft:#ffeeb8;--deep:#0b2a55;--gink:#3a2a00;--gink2:#8a6200;--ink:#0f2442;--muted:#55698a;--page:#edf4ff;--soft:#eef4ff;--line:#d3e2f7}
-:root[data-tone=royal]{--teal:#1f2731;--teal2:#2f3a48;--tsoft:#ece6d8;--gold:#c9a45c;--gsoft:#efe3c6;--deep:#14191f;--gink:#2e2210;--gink2:#86662a;--ink:#1e252e;--muted:#635f58;--page:#f4efe4;--soft:#f3eee2;--line:#e0d8c5}
-:root[data-tone=coral]{--teal:#1d3557;--teal2:#c94f35;--tsoft:#fbe4dc;--gold:#f2b880;--gsoft:#fdeee2;--deep:#12233a;--gink:#3a1a0c;--gink2:#a0432d;--ink:#2a2030;--muted:#7a6468;--page:#fbf1ec;--soft:#fdf3ef;--line:#f0dcd3}
+:root[data-tone=sky]{--teal:#143a57;--teal2:#1f5f8b;--tsoft:#e1ecf4;--gold:#ec9878;--gsoft:#fbe8e1;--gink:#143a57;--gink2:#b4513a;--deep:#0f2d44;--ink:#15293a;--muted:#566a7b;--page:#f1f4f7;--soft:#eef3f7;--line:#d9e3eb}
+:root[data-tone=green]{--teal:#164f45;--teal2:#23806f;--tsoft:#ddf0ec;--gold:#b3a9ec;--gsoft:#ece9fa;--gink:#164f45;--gink2:#5f51b0;--deep:#103d35;--ink:#14302b;--muted:#55706b;--page:#f0f5f4;--soft:#edf5f3;--line:#d3e5e1}
+:root[data-tone=orange]{--teal:#651c2c;--teal2:#a8324a;--tsoft:#f7e1e5;--gold:#5cc4bd;--gsoft:#dcf3f1;--gink:#651c2c;--gink2:#1b7c77;--deep:#4e1522;--ink:#2e171d;--muted:#755d63;--page:#f8f1f2;--soft:#f8eff1;--line:#ecd7db}
+:root[data-tone=purple]{--teal:#352a63;--teal2:#5b4a9e;--tsoft:#ebe7f6;--gold:#72c0e4;--gsoft:#dff0f9;--gink:#352a63;--gink2:#1d7aa8;--deep:#28204d;--ink:#231d38;--muted:#696282;--page:#f3f1f8;--soft:#f2f0f8;--line:#dfd9ee}
 .brand img{background:#fff}
 .theme-dots{display:flex;gap:7px;align-items:center;margin:0 0 10px}
 .theme-dots span{font-size:12.5px;opacity:.85;margin-inline-end:2px}
 .theme-dots button{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);padding:0;cursor:pointer;min-height:0}
+.theme-dots button{background-clip:padding-box}
 .theme-dots button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
 
 /* ===== جدول الحصص ===== */
@@ -448,7 +450,7 @@ function todaySchedCard(){const x=SC(),N=nowInfo();if(N.di<0)return`<div class="
 new MutationObserver(()=>{if(V!=="home"||!D.classes.length)return;const W=$("#view");if(W.querySelector(".tsched"))return;W.insertAdjacentHTML("afterbegin",todaySchedCard());W.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))}).observe($("#view"),{childList:true});
 
 /* ===== مزامنة المظهر مع منصة أثر ===== */
-{const T=[["iris","الهوية","#225c78"],["sky","سماوي","#1f6fd1"],["coral","مرجاني","#c94f35"],["royal","ملكي","#2f3a48"]];const box=$("#themeDots");
+{const T=[["iris","الهوية","linear-gradient(135deg,#225c78 50%,#d9a64e 50%)"],["sky","بحر ومرجان","linear-gradient(135deg,#1f5f8b 50%,#e07a5f 50%)"],["green","نعناع ولافندر","linear-gradient(135deg,#23806f 50%,#8b7fd1 50%)"],["orange","رمّان وفيروز","linear-gradient(135deg,#a8324a 50%,#2aa6a0 50%)"],["purple","بنفسج وسماء","linear-gradient(135deg,#5b4a9e 50%,#3fa7d6 50%)"]];const box=$("#themeDots");
  const sync=()=>{const cur=document.documentElement.dataset.tone;box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===cur))};
  T.forEach(([k,n,c])=>{const b=document.createElement("button");b.type="button";b.dataset.t=k;b.title="المظهر: "+n;b.setAttribute("aria-label","المظهر: "+n);b.style.background=c;b.onclick=()=>{document.documentElement.dataset.tone=k;try{localStorage.setItem("athar-tone",k)}catch(e){}sync();render()};box.append(b)});
  addEventListener("storage",e=>{if(e.key==="athar-tone"&&e.newValue){document.documentElement.dataset.tone=e.newValue;sync();render()}});sync();}
