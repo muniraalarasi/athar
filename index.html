@@ -934,6 +934,7 @@ body.gated{overflow:hidden}
 .semsw button{font-size:14.5px}
 
 /* ===== الواجهة المبسطة ===== */
+.hm-greet{display:flex;justify-content:center;margin:4px 0 14px}.hm-greet:empty{display:none}
 .hm-hero{display:flex;align-items:center;gap:18px;padding:20px 24px;background:linear-gradient(135deg,#ffffff,#f1f8f6);border-top:4px solid var(--teal)}
 .hm-hero h2{margin:0;font-size:clamp(24px,3vw,32px);color:var(--teal)}
 .hm-hero .slogan{color:#c07a12;font-weight:700}
@@ -1029,7 +1030,7 @@ body.gated{overflow:hidden}
     </div>
     <nav class="tabs" id="mainNav" aria-label="أقسام المنصة">
       <a href="#home" data-v="home">🏠 الرئيسية</a>
-      <a href="#grade-1" data-v="grade">📚 الصفوف</a>
+      <a href="#grades" data-v="grades">📚 الصفوف</a>
       <a href="#basma" data-v="basma">🫆 بصمة أثر</a>
       <a href="#inspire" data-v="inspire">✨ تجارب تلهم الميدان</a>
       <a href="#discuss" data-v="discuss">💬 غرفة النقاش</a>
@@ -1045,41 +1046,36 @@ body.gated{overflow:hidden}
 
   <!-- HOME -->
   <section class="view" id="v-home">
-    <div class="card hm-hero">
-      <img class="hm-logo" src="img/logo-180.png" alt="" width="84" height="84">
-      <div><div class="greet" id="greet" aria-live="polite"></div><h2>منصة أثر</h2><div class="slogan">معًا نُلهم... لنصنع أثرًا</div><p class="sm muted" style="margin:4px 0 0">مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات · اختر/ي صفك لتجد دروسه كاملة</p></div>
-    </div>
-
-    <div class="sec" id="homeGrades">
-      <div class="hm-h"><h2>📚 الصفوف</h2><div id="homeSem"></div></div>
-      <p class="sm muted" id="homeSemTxt" style="margin:-4px 0 10px"></p>
-      <div class="hm-grades" id="gradeTiles"></div>
-    </div>
-
-    <div class="card tw" id="thisWeek" aria-live="polite"></div>
-
+    <div class="hm-greet"><span class="greet" id="greet" aria-live="polite"></span></div>
     <div class="sec">
       <div class="hm-h"><h2>🧭 أقسام المنصة</h2></div>
       <div class="hm-tiles" id="hmTiles"></div>
     </div>
-
-    <div class="sec hm-two">
-      <div class="card lb" id="lbBox"></div>
-      <div class="card hm-stats" id="hmStats"></div>
-    </div>
-
-    <div class="sec" id="myBadges"></div>
-
+    <div class="sec"><div class="card hm-stats" id="hmStats"></div></div>
     <div class="sec">
       <div class="hm-h"><h2>📺 قنوات تعليمية</h2></div>
       <div class="hm-ch" id="hmChannels"></div>
     </div>
-
     <div hidden aria-hidden="true">
       <span id="k-teachers"></span><span id="k-practices"></span><span id="k-rooms"></span><span id="k-schools"></span><span id="k-visitors"></span>
       <div id="pollBox"></div><div id="feed"></div><div id="latest"></div><span id="ldHomeCount"></span><small id="bulCount"></small>
       <div id="homeTools"></div><div id="homeWorkshops"></div><div id="homeShow"></div>
     </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="view" id="v-grades">
+    <div class="hm-h"><h2>📚 الصفوف</h2><div id="homeSem"></div></div>
+    <p class="sm muted" id="homeSemTxt" style="margin:-4px 0 12px"></p>
+    <div class="hm-grades" id="gradeTiles"></div>
+    <div class="card tw" id="thisWeek" aria-live="polite" style="margin-top:18px"></div>
+  </section>
+
+  <!-- BADGES -->
+  <section class="view" id="v-badges">
+    <div class="sec-h"><div><h2>🏅 النقاط والشارات</h2><p>كل مشاركة تمنحك نقاطًا وشارات: التجربة 10 نقاط، والمشاركة في النقاش 3، وكل تفاعل يصل تجربتك 2</p></div></div>
+    <div class="card lb" id="lbBox"></div>
+    <div class="sec" id="myBadges"></div>
   </section>
 
   <!-- BASMA -->
@@ -1370,7 +1366,7 @@ body.gated{overflow:hidden}
 </main>
 <nav class="bbar" aria-label="اختصارات">
   <a href="#home" data-b="home"><span>🏠</span>الرئيسية</a>
-  <a href="#grade-1" data-b="grade"><span>📚</span>الصفوف</a>
+  <a href="#grades" data-b="grades"><span>📚</span>الصفوف</a>
   <button type="button" data-act="new-practice" class="plus" aria-label="شارك/ي تجربة"><span>+</span></button>
   <a href="#basma" data-b="basma"><span>🫆</span>بصمة أثر</a>
   <a href="#discuss" data-b="discuss"><span>💬</span>النقاش</a>
@@ -1693,15 +1689,15 @@ function route(){
   else if(/^room-[a-z0-9-]+$/.test(h)){v="room";st.room=h.slice(5);}
   else if(h==="ideas"){v="needs";setTimeout(()=>{const t=document.getElementById("ideasSec");if(t)t.scrollIntoView();},40);}
   else if(h==="ld-list"){v="ld";setTimeout(()=>{const t=document.getElementById("ld-list");if(t)t.scrollIntoView();},30);}
-  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links"].includes(h))v=h;
+  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges"].includes(h))v=h;
   else if(h==="initiatives")v="supervisor";
   else if(h==="assess")v="assess";
   else if(h==="bulletins"){v="bulletins";renderBulletins();}
   else if(h==="prep"){v="home";try{history.replaceState(null,"","#home");}catch(e){}setTimeout(()=>{openPrep(myGrades()[0]||st.curGrade||1,"","");},30);}
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
-  const tab=v==="room"?"discuss":v;
+  const tab=v==="room"?"discuss":v==="grade"?"grades":v;
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  if(v==="grade"){document.querySelector('nav.tabs a[data-v="grade"]').setAttribute("href","#grade-"+st.curGrade);renderGrade();}
+  if(v==="grade"){renderGrade();}
   if(v==="room")renderRoom();
   if(v==="assess")renderAssess();
   if(v==="basma")renderBasma();
@@ -1754,6 +1750,7 @@ function renderHome(){
   renderBoard();try{renderMyBadges();}catch(e){console.error(e);}
 }
 const HM_TILES=[
+  {ic:"📚",t:"الصفوف",d:"دروس كل صف وفق الخطة",h:"#grades",c:"#0e7c78"},
   {ic:"🤝",t:"صعوبات التعلم",h:"#ld",c:"#8a3f9e"},
   {ic:"🫆",t:"بصمة أثر",d:"التمايز بثلاثة مستويات",h:"#basma",c:"#6a3f9e"},
   {ic:"✨",t:"تجارب تلهم الميدان",d:"مبادرات وأعمال لكل صف",h:"#inspire",c:"#c9962e"},
@@ -1766,6 +1763,7 @@ const HM_TILES=[
   {ic:"💡",t:"مقترحات تطوير المنصة",h:"#ideas",c:"#d0662b"},
   {ic:"🎯",t:"الاحتياجات التدريبية",h:"#needs",c:"#b5487a"},
   {ic:"🔗",t:"روابط مهمة",d:"نور · إجادة · مورد…",h:"#links",c:"#2a7f7a"},
+  {ic:"🏅",t:"النقاط والشارات",d:"الأكثر تفاعلًا وشاراتي",h:"#badges",c:"#c9962e"},
   {ic:"⭐",t:"ركن الإشراف",h:"#supervisor",c:"#9a6b12"},
   {ic:"🟢",t:"مجموعة واتساب",d:"انضم/ي إلى مجتمعنا",wa:true,c:"#25a35a"}
 ];
@@ -3194,7 +3192,7 @@ buildStatic();route();renderAll();
 <script>
 (function(){
   var nav=document.getElementById("mainNav"),burger=document.querySelector(".burger");
-  var GROUPS={basma:[],inspire:[],links:[],assess:[],bulletins:[],grade:[],practices:[],ld:[],discuss:[],room:["","غرفة النقاش","#discuss"],needs:[],tools:[],resources:[],supervisor:[]};
+  var GROUPS={grades:[],badges:[],basma:[],inspire:[],links:[],assess:[],bulletins:[],practices:[],ld:[],discuss:[],room:["","غرفة النقاش","#discuss"],grade:["","الصفوف","#grades"],needs:[],tools:[],resources:[],supervisor:[]};
   function closeAll(ex){document.querySelectorAll(".dd.open").forEach(function(x){if(x!==ex){x.classList.remove("open");x.querySelector(".dd-btn").setAttribute("aria-expanded","false");}});}
   document.querySelectorAll(".dd-btn").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var dd=b.parentNode,o=!dd.classList.contains("open");closeAll(dd);dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});
   document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeAll();});
@@ -3207,7 +3205,7 @@ buildStatic();route();renderAll();
     var view=(document.querySelector(".view.on")||{}).id||"v-home";view=view.replace("v-","");
     document.querySelectorAll(".dd").forEach(function(dd){dd.classList.toggle("active",!!dd.querySelector("a[aria-current='page']"));});
     closeAll();nav.classList.remove("open");if(burger){burger.setAttribute("aria-expanded","false");burger.textContent="☰";}
-    document.querySelectorAll(".bbar a").forEach(function(a){a.classList.toggle("on",a.dataset.b===(view==="room"?"discuss":view));});
+    document.querySelectorAll(".bbar a").forEach(function(a){a.classList.toggle("on",a.dataset.b===(view==="room"?"discuss":view==="grade"?"grades":view));});
     var c=document.getElementById("crumbs");c.replaceChildren();
     if(view==="home")return;
     function add(node){if(c.childNodes.length){var i=document.createElement("i");i.textContent="‹";c.append(i);}c.append(node);}
