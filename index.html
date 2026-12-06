@@ -934,6 +934,7 @@ body.gated{overflow:hidden}
 .semsw button{font-size:14.5px}
 
 /* ===== الواجهة المبسطة ===== */
+.hm-greet{display:flex;justify-content:center;margin:4px 0 14px}.hm-greet:empty{display:none}
 .hm-hero{display:flex;align-items:center;gap:18px;padding:20px 24px;background:linear-gradient(135deg,#ffffff,#f1f8f6);border-top:4px solid var(--teal)}
 .hm-hero h2{margin:0;font-size:clamp(24px,3vw,32px);color:var(--teal)}
 .hm-hero .slogan{color:#c07a12;font-weight:700}
@@ -1013,6 +1014,53 @@ body.gated{overflow:hidden}
 .lk{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;padding:14px 16px}.lk-ic{font-size:32px;grid-row:span 1}.lk-b{display:flex;flex-direction:column}.lk-b b{font-size:16.5px}.lk-b small{color:var(--muted);line-height:1.6}.lk-a{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px}
 @media(max-width:900px){.hm-two{grid-template-columns:1fr}.bs-levels{grid-template-columns:1fr}}
 @media(max-width:560px){.hm-tiles{grid-template-columns:repeat(2,1fr)}.hm-grades{grid-template-columns:repeat(3,1fr)}.hm-t{min-height:120px}}
+
+.bs-top{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#163f52,#1f5d6e);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:16px}
+.bs-home,.bs-back{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:20px;cursor:pointer;font:inherit}
+.bs-back{margin-inline-start:auto;font-size:22px}
+.bs-tt{display:flex;flex-direction:column}.bs-tt b{font-size:20px}.bs-tt small{opacity:.85}
+.bs-choose{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bs-mode{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:right;font:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:22px;color:var(--ink);transition:.2s}
+.bs-mode:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.bs-mode .bm-ic{font-size:40px;letter-spacing:4px}.bs-mode b{font-size:22px;color:var(--c)}.bs-mode small{color:var(--muted);line-height:1.8;font-size:14.5px}
+.bs-mode .bm-go{margin-top:6px;background:var(--c);color:#fff;border-radius:12px;padding:6px 16px;font-weight:700}
+.bs-priv{grid-column:1/-1;color:#6a3f9e;margin:0}
+.bs-choose[hidden],.bs-back[hidden],#bsBoard[hidden],#bsLevelsWrap[hidden]{display:none!important}
+.bs-gh{margin:16px 2px 8px;color:var(--muted);font-size:15px}
+.bs-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bs-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;background:var(--paper);border:1px solid #cfdde0;border-radius:16px;font:inherit;cursor:pointer;color:var(--ink);transition:.2s}
+.bs-tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.07)}
+.bs-tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#e7f1f1;border:1px solid #c9dcdc}
+.bs-tile.tool .ic{background:#fbe7b8;border-color:#efd08a}
+.bs-tile b{font-size:16px}
+.bs-pane{padding:18px 20px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.bs-ph2{margin:0;color:var(--teal);font-size:20px}
+.bs-pane textarea{font:inherit;font-size:14px;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bs-pane input,.bs-pane select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.bs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bs-li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.bs-pt{background:#fff6dd;color:#8a5a00;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700}
+.bs-sum{font-weight:700}
+.bs-att{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bs-a{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:2px solid;font:inherit;cursor:pointer;text-align:center}
+.bs-a.p{border-color:#9fd3b4;background:#eef8f1}.bs-a.l{border-color:#f0d49a;background:#fff8e6}.bs-a.a{border-color:#f0a8a8;background:#fdeeee}
+.bs-stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.bs-st{border:1px solid var(--line);border-top:4px solid var(--c,#c9962e);border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.bs-st.top{box-shadow:0 0 0 3px #f6d78b}.bs-st .v{font-size:30px;font-weight:900;color:#c07a12}
+.bs-path{display:flex;flex-direction:column;gap:4px;overflow-x:auto}
+.bs-pr{display:grid;grid-template-columns:150px repeat(auto-fit,minmax(32px,40px)) minmax(120px,1fr);gap:4px;align-items:center}
+.bs-pr.hd span{font-size:12px;color:var(--muted);text-align:center}
+.bs-pr .c{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;color:#fff;font-weight:900}
+.bs-pr .c.on{background:#1f9d55;border-color:#1f9d55}
+.bs-bar{position:relative;height:18px;display:flex;align-items:center;background:var(--soft);border-radius:999px;overflow:hidden}.bs-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#0e7c78,#c9962e);right:auto}.bs-bar em{position:relative;font-size:11.5px;font-style:normal;font-weight:800;padding:0 8px}
+.bs-tt{} .bs-pane .bs-tt{display:grid;grid-template-columns:80px repeat(8,1fr);gap:4px;overflow-x:auto}
+.bs-pane .bs-tt .h{font-weight:700;font-size:13px;color:var(--muted);text-align:center;align-self:center}
+.bs-pane .bs-tt input{width:100%;min-width:56px;text-align:center;padding:6px 2px}.bs-pane .bs-tt input.today{border-color:#c9962e;background:#fff8e6}
+.bs-big{font-size:clamp(36px,8vw,84px);font-weight:900;text-align:center;color:var(--teal);padding:16px 0;min-height:1.3em}
+.bs-big.warn{color:#c07a12}.bs-big.end{color:#c0262c}
+.bs-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bs-g{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}.bs-g b{color:var(--teal)}
+@media(max-width:700px){.bs-choose{grid-template-columns:1fr}.bs-tiles{grid-template-columns:repeat(3,1fr)}.bs-tile{padding:14px 4px}.bs-tile b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1029,7 +1077,7 @@ body.gated{overflow:hidden}
     </div>
     <nav class="tabs" id="mainNav" aria-label="أقسام المنصة">
       <a href="#home" data-v="home">🏠 الرئيسية</a>
-      <a href="#grade-1" data-v="grade">📚 الصفوف</a>
+      <a href="#grades" data-v="grades">📚 الصفوف</a>
       <a href="#basma" data-v="basma">🫆 بصمة أثر</a>
       <a href="#inspire" data-v="inspire">✨ تجارب تلهم الميدان</a>
       <a href="#discuss" data-v="discuss">💬 غرفة النقاش</a>
@@ -1045,36 +1093,16 @@ body.gated{overflow:hidden}
 
   <!-- HOME -->
   <section class="view" id="v-home">
-    <div class="card hm-hero">
-      <img class="hm-logo" src="img/logo-180.png" alt="" width="84" height="84">
-      <div><div class="greet" id="greet" aria-live="polite"></div><h2>منصة أثر</h2><div class="slogan">معًا نُلهم... لنصنع أثرًا</div><p class="sm muted" style="margin:4px 0 0">مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات · اختر/ي صفك لتجد دروسه كاملة</p></div>
-    </div>
-
-    <div class="sec" id="homeGrades">
-      <div class="hm-h"><h2>📚 الصفوف</h2><div id="homeSem"></div></div>
-      <p class="sm muted" id="homeSemTxt" style="margin:-4px 0 10px"></p>
-      <div class="hm-grades" id="gradeTiles"></div>
-    </div>
-
-    <div class="card tw" id="thisWeek" aria-live="polite"></div>
-
+    <div class="hm-greet"><span class="greet" id="greet" aria-live="polite"></span></div>
     <div class="sec">
       <div class="hm-h"><h2>🧭 أقسام المنصة</h2></div>
       <div class="hm-tiles" id="hmTiles"></div>
     </div>
-
-    <div class="sec hm-two">
-      <div class="card lb" id="lbBox"></div>
-      <div class="card hm-stats" id="hmStats"></div>
-    </div>
-
-    <div class="sec" id="myBadges"></div>
-
+    <div class="sec"><div class="card hm-stats" id="hmStats"></div></div>
     <div class="sec">
       <div class="hm-h"><h2>📺 قنوات تعليمية</h2></div>
       <div class="hm-ch" id="hmChannels"></div>
     </div>
-
     <div hidden aria-hidden="true">
       <span id="k-teachers"></span><span id="k-practices"></span><span id="k-rooms"></span><span id="k-schools"></span><span id="k-visitors"></span>
       <div id="pollBox"></div><div id="feed"></div><div id="latest"></div><span id="ldHomeCount"></span><small id="bulCount"></small>
@@ -1082,16 +1110,39 @@ body.gated{overflow:hidden}
     </div>
   </section>
 
+  <!-- GRADES -->
+  <section class="view" id="v-grades">
+    <div class="hm-h"><h2>📚 الصفوف</h2><div id="homeSem"></div></div>
+    <p class="sm muted" id="homeSemTxt" style="margin:-4px 0 12px"></p>
+    <div class="hm-grades" id="gradeTiles"></div>
+    <div class="card tw" id="thisWeek" aria-live="polite" style="margin-top:18px"></div>
+  </section>
+
+  <!-- BADGES -->
+  <section class="view" id="v-badges">
+    <div class="sec-h"><div><h2>🏅 النقاط والشارات</h2><p>كل مشاركة تمنحك نقاطًا وشارات: التجربة 10 نقاط، والمشاركة في النقاش 3، وكل تفاعل يصل تجربتك 2</p></div></div>
+    <div class="card lb" id="lbBox"></div>
+    <div class="sec" id="myBadges"></div>
+  </section>
+
   <!-- BASMA -->
   <section class="view" id="v-basma">
-    <div class="card ghead bs-head">
-      <div><span class="eyebrow">أداة التمايز بثلاثة مستويات</span><h2>🫆 بصمة أثر</h2>
-        <p class="muted" style="max-width:72ch;margin:4px 0 0">وزّع/ي طلبة صفك على ثلاثة مستويات، وأضف/أضيفي أسئلة لكل مستوى، ثم اختر/ي طالبًا من المستوى المطلوب. الطالب الذي يجيب يُحذف من القائمة ليأخذ زملاؤه دورهم، ويبقى ذلك محفوظًا للحصص القادمة حتى تعيد/ين الجولة.</p>
-        <p class="sm" style="margin:8px 0 0;color:#6a3f9e">🔒 أسماء الطلبة تُحفظ على جهازك فقط ولا تُرفع إلى المنصة.</p></div>
+    <div class="bs-top">
+      <a class="bs-home" href="#home" aria-label="الرئيسية">🏠</a>
+      <div class="bs-tt"><b id="bsTitle">🫆 بصمة أثر</b><small id="bsSub">اختر/ي طريقتك · البيانات محفوظة على جهازك</small></div>
+      <button class="bs-back" type="button" id="bsBack" aria-label="رجوع" hidden>→</button>
     </div>
+    <div id="bsChoose" class="bs-choose">
+      <button type="button" class="bs-mode" data-mode="levels" style="--c:#6a3f9e"><span class="bm-ic">🏰⛵🌄</span><b>مستويات أثر</b><small>نزوى · صور · عبري: وزّع/ي طلبتك على ثلاثة مستويات، ولكل مستوى أسئلته، واختر/ي من يجيب بعدل</small><span class="bm-go">ابدأ ←</span></button>
+      <button type="button" class="bs-mode" data-mode="board" style="--c:#163f52"><span class="bm-ic">🧑‍🏫</span><b>لوحة المعلم</b><small>صفوفي وطلابي والحضور ونجوم أثر وسُلّم الإنجاز وجدولي، مع أدوات الحصة: سهم الحظ وفِرَق أثر وساعة الحصة</small><span class="bm-go">افتح اللوحة ←</span></button>
+      <p class="sm bs-priv">🔒 أسماء الطلبة وبياناتهم تُحفظ على جهازك فقط ولا تُرفع إلى المنصة.</p>
+    </div>
+    <div id="bsLevelsWrap" hidden>
     <div class="card bs-classes"><b>صفّي:</b><div class="chips" id="bsClasses"></div><span class="bs-new"><input id="bsNewClass" placeholder="مثال: ٧/١" maxlength="20" aria-label="اسم الصف الجديد"><button class="btn s pri" type="button" id="bsAddClass">+ صف جديد</button><button class="btn s" type="button" id="bsDelClass" title="حذف الصف الحالي">🗑️</button></span></div>
     <div class="bs-levels" id="bsLevels"></div>
     <div class="card bs-play" id="bsPlay"></div>
+    </div>
+    <div id="bsBoard" hidden></div>
   </section>
 
   <!-- INSPIRE -->
@@ -1370,7 +1421,7 @@ body.gated{overflow:hidden}
 </main>
 <nav class="bbar" aria-label="اختصارات">
   <a href="#home" data-b="home"><span>🏠</span>الرئيسية</a>
-  <a href="#grade-1" data-b="grade"><span>📚</span>الصفوف</a>
+  <a href="#grades" data-b="grades"><span>📚</span>الصفوف</a>
   <button type="button" data-act="new-practice" class="plus" aria-label="شارك/ي تجربة"><span>+</span></button>
   <a href="#basma" data-b="basma"><span>🫆</span>بصمة أثر</a>
   <a href="#discuss" data-b="discuss"><span>💬</span>النقاش</a>
@@ -1693,15 +1744,15 @@ function route(){
   else if(/^room-[a-z0-9-]+$/.test(h)){v="room";st.room=h.slice(5);}
   else if(h==="ideas"){v="needs";setTimeout(()=>{const t=document.getElementById("ideasSec");if(t)t.scrollIntoView();},40);}
   else if(h==="ld-list"){v="ld";setTimeout(()=>{const t=document.getElementById("ld-list");if(t)t.scrollIntoView();},30);}
-  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links"].includes(h))v=h;
+  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges"].includes(h))v=h;
   else if(h==="initiatives")v="supervisor";
   else if(h==="assess")v="assess";
   else if(h==="bulletins"){v="bulletins";renderBulletins();}
   else if(h==="prep"){v="home";try{history.replaceState(null,"","#home");}catch(e){}setTimeout(()=>{openPrep(myGrades()[0]||st.curGrade||1,"","");},30);}
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
-  const tab=v==="room"?"discuss":v;
+  const tab=v==="room"?"discuss":v==="grade"?"grades":v;
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  if(v==="grade"){document.querySelector('nav.tabs a[data-v="grade"]').setAttribute("href","#grade-"+st.curGrade);renderGrade();}
+  if(v==="grade"){renderGrade();}
   if(v==="room")renderRoom();
   if(v==="assess")renderAssess();
   if(v==="basma")renderBasma();
@@ -1754,6 +1805,7 @@ function renderHome(){
   renderBoard();try{renderMyBadges();}catch(e){console.error(e);}
 }
 const HM_TILES=[
+  {ic:"📚",t:"الصفوف",d:"دروس كل صف وفق الخطة",h:"#grades",c:"#0e7c78"},
   {ic:"🤝",t:"صعوبات التعلم",h:"#ld",c:"#8a3f9e"},
   {ic:"🫆",t:"بصمة أثر",d:"التمايز بثلاثة مستويات",h:"#basma",c:"#6a3f9e"},
   {ic:"✨",t:"تجارب تلهم الميدان",d:"مبادرات وأعمال لكل صف",h:"#inspire",c:"#c9962e"},
@@ -1766,6 +1818,7 @@ const HM_TILES=[
   {ic:"💡",t:"مقترحات تطوير المنصة",h:"#ideas",c:"#d0662b"},
   {ic:"🎯",t:"الاحتياجات التدريبية",h:"#needs",c:"#b5487a"},
   {ic:"🔗",t:"روابط مهمة",d:"نور · إجادة · مورد…",h:"#links",c:"#2a7f7a"},
+  {ic:"🏅",t:"النقاط والشارات",d:"الأكثر تفاعلًا وشاراتي",h:"#badges",c:"#c9962e"},
   {ic:"⭐",t:"ركن الإشراف",h:"#supervisor",c:"#9a6b12"},
   {ic:"🟢",t:"مجموعة واتساب",d:"انضم/ي إلى مجتمعنا",wa:true,c:"#25a35a"}
 ];
@@ -1841,7 +1894,15 @@ function bsLoad(){try{return JSON.parse(localStorage.getItem(BS_KEY)||"null")||{
 function bsSave(d){try{localStorage.setItem(BS_KEY,JSON.stringify(d));}catch(e){toast("تعذّر الحفظ على هذا الجهاز");}}
 function bsCls(d){if(!d.cur||!d.classes[d.cur]){const k=Object.keys(d.classes)[0];if(k)d.cur=k;else{d.classes["صفي"]={};d.cur="صفي";}}const c=d.classes[d.cur];BS_LV.forEach(l=>{c[l.k]=c[l.k]||{names:[],qs:[],done:[],qdone:[]};});return c;}
 const bsPick={lv:"nz",name:"",q:""};
-function renderBasma(){const d=bsLoad();const c=bsCls(d);bsSave(d);
+st.bsMode=st.bsMode||"";st.bsTool=st.bsTool||"";
+function renderBasma(){
+  const mode=st.bsMode;$("#bsChoose").hidden=!!mode;$("#bsLevelsWrap").hidden=mode!=="levels";$("#bsBoard").hidden=mode!=="board";$("#bsBack").hidden=!mode;
+  const T={"":["🫆 بصمة أثر","اختر/ي طريقتك · البيانات محفوظة على جهازك"],levels:["🏰 مستويات أثر","نزوى · صور · عبري · البيانات محفوظة على جهازك"],board:["🧑‍🏫 لوحة المعلم","لوحة بصمة أثر · البيانات محفوظة على جهازك"]};
+  $("#bsTitle").textContent=T[mode][0];$("#bsSub").textContent=T[mode][1];
+  if(mode==="board"){renderBoardBS();return;}
+  if(mode!=="levels")return;
+  renderLevelsBS();}
+function renderLevelsBS(){const d=bsLoad();const c=bsCls(d);bsSave(d);
   const CL=$("#bsClasses");CL.replaceChildren();Object.keys(d.classes).forEach(k=>CL.append(el("button",{class:"chip",type:"button","aria-pressed":String(k===d.cur),onclick:()=>{const D=bsLoad();D.cur=k;bsSave(D);bsPick.name="";renderBasma();}},k)));
   const LV=$("#bsLevels");LV.replaceChildren();
   BS_LV.forEach(l=>{const x=c[l.k];const left=x.names.filter(nm=>!x.done.includes(nm));
@@ -1869,6 +1930,83 @@ function renderBasma(){const d=bsLoad();const c=bsCls(d);bsSave(d);
 }
 $("#bsDelClass").addEventListener("click",()=>{const D=bsLoad();if(!D.cur)return;if(!confirm("حذف الصف «"+D.cur+"» وأسماء طلبته وأسئلته من هذا الجهاز؟"))return;delete D.classes[D.cur];D.cur="";bsSave(D);bsPick.name="";renderBasma();toast("حُذف الصف");});
 $("#bsAddClass").addEventListener("click",()=>{const v=$("#bsNewClass").value.trim();if(!v){toast("اكتب/ي اسم الصف");return;}const D=bsLoad();D.classes[v]=D.classes[v]||{};D.cur=v;bsSave(D);$("#bsNewClass").value="";bsPick.name="";renderBasma();});
+document.querySelectorAll(".bs-mode").forEach(b=>b.addEventListener("click",()=>{st.bsMode=b.dataset.mode;st.bsTool="";renderBasma();scrollTo(0,0);}));
+$("#bsBack").addEventListener("click",()=>{if(st.bsMode==="board"&&st.bsTool){st.bsTool="";}else st.bsMode="";bsStopTimer();renderBasma();scrollTo(0,0);});
+const BS_TOOLS=[{g:"لوحة الصف",items:[{k:"classes",ic:"🏫",t:"صفوفي"},{k:"students",ic:"👥",t:"طلابي"},{k:"att",ic:"✅",t:"حاضرون"},{k:"stars",ic:"⭐",t:"نجوم أثر"},{k:"path",ic:"🪜",t:"سُلّم الإنجاز"},{k:"tt",ic:"🗓️",t:"جدولي"}]},
+  {g:"أدوات الحصة",tools:true,items:[{k:"draw",ic:"🎯",t:"سهم الحظ"},{k:"groups",ic:"🤝",t:"فِرَق أثر"},{k:"timer",ic:"⏳",t:"ساعة الحصة"}]}];
+const BS_GNAMES=["نزوى","صور","عبري","صلالة","بهلاء","مسقط","صحار","الرستاق","نخل","سمائل","إبراء","خصب"];
+function bsStu(c){const set=[];BS_LV.forEach(l=>(c[l.k].names||[]).forEach(n=>{if(!set.includes(n))set.push(n);}));(c.extra||[]).forEach(n=>{if(!set.includes(n))set.push(n);});return set;}
+function bsLvOf(c,n){const l=BS_LV.find(l=>(c[l.k].names||[]).includes(n));return l||null;}
+const bsToday=()=>new Date().toISOString().slice(0,10);
+let bsTimer={left:300,tot:300,iv:null};
+function bsStopTimer(){if(bsTimer.iv){clearInterval(bsTimer.iv);bsTimer.iv=null;}}
+function bsUpd(fn){const D=bsLoad();const C=bsCls(D);fn(C,D);bsSave(D);renderBoardBS();}
+function renderBoardBS(){const B=$("#bsBoard");B.replaceChildren();const D=bsLoad();const C=bsCls(D);bsSave(D);
+  const bar=el("div",{class:"card bs-classes"},el("b",{text:"الصف الحالي:"}),el("div",{class:"chips"},...Object.keys(D.classes).map(k=>el("button",{class:"chip",type:"button","aria-pressed":String(k===D.cur),onclick:()=>{const X=bsLoad();X.cur=k;bsSave(X);renderBoardBS();}},k))),el("span",{class:"sm muted",style:"margin-inline-start:auto",text:bsStu(C).length+" طالبًا/طالبة"}));
+  B.append(bar);
+  if(!st.bsTool){BS_TOOLS.forEach(g=>{B.append(el("h3",{class:"bs-gh",text:g.g}),el("div",{class:"bs-tiles"},...g.items.map(t=>el("button",{class:"bs-tile"+(g.tools?" tool":""),type:"button",onclick:()=>{st.bsTool=t.k;renderBoardBS();scrollTo(0,0);}},el("span",{class:"ic",text:t.ic}),el("b",{text:t.t})))));});return;}
+  const tool=[].concat(...BS_TOOLS.map(g=>g.items)).find(t=>t.k===st.bsTool);
+  const P=el("div",{class:"card bs-pane"},el("h3",{class:"bs-ph2"},tool.ic+" "+tool.t));B.append(P);
+  const stu=bsStu(C);
+  const needStu=()=>{P.append(el("p",{class:"muted",text:"أضف/أضيفي أسماء طلبتك أولًا من «طلابي»."}),el("button",{class:"btn s pri",type:"button",onclick:()=>{st.bsTool="students";renderBoardBS();}},"👥 طلابي"));};
+  if(st.bsTool==="classes"){
+    const inp=el("input",{placeholder:"اسم الصف، مثل ٧/٢",maxlength:"20"});
+    P.append(el("div",{class:"bs-row"},inp,el("button",{class:"btn s pri",type:"button",onclick:()=>{const v=inp.value.trim();if(!v)return;const X=bsLoad();X.classes[v]=X.classes[v]||{};X.cur=v;bsSave(X);renderBoardBS();}},"+ إضافة صف")));
+    Object.keys(D.classes).forEach(k=>{const X=D.classes[k];BS_LV.forEach(l=>{X[l.k]=X[l.k]||{names:[]};});const n=bsStu(X).length;
+      P.append(el("div",{class:"bs-li"},el("b",{text:"🏫 "+k}),el("small",{class:"muted",text:n+" طالبًا/طالبة"}),el("span",{style:"margin-inline-start:auto;display:flex;gap:6px"},
+        el("button",{class:"btn s",type:"button",onclick:()=>{const Y=bsLoad();Y.cur=k;bsSave(Y);st.bsTool="students";renderBoardBS();}},"فتح"),
+        el("button",{class:"btn s danger",type:"button",onclick:()=>{if(!confirm("حذف الصف «"+k+"» وكل بياناته من هذا الجهاز؟"))return;const Y=bsLoad();delete Y.classes[k];if(Y.cur===k)Y.cur="";bsSave(Y);renderBoardBS();}},"حذف"))));});}
+  if(st.bsTool==="students"){
+    const ta=el("textarea",{placeholder:"أضف/أضيفي أسماء جديدة: اسم في كل سطر (يمكن اللصق من Excel)"});
+    const lvSel=el("select",null,el("option",{value:"",text:"بلا مستوى"}),...BS_LV.map(l=>el("option",{value:l.k,text:l.ic+" "+l.t})));
+    P.append(ta,el("div",{class:"bs-row"},el("span",{text:"المستوى:"}),lvSel,el("button",{class:"btn s pri",type:"button",onclick:()=>{const names=ta.value.split(/\n|\t/).map(t=>t.trim()).filter(Boolean);if(!names.length)return;bsUpd(X=>{names.forEach(n=>{BS_LV.forEach(l=>{X[l.k].names=X[l.k].names.filter(x=>x!==n);});X.extra=(X.extra||[]).filter(x=>x!==n);if(lvSel.value)X[lvSel.value].names.push(n);else X.extra.push(n);});});toast("أُضيف "+names.length+" اسمًا");}},"+ إضافة")));
+    if(!stu.length)P.append(el("p",{class:"muted",text:"لا يوجد طلبة بعد."}));
+    stu.forEach(n=>{const l=bsLvOf(C,n);const sel=el("select",{onchange:e=>bsUpd(X=>{BS_LV.forEach(L=>{X[L.k].names=X[L.k].names.filter(x=>x!==n);});X.extra=(X.extra||[]).filter(x=>x!==n);if(e.target.value)X[e.target.value].names.push(n);else X.extra.push(n);})},el("option",{value:"",text:"بلا مستوى"}),...BS_LV.map(L=>el("option",{value:L.k,text:L.ic+" "+L.t})));sel.value=l?l.k:"";
+      P.append(el("div",{class:"bs-li"},el("b",{text:n}),el("span",{class:"bs-pt",text:"⭐ "+((C.pts||{})[n]||0)}),el("span",{style:"margin-inline-start:auto;display:flex;gap:6px;align-items:center"},sel,el("button",{class:"btn s danger",type:"button","aria-label":"حذف "+n,onclick:()=>bsUpd(X=>{BS_LV.forEach(L=>{X[L.k].names=X[L.k].names.filter(x=>x!==n);});X.extra=(X.extra||[]).filter(x=>x!==n);})},"×"))));});}
+  if(st.bsTool==="att"){if(!stu.length)return needStu();
+    const dIn=el("input",{type:"date",value:st.bsDate||bsToday(),onchange:e=>{st.bsDate=e.target.value;renderBoardBS();}});const day=st.bsDate||bsToday();const A=((C.att||{})[day])||{};
+    const cnt=k=>stu.filter(n=>(A[n]||"p")===k).length;
+    P.append(el("div",{class:"bs-row"},el("span",{text:"التاريخ:"}),dIn,el("span",{class:"bs-sum",text:"✅ "+cnt("p")+" · ⏰ "+cnt("l")+" · ❌ "+cnt("a")}),el("button",{class:"btn s",type:"button",onclick:()=>{const rows=[["الطالب/ة","المستوى",...Object.keys(C.att||{}).sort()]];stu.forEach(n=>{const l=bsLvOf(C,n);rows.push([n,l?l.t:"",...Object.keys(C.att||{}).sort().map(dd=>({p:"حاضر",a:"غائب",l:"متأخر"})[(C.att[dd]||{})[n]||"p"])]);});const csv="﻿"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="الحضور-"+D.cur+".csv";a.click();}},"⬇ تصدير CSV")));
+    const grid=el("div",{class:"bs-att"});stu.forEach(n=>{const v=A[n]||"p";const nx={p:"l",l:"a",a:"p"};grid.append(el("button",{class:"bs-a "+v,type:"button",onclick:()=>bsUpd(X=>{X.att=X.att||{};X.att[day]=X.att[day]||{};X.att[day][n]=nx[v];})},el("b",{text:n}),el("small",{text:{p:"✅ حاضر",l:"⏰ متأخر",a:"❌ غائب"}[v]})));});
+    P.append(el("p",{class:"sm muted",text:"اضغط/ي على اسم الطالب لتبديل حالته: حاضر ← متأخر ← غائب"}),grid);}
+  if(st.bsTool==="stars"){if(!stu.length)return needStu();const pts=C.pts||{};const top=Math.max(0,...stu.map(n=>pts[n]||0));
+    const grid=el("div",{class:"bs-stars"});stu.slice().sort((a,b)=>(pts[b]||0)-(pts[a]||0)).forEach(n=>{const v=pts[n]||0;const l=bsLvOf(C,n);
+      grid.append(el("div",{class:"bs-st"+(v&&v===top?" top":""),style:l?"--c:"+l.c:""},el("b",{text:(v&&v===top?"👑 ":"")+n}),el("span",{class:"v num",text:String(v)}),el("div",{class:"bs-row",style:"justify-content:center"},el("button",{class:"btn s",type:"button",onclick:()=>bsUpd(X=>{X.pts=X.pts||{};X.pts[n]=Math.max(0,(X.pts[n]||0)-1);})},"−"),el("button",{class:"btn s pri",type:"button",onclick:()=>bsUpd(X=>{X.pts=X.pts||{};X.pts[n]=(X.pts[n]||0)+1;})},"+ ⭐"))));});
+    P.append(grid,el("div",{class:"bs-row"},el("button",{class:"btn s",type:"button",onclick:()=>{if(confirm("تصفير نقاط الصف؟"))bsUpd(X=>{X.pts={};});}},"🔄 تصفير النقاط")));}
+  if(st.bsTool==="path"){if(!stu.length)return needStu();const items=(C.path&&C.path.items)||[];
+    const ta=el("textarea",{placeholder:"محطات الإنجاز: مهارة أو درس في كل سطر (مثال: إنشاء مجلد، حفظ ملف…)"});ta.value=items.join("\n");
+    P.append(ta,el("div",{class:"bs-row"},el("button",{class:"btn s pri",type:"button",onclick:()=>bsUpd(X=>{X.path=X.path||{done:{}};X.path.items=ta.value.split("\n").map(t=>t.trim()).filter(Boolean);})},"💾 حفظ المحطات")));
+    if(items.length){const done=(C.path.done)||{};const tb=el("div",{class:"bs-path"});
+      tb.append(el("div",{class:"bs-pr hd"},el("span",{text:"الطالب/ة"}),...items.map((t,i)=>el("span",{class:"c",title:t,text:String(i+1)})),el("span",{text:"التقدم"})));
+      stu.forEach(n=>{const dn=done[n]||[];const pc=Math.round(dn.length*100/items.length);
+        tb.append(el("div",{class:"bs-pr"},el("b",{text:n}),...items.map((t,i)=>el("button",{class:"c"+(dn.includes(i)?" on":""),type:"button",title:t,onclick:()=>bsUpd(X=>{const DD=X.path.done=X.path.done||{};const arr=DD[n]=DD[n]||[];const j=arr.indexOf(i);if(j>=0)arr.splice(j,1);else arr.push(i);})},dn.includes(i)?"✓":"")),el("span",{class:"bs-bar"},el("i",{style:"width:"+pc+"%"}),el("em",{text:pc+"%"}))));});
+      P.append(el("p",{class:"sm muted",text:items.map((t,i)=>(i+1)+". "+t).join(" · ")}),tb);}}
+  if(st.bsTool==="tt"){const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];const TT=D.tt||{};const g=el("div",{class:"bs-tt"});
+    g.append(el("span",{class:"h"}),...[1,2,3,4,5,6,7,8].map(i=>el("span",{class:"h",text:"ح"+i})));
+    days.forEach((dname,di)=>{g.append(el("span",{class:"h",text:dname}));[1,2,3,4,5,6,7,8].forEach(pi=>{const key=di+"-"+pi;const inp=el("input",{value:TT[key]||"",placeholder:"—",onchange:e=>{const X=bsLoad();X.tt=X.tt||{};X.tt[key]=e.target.value.trim();bsSave(X);},"aria-label":dname+" الحصة "+pi});g.append(inp);});});
+    P.append(el("p",{class:"sm muted",text:"اكتب/ي اسم الصف في خانة كل حصة؛ يُحفظ تلقائيًا. حصة اليوم تظهر مميّزة."}),g);
+    const td=new Date().getDay();if(td<=4){g.querySelectorAll("input").forEach((x,i)=>{if(Math.floor(i/8)===td)x.classList.add("today");});}}
+  if(st.bsTool==="draw"){if(!stu.length)return needStu();const day=bsToday();const A=((C.att||{})[day])||{};
+    st.bsDrawLv=st.bsDrawLv||"";const pool=stu.filter(n=>(A[n]||"p")!=="a").filter(n=>!st.bsDrawLv||(bsLvOf(C,n)||{}).k===st.bsDrawLv);const drawn=C.drawn||[];const left=pool.filter(n=>!drawn.includes(n));
+    P.append(el("div",{class:"bs-row"},el("button",{class:"chip",type:"button","aria-pressed":String(!st.bsDrawLv),onclick:()=>{st.bsDrawLv="";renderBoardBS();}},"كل الطلبة"),...BS_LV.map(l=>el("button",{class:"chip",type:"button","aria-pressed":String(st.bsDrawLv===l.k),onclick:()=>{st.bsDrawLv=l.k;renderBoardBS();}},l.ic+" "+l.t))));
+    const big=el("div",{class:"bs-big",text:st.bsDrawn||"🎯"});
+    P.append(big,el("div",{class:"bs-row",style:"justify-content:center"},el("button",{class:"btn pri",type:"button",onclick:()=>{if(!left.length){toast("شارك الجميع! أعد/أعيدي الجولة.");return;}let k=0;const iv=setInterval(()=>{big.textContent=left[Math.floor(Math.random()*left.length)];if(++k>14){clearInterval(iv);const w=left[Math.floor(Math.random()*left.length)];st.bsDrawn=w;bsUpd(X=>{X.drawn=(X.drawn||[]).concat(w);});}},70);}},"🎯 أطلق سهم الحظ"),el("button",{class:"btn s",type:"button",onclick:()=>{st.bsDrawn="";bsUpd(X=>{X.drawn=[];});}},"🔄 جولة جديدة")),
+      el("p",{class:"sm muted",style:"text-align:center",text:"المتبقون: "+left.length+" · لا يدخل الغائبون اليوم في القرعة · لا يتكرر الاسم حتى تبدأ جولة جديدة"}));}
+  if(st.bsTool==="groups"){if(!stu.length)return needStu();st.bsGN=st.bsGN||4;st.bsGMix=st.bsGMix!=null?st.bsGMix:true;
+    const nIn=el("input",{type:"number",min:"2",max:"12",value:String(st.bsGN),style:"width:80px",onchange:e=>{st.bsGN=Math.max(2,Math.min(12,+e.target.value||4));}});
+    const mix=el("select",{onchange:e=>{st.bsGMix=e.target.value==="1";}},el("option",{value:"1",text:"متنوّعة المستويات (نزوى وصور وعبري في كل فريق)"}),el("option",{value:"0",text:"عشوائية"}),el("option",{value:"2",text:"حسب المستوى (كل فريق من مستوى واحد)"}));mix.value=st.bsGMix===true?"1":st.bsGMix==="lv"?"2":"0";mix.onchange=e=>{st.bsGMix=e.target.value==="1"?true:e.target.value==="2"?"lv":false;};
+    P.append(el("div",{class:"bs-row"},el("span",{text:"عدد الفرق:"}),nIn,mix,el("button",{class:"btn s pri",type:"button",onclick:()=>{const day=bsToday();const A=((C.att||{})[day])||{};const present=stu.filter(n=>(A[n]||"p")!=="a");const sh=a=>a.slice().sort(()=>Math.random()-.5);const N=Math.min(st.bsGN,present.length);let groups=Array.from({length:N},()=>[]);
+      if(st.bsGMix===true){let order=[];BS_LV.forEach(l=>order=order.concat(sh(present.filter(n=>(bsLvOf(C,n)||{}).k===l.k))));order=order.concat(sh(present.filter(n=>!bsLvOf(C,n))));order.forEach((n,i)=>groups[i%N].push(n));}
+      else if(st.bsGMix==="lv"){groups=[];BS_LV.forEach(l=>{const m=sh(present.filter(n=>(bsLvOf(C,n)||{}).k===l.k));const k=Math.max(1,Math.round(m.length/Math.max(1,Math.ceil(present.length/N))));for(let i=0;i<k&&m.length;i++)groups.push([]);const base=groups.length-k;m.forEach((n,i)=>groups[base+(i%k)].push(n));});const rest=present.filter(n=>!bsLvOf(C,n));if(rest.length)groups.push(sh(rest));}
+      else sh(present).forEach((n,i)=>groups[i%N].push(n));
+      st.bsGroups=groups.filter(g=>g.length);renderBoardBS();}},"🤝 كوّن الفرق")));
+    if(st.bsGroups){const G=el("div",{class:"bs-groups"});st.bsGroups.forEach((g,i)=>G.append(el("div",{class:"bs-g"},el("b",{text:"فريق "+BS_GNAMES[i%BS_GNAMES.length]}),...g.map(n=>{const l=bsLvOf(C,n);return el("span",{text:(l?l.ic+" ":"")+n});}))));P.append(G);}}
+  if(st.bsTool==="timer"){const big=el("div",{class:"bs-big num",id:"bsT"});const draw=()=>{const m=Math.floor(bsTimer.left/60),x=bsTimer.left%60;big.textContent=String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");big.classList.toggle("end",bsTimer.left<=0);big.classList.toggle("warn",bsTimer.left>0&&bsTimer.left<=30);};draw();
+    const set=m=>{bsStopTimer();bsTimer.tot=bsTimer.left=m*60;renderBoardBS();};
+    P.append(el("div",{class:"bs-row",style:"justify-content:center"},...[1,2,3,5,10,15,20].map(m=>el("button",{class:"chip",type:"button",onclick:()=>set(m)},m+" د"))),big,
+      el("div",{class:"bs-row",style:"justify-content:center"},el("button",{class:"btn pri",type:"button",onclick:()=>{if(bsTimer.iv){bsStopTimer();renderBoardBS();return;}if(bsTimer.left<=0)bsTimer.left=bsTimer.tot;bsTimer.iv=setInterval(()=>{bsTimer.left--;const e=document.getElementById("bsT");if(e){const m=Math.floor(bsTimer.left/60),x=bsTimer.left%60;e.textContent=String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");e.classList.toggle("warn",bsTimer.left>0&&bsTimer.left<=30);e.classList.toggle("end",bsTimer.left<=0);}if(bsTimer.left<=0){bsStopTimer();try{const AC=new (window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2,AC.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.25);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.26);});}catch(_){}toast("⏰ انتهى الوقت!");renderBoardBS();}},1000);renderBoardBS();}},bsTimer.iv?"⏸ إيقاف":"▶ ابدأ"),
+        el("button",{class:"btn s",type:"button",onclick:()=>{bsStopTimer();bsTimer.left=bsTimer.tot;renderBoardBS();}},"↺ إعادة")));}
+}
 
 function flashCard(f){return el("button",{class:"card flash",type:"button",onclick:()=>{$("#imgTitle").textContent=f.t;$("#imgBig").src=f.img;$("#imgBig").alt=f.t;$("#imgBig").style.maxHeight="";const A=$("#imgActs");A.replaceChildren(el("a",{class:"btn s",href:f.hd||f.img,target:"_blank",rel:"noopener"},"فتح بالحجم الكامل"),downloads?el("button",{class:"btn s pri",type:"button",onclick:ev=>dlFile(f.hd||f.img,"ومضة-"+f.t.replace(/\s+/g,"-")+".jpg",ev.currentTarget)},"⬇ تنزيل للطباعة"):null);$("#dImg").showModal();}},el("img",{src:f.img,alt:f.t,loading:"lazy"}),el("div",{text:f.t}));}
 
@@ -3194,7 +3332,7 @@ buildStatic();route();renderAll();
 <script>
 (function(){
   var nav=document.getElementById("mainNav"),burger=document.querySelector(".burger");
-  var GROUPS={basma:[],inspire:[],links:[],assess:[],bulletins:[],grade:[],practices:[],ld:[],discuss:[],room:["","غرفة النقاش","#discuss"],needs:[],tools:[],resources:[],supervisor:[]};
+  var GROUPS={grades:[],badges:[],basma:[],inspire:[],links:[],assess:[],bulletins:[],practices:[],ld:[],discuss:[],room:["","غرفة النقاش","#discuss"],grade:["","الصفوف","#grades"],needs:[],tools:[],resources:[],supervisor:[]};
   function closeAll(ex){document.querySelectorAll(".dd.open").forEach(function(x){if(x!==ex){x.classList.remove("open");x.querySelector(".dd-btn").setAttribute("aria-expanded","false");}});}
   document.querySelectorAll(".dd-btn").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var dd=b.parentNode,o=!dd.classList.contains("open");closeAll(dd);dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");});});
   document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeAll();});
@@ -3207,7 +3345,7 @@ buildStatic();route();renderAll();
     var view=(document.querySelector(".view.on")||{}).id||"v-home";view=view.replace("v-","");
     document.querySelectorAll(".dd").forEach(function(dd){dd.classList.toggle("active",!!dd.querySelector("a[aria-current='page']"));});
     closeAll();nav.classList.remove("open");if(burger){burger.setAttribute("aria-expanded","false");burger.textContent="☰";}
-    document.querySelectorAll(".bbar a").forEach(function(a){a.classList.toggle("on",a.dataset.b===(view==="room"?"discuss":view));});
+    document.querySelectorAll(".bbar a").forEach(function(a){a.classList.toggle("on",a.dataset.b===(view==="room"?"discuss":view==="grade"?"grades":view));});
     var c=document.getElementById("crumbs");c.replaceChildren();
     if(view==="home")return;
     function add(node){if(c.childNodes.length){var i=document.createElement("i");i.textContent="‹";c.append(i);}c.append(node);}
