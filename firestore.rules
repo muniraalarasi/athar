@@ -34,6 +34,10 @@ service cloud.firestore {
     match /practices/{uid}  { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
     match /talk/{uid}       { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
 
+    // مُعين التقويم: سجلّ خاص لكل معلم/ة لا يقرؤه غيره، وملاحظات عامة مجهولة يقرؤها المسجّلون
+    match /data/users/{uid}/assist/{id} { allow read, write: if isSelf(uid); }
+    match /assistkb/{uid}   { allow read: if signedIn(); allow write: if isSelf(uid); allow delete: if isSelf(uid) || isOwner(); }
+
     // الاحتياجات التدريبية: يراها صاحبها والمالكات فقط
     match /needs/{uid} {
       allow read: if isSelf(uid) || isOwner();

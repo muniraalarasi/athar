@@ -1068,6 +1068,20 @@ body.gated{overflow:hidden}
 .rights{background:#fff8e6;border:1px solid #f0d49a;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.8}.rights p{margin:0 0 6px}.rights label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.rights.need{border-color:#c0262c;box-shadow:0 0 0 3px rgba(192,38,44,.15)}[data-mode="dark"] .rights{background:#3a2f17;border-color:#7a6230}
 .tag.smp{background:#eef4ff;color:#2f5dbd;border:1px dashed #9db6ea}
 .ft-cred{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}.ft-cred .ft-l{font-size:11px;opacity:.7;letter-spacing:.5px}.ft-cred ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.ft-cred li{display:flex;flex-direction:column;align-items:center;padding:0 16px;line-height:1.5}.ft-cred li+li{border-inline-start:1px solid currentColor;border-color:rgba(127,127,127,.35)}.ft-cred li b{font-size:12.5px;font-weight:700}.ft-cred li span{font-size:11px;opacity:.75}.ft-cred .ft-gov{font-size:11px;opacity:.75;margin-top:2px}@media(max-width:700px){.ft-cred ul{flex-direction:column}.ft-cred li+li{border:0}}
+.gpt-c{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:8px 0 4px;text-decoration:none;color:var(--ink);border:2px solid #10a37f33;background:linear-gradient(135deg,#eafaf4,var(--paper) 60%)}.gpt-c:hover{box-shadow:0 10px 26px rgba(16,163,127,.18)}.gpt-c .gi{font-size:40px;width:68px;height:68px;border-radius:18px;background:#10a37f;display:grid;place-items:center;flex:none}.gpt-c .gpt-t{display:flex;flex-direction:column;gap:3px}.gpt-c .gpt-t b{font-size:20px}.gpt-c .gpt-t small{color:var(--muted);line-height:1.7}.gpt-c .gby{font-size:12px}.gpt-c .go{margin-inline-start:auto;background:#10a37f;color:#fff;border-radius:12px;padding:9px 16px;font-weight:700;white-space:nowrap}.gpt-n{margin:0 4px 12px}[data-mode="dark"] .gpt-c{background:var(--paper)}@media(max-width:700px){.gpt-c{flex-wrap:wrap}.gpt-c .go{margin-inline-start:0}}
+.ai-hero{display:flex;gap:18px;align-items:flex-start;padding:22px;border-inline-start:6px solid #10a37f;margin-bottom:14px}.ai-hero h2{margin:4px 0}.ai-hero p{margin:6px 0;line-height:1.9}.ai-ic{font-size:44px;width:76px;height:76px;border-radius:20px;background:#10a37f;display:grid;place-items:center;flex:none}.ai-priv{background:#eafaf4;border:1px solid #bfe9da;border-radius:12px;padding:8px 12px;font-size:14px}
+.ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ai-tab{font:inherit;font-weight:700;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}.ai-tab[aria-pressed="true"]{background:#10a37f;color:#fff;border-color:#10a37f}
+.ai-form,.ai-in,.ai-chat,.ai-hist,.ai-kb{padding:16px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}.ai-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ai-row label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}.ai-row select,.ai-in textarea,.ai-chat textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.ai-in textarea{width:100%;min-height:90px;line-height:1.8}
+.ai-spec{background:#f3f6ff;border:1px solid #d6def5;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.8}[data-mode="dark"] .ai-spec,[data-mode="dark"] .ai-priv{background:var(--soft)}
+.ai-lessons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ai-lessons .chip{cursor:pointer}.ai-lessons .chip.on{background:#10a37f;color:#fff;border-color:#10a37f}.ai-lessons input{display:none}
+.ai-files{display:flex;flex-wrap:wrap;gap:6px}.ai-files button{border:0;background:none;cursor:pointer;font-size:16px;color:inherit}.ai-go{min-width:220px}.ai-err{color:#c0262c;font-weight:700}
+.ai-res{padding:18px;display:flex;flex-direction:column;gap:10px;border-top:5px solid #10a37f}.ai-verdict{display:flex;gap:14px;align-items:center;border-radius:14px;padding:12px 16px}.ai-verdict.ok{background:#eaf7ef}.ai-verdict.warn{background:#fff6e0}.ai-verdict.fail{background:#fdecec}[data-mode="dark"] .ai-verdict{background:var(--soft)}.ai-verdict .big{font-size:34px}.ai-verdict b{font-size:20px}.ai-verdict p{margin:4px 0 0}.ai-score{margin-inline-start:auto;font-size:30px;font-weight:900;color:#10a37f}
+.ai-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ai-lv>div{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}.ai-lv .bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}.ai-lv .bar i{display:block;height:100%;background:#10a37f}
+.ai-checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}.ai-checks li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:10px;border-inline-start:4px solid #999;background:var(--soft)}.ai-checks li.ok{border-color:#1f9d55}.ai-checks li.warn{border-color:#d08a12}.ai-checks li.fail{border-color:#c0262c}.ai-checks small{color:var(--muted)}
+.ai-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.ai-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.ai-it.bad{border-color:#e8b4b4;background:#fffafa}[data-mode="dark"] .ai-it.bad{background:var(--soft)}.ai-it .h{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ai-it p{margin:0;line-height:1.8}.ai-it .iss{color:#a33}.ai-it .imp{color:#0b6b52;font-weight:600}.ai-it .stem{font-weight:700}.ai-it .opts{margin:0;padding-inline-start:22px}.ai-note{border-top:1px dashed var(--line);padding-top:8px}
+.ai-msg{padding:10px 14px;border-radius:14px;line-height:1.9;white-space:pre-wrap;max-width:88%}.ai-msg.user{align-self:flex-start;background:#10a37f;color:#fff}.ai-msg.assistant{align-self:flex-end;background:var(--soft)}.ai-ask{display:flex;gap:8px;align-items:flex-end}.ai-ask textarea{flex:1}.ai-sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ai-hist summary,.ai-kb summary{font-weight:700;cursor:pointer}.ai-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.ai-off{padding:22px;text-align:center}.gpt-c.ai-link{border-color:#10a37f;background:linear-gradient(135deg,#e2f7ef,var(--paper) 60%)}
+@media(max-width:700px){.ai-hero{flex-direction:column}.ai-lv{grid-template-columns:1fr}.ai-msg{max-width:100%}}
 </style>
 </head>
 <body>
@@ -1151,6 +1165,10 @@ body.gated{overflow:hidden}
     </div>
     <div id="bsBoard" hidden></div>
   </section>
+  <section class="view" id="v-assist">
+    <div class="card ai-hero"><span class="ai-ic">🤖</span><div><span class="eyebrow">وفق وثيقة التقويم والمناهج والخطط</span><h2>مُعين التقويم</h2><p>مساعدك الذكي لمراجعة <b>الاختبارات والأسئلة القصيرة والأنشطة العملية</b> ومعرفة مدى مطابقتها للوثيقة، واقتراح أسئلة ومهام صحيحة الصياغة مرتبطة بنواتج التعلم.</p><p class="ai-priv">🔒 ما ترفعه/ترفعينه ونتائجه يُحفظ <b>لك وحدك</b> في «سجلّي الخاص»؛ لا يراه الزملاء ولا الطلبة ولا إدارة المنصة. ويتعلّم مُعين من كل مراجعة ملاحظة عامة مجهولة المصدر فقط، دون أي سؤال أو اسم.</p></div></div>
+    <div id="aiBox"></div>
+  </section>
 
   <!-- INSPIRE -->
   <section class="view" id="v-inspire">
@@ -1186,6 +1204,9 @@ body.gated{overflow:hidden}
   <!-- ASSESS -->
   <section class="view" id="v-assess">
     <div class="sec-h"><div><span class="eyebrow">وفق وثيقة التقويم التربوي لمادة تقنية المعلومات</span><h2>أدوات التقويم المستمر</h2><p>توزيع الدرجات ومواصفات كل أداة، وأداة تقدير الحوار، وحاسبة رصد الدرجات لكل شعبة</p></div></div>
+    <a class="card gpt-c ai-link" href="#assist"><span class="gi">🤖</span><span class="gpt-t"><span class="tag v" style="align-self:flex-start">داخل المنصة</span><b>مُعين التقويم</b><small>ارفع/ي اختبارك أو أسئلتك القصيرة أو نشاطك العملي ليخبرك هل هو مطابق للوثيقة، ويقترح صياغات وأسئلة صحيحة وفق المنهج. نتائجك خاصة بك.</small></span><span class="go">ابدأ/ي المراجعة ←</span></a>
+    <a class="card gpt-c" href="https://chatgpt.com/g/g-p-6ae56f494d3481918fa94c6504288f58-m-yn-dd-mfrdt-mthny-lmd-tqny-m-lwmt/project" target="_blank" rel="noopener noreferrer"><span class="gi">🤖</span><span class="gpt-t"><span class="tag w" style="align-self:flex-start">أداة ذكاء اصطناعي</span><b>مساعد إعداد الاختبارات</b><small>يساعد المعلم/ة في إعداد اختبارات وفق وثيقة التقويم التربوي وكتب المادة والخطط الدراسية.</small><small class="gby">إعداد وتدريب: أ. منيرة الحراصي · مشرفة تقنية المعلومات</small></span><span class="go">افتح المساعد ↗</span></a>
+    <p class="sm muted gpt-n">يفتح في ChatGPT. راجِع/ي الأسئلة التي يقترحها قبل اعتمادها؛ فالمساعد أداة مُعينة لا بديلة عن خبرة المعلم/ة.</p>
     <div class="as-grades" id="asGrades" role="group" aria-label="الصف"></div>
     <div class="sec"><h3 class="mini-h">توزيع الدرجات (استمارة الرصد الرسمية)</h3><div id="asDist"></div></div>
     <div class="sec"><h3 class="mini-h">مواصفات أدوات التقويم</h3><div class="as-specs" id="asSpecs"></div></div>
@@ -1758,7 +1779,7 @@ function route(){
   else if(/^room-[a-z0-9-]+$/.test(h)){v="room";st.room=h.slice(5);}
   else if(h==="ideas"){v="needs";setTimeout(()=>{const t=document.getElementById("ideasSec");if(t)t.scrollIntoView();},40);}
   else if(h==="ld-list"){v="ld";setTimeout(()=>{const t=document.getElementById("ld-list");if(t)t.scrollIntoView();},30);}
-  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges"].includes(h))v=h;
+  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges","assist"].includes(h))v=h;
   else if(h==="initiatives")v="supervisor";
   else if(h==="assess")v="assess";
   else if(h==="bulletins"){v="bulletins";renderBulletins();}
@@ -1770,6 +1791,7 @@ function route(){
   if(v==="room")renderRoom();
   if(v==="assess")renderAssess();
   if(v==="basma")renderBasma();
+  if(v==="assist")renderAssist();
   if(v==="inspire")renderInspire();
   if(v==="links")renderLinks();
 }
@@ -1827,7 +1849,8 @@ const HM_TILES=[
   {ic:"💬",t:"غرفة النقاش",h:"#discuss",c:"#2f7dbd"},
   {ic:"📋",t:"النشرة التوجيهية ووثيقة التقويم",h:"#resources",c:"#1f6f6a"},
   {ic:"⚡",t:"ومضات إشرافية",d:"كل النشرات والومضات",h:"#bulletins",c:"#c07a12"},
-  {ic:"🧮",t:"أدوات التقويم المستمر",h:"#assess",c:"#4b5fb0"},
+  {ic:"🤖",t:"مُعين التقويم",d:"راجِع/ي اختبارك واقترح/ي أسئلة وفق الوثيقة",h:"#assist",c:"#10a37f"},
+  {ic:"🧮",t:"أدوات التقويم المستمر",d:"التوزيع والمواصفات والرصد",h:"#assess",c:"#4b5fb0"},
   {ic:"🧰",t:"أدوات وورش",h:"#tools",c:"#5e7f2a"},
   {ic:"💡",t:"مقترحات تطوير المنصة",h:"#ideas",c:"#d0662b"},
   {ic:"🎯",t:"الاحتياجات التدريبية",h:"#needs",c:"#b5487a"},
@@ -1908,6 +1931,196 @@ function bsLoad(){try{return JSON.parse(localStorage.getItem(BS_KEY)||"null")||{
 function bsSave(d){try{localStorage.setItem(BS_KEY,JSON.stringify(d));}catch(e){toast("تعذّر الحفظ على هذا الجهاز");}}
 function bsCls(d){if(!d.cur||!d.classes[d.cur]){const k=Object.keys(d.classes)[0];if(k)d.cur=k;else{d.classes["صفي"]={};d.cur="صفي";}}const c=d.classes[d.cur];BS_LV.forEach(l=>{c[l.k]=c[l.k]||{names:[],qs:[],done:[],qdone:[]};});return c;}
 const bsPick={lv:"nz",name:"",q:""};
+/* ===================== مُعين التقويم ===================== */
+const AI_TOOLKEY={"الحوار":"dialog","الأسئلة القصيرة":"quiz","الأنشطة العملية":"activity","الاختبار القصير":"stest","الاختبار العملي":"ptest","المشروع":"project","الامتحان النهائي":"final"};
+const AI_TOOLIC={"dialog":"🗣️","quiz":"❓","activity":"💻","stest":"📝","ptest":"🧪","project":"🧩","final":"🏁"};
+const aiSt={mode:"review",g:0,tool:"",lessons:[],text:"",files:[],busy:false,res:null,err:"",chat:[],hist:null,kb:null,histOpen:false,ctrl:null,n:4,lv:"mix"};
+let AI_DOC=null,AI_CUR=null,aiSample=undefined;
+async function aiKnow(){
+  if(!AI_DOC){try{AI_DOC=await (await fetch("assist/doc.json")).json();}catch(e){AI_DOC={};}}
+  if(!AI_CUR){try{AI_CUR=await (await fetch("assist/curr.json")).json();}catch(e){AI_CUR={};}}
+}
+async function aiGetSample(){if(aiSample!==undefined)return aiSample;try{aiSample=window.claude&&window.claude.use?await claude.use("sample"):null;}catch(e){aiSample=null;}return aiSample;}
+function aiTools(g){return FORMS[formKey(g)].map(f=>f[0]).filter(t=>AI_TOOLKEY[t]);}
+function aiLessons(g){const c=(AI_CUR&&AI_CUR[String(g)])||[];if(c.length)return c;return allLessonNames(g).map(l=>({l}));}
+/* ---- قراءة الملفات: docx / pptx من غير مكتبات ---- */
+async function aiZipEntries(buf,want){
+  const v=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error("zip");
+  const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={};const dec=new TextDecoder();
+  for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;
+    const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!want(name))continue;
+    const ln=v.getUint16(lo+26,true),lx=v.getUint16(lo+28,true);const data=u8.slice(lo+30+ln+lx,lo+30+ln+lx+cs);
+    if(m===0)out[name]=dec.decode(data);
+    else if(m===8){out[name]=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();}
+  }
+  return out;
+}
+function aiXmlText(x){return x.replace(/<w:tab\/>/g,"\t").replace(/<\/(w|a):p>/g,"\n").replace(/<w:br\/>/g,"\n").replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&").replace(/\n{3,}/g,"\n\n").trim();}
+async function aiReadFile(f){
+  const nm=f.name.toLowerCase();
+  if(/^image\//.test(f.type))return {kind:"img",name:f.name,blob:f};
+  if(/\.(txt|md|csv)$/.test(nm))return {kind:"text",name:f.name,text:await f.text()};
+  if(/\.docx$/.test(nm)){const z=await aiZipEntries(await f.arrayBuffer(),n=>n==="word/document.xml");return {kind:"text",name:f.name,text:aiXmlText(z["word/document.xml"]||"")};}
+  if(/\.pptx$/.test(nm)){const z=await aiZipEntries(await f.arrayBuffer(),n=>/^ppt\/slides\/slide\d+\.xml$/.test(n));const ks=Object.keys(z).sort((a,b)=>parseInt(a.match(/\d+/))-parseInt(b.match(/\d+/)));return {kind:"text",name:f.name,text:ks.map((k,i)=>"[شريحة "+(i+1)+"]\n"+aiXmlText(z[k])).join("\n\n")};}
+  if(/\.pdf$/.test(nm)){
+    try{const lib=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";
+      const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;const pages=[];const imgs=[];
+      for(let i=1;i<=Math.min(doc.numPages,8);i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();pages.push(tc.items.map(x=>x.str).join(" "));
+        if(i<=4){const vp=pg.getViewport({scale:1.4});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;imgs.push(await new Promise(r=>c.toBlob(r,"image/jpeg",.82)));}}
+      return {kind:"pdf",name:f.name,text:pages.join("\n\n"),imgs};
+    }catch(e){throw new Error("pdf");}
+  }
+  throw new Error("type");
+}
+/* ---- بناء المرجع ---- */
+function aiContext(){
+  const g=aiSt.g,tk=AI_TOOLKEY[aiSt.tool]||"",D=AI_DOC||{};
+  const sp=specs(g).map(([h,ls])=>"• "+h.replace(/^[^\s]+\s/,"")+": "+ls.join(" ")).join("\n");
+  const dist=ASSESS[bandKey(g)].map(([t,d])=>t+" "+d).join("، ");
+  const L=aiLessons(g);const chosen=aiSt.lessons.length?L.filter(x=>aiSt.lessons.includes(x.l)):[];
+  const units=[...new Set(L.map(x=>x.u).filter(Boolean))];
+  const fmt=x=>"- درس «"+x.l+"»"+(x.u?" (وحدة: "+x.u+")":"")+(x.goals&&x.goals.length?"\n  نواتج التعلم: "+x.goals.join(" | "):"")+(x.vocab&&x.vocab.length?"\n  المفردات: "+x.vocab.join("، "):"")+(x.act?"\n  نشاط الكتاب: "+x.act:"");
+  const cur=chosen.length?chosen.map(fmt).join("\n"):("الوحدات: "+units.join("، ")+"\nالدروس: "+L.map(x=>x.l).join("، ")+(L.some(x=>x.goals)?"\n(لم يحدد المعلم/ة دروسًا؛ استنتج/ي الدرس من المحتوى المرفق وقارن بنواتج التعلم التالية)\n"+L.filter(x=>x.goals).map(fmt).join("\n"):""));
+  const kb=(aiSt.kb||[]).filter(t=>!t.tool||t.tool===tk).slice(0,25).map(t=>"- "+t.t).join("\n");
+  return ["### المرجع الرسمي (لا تعتمد غيره في الحكم)",
+    "الصف: "+GN[g]+" · الفصل الدراسي "+SEM_N[SEM]+" · العام 2026/2027",
+    "توزيع درجات التقويم المستمر للصف: "+dist,
+    "الأداة المختارة: "+(aiSt.tool||"غير محددة"),
+    "#### المواصفات المختصرة من الوثيقة لهذا الصف\n"+sp,
+    D.general?"#### من وثيقة التقويم: أهداف التقويم ومستوياته\n"+D.general:"",
+    D.items?"#### من وثيقة التقويم: تصنيف المفردات\n"+D.items:"",
+    tk&&D[tk]?"#### من وثيقة التقويم: ضوابط ومواصفات أداة «"+aiSt.tool+"»\n"+D[tk]:"",
+    D.guide3?"#### النشرة التوجيهية 3 للمشرفة (رحلة في وثيقة التقويم: صياغة الأنشطة والأسئلة)\n"+D.guide3:"",
+    "#### منهج الصف من الخطة الفصلية وكتاب الطالب\n"+cur,
+    kb?"#### ملاحظات عامة متراكمة من مراجعات سابقة في المنصة (مجهولة المصدر، استرشادية فقط)\n"+kb:""
+  ].filter(Boolean).join("\n\n");
+}
+const AI_ROLE="أنت «مُعين التقويم» في منصة أثر، مساعد لمعلمي ومعلمات تقنية المعلومات في سلطنة عُمان (إشراف أ. منيرة الحراصي، محافظة جنوب الباطنة). مرجعك: وثيقة تقويم تعلم الطلبة في مادة تقنية المعلومات للصفوف 1–12 (سبتمبر 2026)، والنشرة التوجيهية للمشرفة، ومنهج الصف الوارد أدناه. قواعدك: (1) احكم بالمطابقة وفق نص الوثيقة فقط، وإذا لم تجد ضابطًا صريحًا فقل «لا يوجد ضابط صريح في الوثيقة» ولا تخترع قواعد. (2) اربط كل سؤال بناتج تعلم أو درس من المنهج الوارد، ونبّه إذا كان السؤال خارج المنهج. (3) صنّف كل مفردة: تذكر وفهم / تطبيق / استدلال. (4) راعِ صحة الصياغة: وضوح، إجابة صحيحة واحدة، بدائل معقولة ومتجانسة، تجنب النفي المزدوج والتلميح، لغة مناسبة لعمر الطالب. (5) اكتب بعربية فصحى مبسطة، وخاطب المعلم/ة بصيغة شاملة (مثل: راجِع/ي). (6) لا تذكر أسماء طلبة أو معلمين. (7) أنت أداة مُعينة والقرار للمعلم/ة والمشرف/ة.";
+function aiInputText(){return [aiSt.text.trim(),...aiSt.files.filter(f=>f.text).map(f=>"[ملف: "+f.name+"]\n"+f.text.slice(0,15000))].filter(Boolean).join("\n\n");}
+function aiImages(){const out=[];aiSt.files.forEach(f=>{if(f.blob)out.push(f.blob);(f.imgs||[]).forEach(b=>out.push(b));});return out.slice(0,6);}
+/* ---- التشغيل ---- */
+async function aiRun(){
+  if(aiSt.busy)return;const S=await aiGetSample();if(!S){aiSt.err="المساعد الذكي غير متاح في هذه النسخة.";renderAssist();return;}
+  if(!aiSt.g||!aiSt.tool){toast("اختر/ي الصف والأداة أولًا");return;}
+  const inp=aiInputText(),imgs=aiImages();
+  if(aiSt.mode==="review"&&!inp&&!imgs.length){toast("الصق/ي الأسئلة أو ارفع/ي الملف أولًا");return;}
+  aiSt.busy=true;aiSt.err="";aiSt.res=null;renderAssist();
+  await aiKnow();
+  let lim={};try{lim=await S.limits();}catch(e){}
+  const useImgs=imgs.length&&lim&&lim.images?imgs:[];
+  if(imgs.length&&!useImgs.length&&!inp){aiSt.busy=false;aiSt.err="قراءة الصور غير متاحة الآن. الصق/ي نص الأسئلة أو ارفع/ي ملف Word.";renderAssist();return;}
+  let task="";
+  if(aiSt.mode==="review"){
+    task="### المطلوب: مراجعة أداة تقويم أعدّها المعلم/ة\nراجِع الأداة المرفقة (نصًّا"+(useImgs.length?" وصورًا":"")+") وفق الوثيقة والمنهج أعلاه. تحقّق من: نوع المفردات وعددها ودرجاتها مقارنة بالمواصفات، توزيع المستويات المعرفية، الزمن والضوابط الخاصة بالأداة، ارتباط كل مفردة بنواتج التعلم والدروس، وجودة الصياغة.\nأعد JSON فقط بهذا الشكل:\n{\"verdict\":\"مطابق\"|\"مطابق جزئيًا\"|\"غير مطابق\",\"score\":0-100,\"summary\":\"جملتان\",\"checks\":[{\"criterion\":\"...\",\"status\":\"ok\"|\"warn\"|\"fail\",\"note\":\"...\",\"ref\":\"الضابط من الوثيقة باختصار\"}],\"levels\":{\"knowledge\":نسبة,\"apply\":نسبة,\"reason\":نسبة},\"items\":[{\"no\":\"1\",\"text\":\"نص المفردة مختصرًا\",\"type\":\"نوع المفردة\",\"level\":\"تذكر وفهم|تطبيق|استدلال\",\"marks\":رقم أو null,\"lesson\":\"الدرس أو الناتج المرتبط أو خارج المنهج\",\"ok\":true|false,\"issue\":\"المشكلة إن وجدت\",\"improved\":\"صياغة مقترحة أفضل إن لزم\"}],\"fixes\":[\"تعديل عملي مرتب حسب الأولوية\"],\"lesson\":\"درس عام واحد مستفاد يفيد الزملاء، دون نسخ أي سؤال أو اسم\"}\n\n### الأداة المرفقة من المعلم/ة\n"+(inp||"(في الصور المرفقة)");
+  }else if(aiSt.mode==="make"){
+    const lv={mix:"وزّع المستويات وفق الوثيقة (50% تذكر وفهم، 30% تطبيق، 20% استدلال) أو وفق مواصفات الأداة إن كانت محددة",know:"ركّز على التذكر والفهم",apply:"ركّز على التطبيق",reason:"ركّز على الاستدلال"}[aiSt.lv];
+    task="### المطلوب: اقتراح "+(aiSt.tool==="الأنشطة العملية"||aiSt.tool==="المشروع"||aiSt.tool==="الاختبار العملي"?"استمارة «"+aiSt.tool+"» بمهام ودرجات":"مفردات «"+aiSt.tool+"»")+" مطابقة تمامًا للمواصفات\n"+(aiSt.lessons.length?"الدروس: "+aiSt.lessons.join("، "):"اختر/ي من دروس الصف الأنسب")+"\nالتزم بعدد المفردات وأنواعها ودرجاتها كما في المواصفات المختصرة لهذا الصف؛ إن لم تحدد الوثيقة عددًا فاقترح "+aiSt.n+" مفردات. "+lv+". اكتب البدائل أربعة في الاختيار من متعدد ما لم تنص المواصفات على غير ذلك. استخدم سياقات من بيئة الطالب العُماني.\n"+(inp?"ملاحظات المعلم/ة: "+inp+"\n":"")+"أعد JSON فقط:\n{\"title\":\"...\",\"spec\":\"كيف التزمت بالمواصفات\",\"time\":\"الزمن المقترح\",\"items\":[{\"no\":\"1\",\"type\":\"...\",\"level\":\"تذكر وفهم|تطبيق|استدلال\",\"marks\":رقم,\"stem\":\"نص السؤال أو المهمة\",\"options\":[\"...\"] أو null,\"answer\":\"الإجابة النموذجية أو معيار التصحيح\",\"lesson\":\"الدرس والناتج\"}],\"total\":رقم,\"tips\":[\"نصيحة تطبيق\"],\"lesson\":\"درس عام مستفاد للزملاء\"}";
+  }
+  const msg=AI_ROLE+"\n\n"+aiContext()+"\n\n"+task;
+  const ctrl=new AbortController();aiSt.ctrl=ctrl;
+  try{
+    const r=await S.json(msg,{modelTier:"complex",images:useImgs.length?useImgs:undefined,signal:ctrl.signal,cache:false});
+    aiSt.res=Object.assign({mode:aiSt.mode},r||{});
+    aiSave();aiLearn(r&&r.lesson);
+  }catch(e){if(e&&e.name==="AbortError"){aiSt.err="أُوقف الطلب.";}else aiSt.err=e&&e.code==="rate_limited"?"المساعد مشغول الآن؛ حاول/ي بعد دقيقة.":e&&e.code==="not_granted"?"لم يُسمح للمنصة باستخدام المساعد. اضغط/ي «سماح» عند ظهور طلب الإذن ثم أعد/أعيدي المحاولة.":"تعذّر إكمال المراجعة. حاول/ي مرة أخرى، أو قلّل/ي حجم الملف.";console.error(e);}
+  aiSt.busy=false;aiSt.ctrl=null;renderAssist();
+  const R=document.getElementById("aiRes");if(R)R.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function aiAsk(q){
+  q=s(q).trim();if(!q||aiSt.busy)return;const S=await aiGetSample();if(!S){aiSt.err="المساعد الذكي غير متاح في هذه النسخة.";renderAssist();return;}
+  await aiKnow();aiSt.chat.push({role:"user",content:q},{role:"assistant",content:""});aiSt.busy=true;renderAssist();
+  const hist=aiSt.chat.slice(0,-1).slice(-8);const first=AI_ROLE+"\n\n"+aiContext()+"\n\n### سؤال المعلم/ة (أجب باختصار ووضوح، واذكر الضابط من الوثيقة عند الحاجة، وفي آخر سطر اكتب: «درس:» ثم جملة عامة مستفادة للزملاء):\n";
+  const msgs=hist.map((m,i)=>i===0?{role:"user",content:first+m.content}:m);
+  try{const r=await S(msgs,{modelTier:"default",cache:false,onText:({text})=>{aiSt.chat[aiSt.chat.length-1].content=text.replace(/\n?درس:.*$/s,"");const b=document.getElementById("aiLast");if(b)b.textContent=aiSt.chat[aiSt.chat.length-1].content;}});
+    const m=s(r&&r.text).match(/درس:\s*(.+)$/s);aiSt.chat[aiSt.chat.length-1].content=s(r&&r.text).replace(/\n?درس:.*$/s,"").trim();if(m)aiLearn(m[1].trim().split("\n")[0]);aiSave(true);
+  }catch(e){aiSt.chat[aiSt.chat.length-1].content="تعذّر الرد الآن، حاول/ي مرة أخرى.";}
+  aiSt.busy=false;renderAssist();
+}
+/* ---- الحفظ الخاص والتعلّم المشترك ---- */
+async function aiSave(chat){if(!db||!myId)return;try{const now=new Date().toISOString();const ref=db.collection("data/users/"+myId+"/assist").doc(chat?"chat-"+now.slice(0,10):rid());
+  await ref.set(chat?{mode:"ask",g:aiSt.g,tool:aiSt.tool,chat:aiSt.chat.slice(-20),at:now}:{mode:aiSt.mode,g:aiSt.g,tool:aiSt.tool,lessons:aiSt.lessons,input:aiInputText().slice(0,4000),files:aiSt.files.map(f=>f.name),res:aiSt.res,at:now});aiSt.hist=null;}catch(e){console.warn(e);}}
+async function aiHist(){if(!db||!myId)return [];if(aiSt.hist)return aiSt.hist;try{const sn=await db.collection("data/users/"+myId+"/assist").get();aiSt.hist=sn.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>s(b.at).localeCompare(s(a.at))).slice(0,30);}catch(e){aiSt.hist=[];}return aiSt.hist;}
+async function aiLoadKB(){if(aiSt.kb||!db)return;try{const sn=await db.collection("assistkb").get();const all=[];sn.docs.forEach(d=>{const x=d.data()||{};(x.tips||[]).forEach(t=>{if(t&&t.t)all.push(t);});});aiSt.kb=all.sort((a,b)=>s(b.at).localeCompare(s(a.at)));}catch(e){aiSt.kb=[];}}
+async function aiLearn(t){t=s(t).trim();if(!t||t.length<15||!db||!myId||readOnly)return;t=t.replace(/[\r\n]+/g," ").slice(0,220);
+  try{const ref=db.doc("assistkb/"+myId);const cur=await ref.get();const tips=(cur.exists&&Array.isArray(cur.data().tips))?cur.data().tips:[];
+    if(tips.some(x=>x.t===t))return;tips.unshift({t,g:aiSt.g,tool:AI_TOOLKEY[aiSt.tool]||"",at:new Date().toISOString()});await ref.set({tips:tips.slice(0,40)});(aiSt.kb=aiSt.kb||[]).unshift(tips[0]);}catch(e){console.warn(e);}}
+/* ---- الواجهة ---- */
+function aiPrintable(r){
+  const w=window.open("","_blank");if(!w){toast("اسمح/ي بالنوافذ المنبثقة للطباعة");return;}
+  const esc=x=>s(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const items=(r.items||[]).map(it=>"<li><p><b>"+esc(it.stem)+"</b> <small>("+esc(it.marks)+" درجة · "+esc(it.level)+")</small></p>"+(Array.isArray(it.options)?"<ol type='أ'>"+it.options.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ol>":"")+"</li>").join("");
+  const key=(r.items||[]).map(it=>"<li>"+esc(it.answer)+" <small>— "+esc(it.lesson)+"</small></li>").join("");
+  w.document.write("<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><title>"+esc(r.title)+"</title><style>body{font-family:Tahoma,Arial;max-width:800px;margin:24px auto;line-height:1.9;padding:0 16px}h1{font-size:22px}small{color:#666}.pg{page-break-before:always}</style></head><body><h1>"+esc(r.title)+"</h1><p>الصف "+esc(GN[aiSt.g])+" · "+esc(aiSt.tool)+" · الدرجة الكلية: "+esc(r.total)+(r.time?" · الزمن: "+esc(r.time):"")+"</p><p>اسم الطالب/ة: ..............................</p><ol>"+items+"</ol><div class='pg'><h2>نموذج الإجابة (للمعلم/ة)</h2><ol>"+key+"</ol></div><p><small>أُعدّ بمساعدة «مُعين التقويم» في منصة أثر، ويُراجع من المعلم/ة قبل الاستخدام.</small></p></body></html>");
+  w.document.close();setTimeout(()=>w.print(),400);
+}
+function aiResultEl(r){
+  const B=el("div",{class:"card ai-res",id:"aiRes"});
+  if(r.mode==="review"){
+    const vc={"مطابق":"ok","مطابق جزئيًا":"warn","غير مطابق":"fail"}[s(r.verdict)]||"warn";
+    B.append(el("div",{class:"ai-verdict "+vc},el("span",{class:"big",text:vc==="ok"?"✅":vc==="warn"?"⚠️":"❌"}),el("div",null,el("b",{text:s(r.verdict)||"نتيجة المراجعة"}),el("p",{text:s(r.summary)})),n(r.score)!=null?el("span",{class:"ai-score num",text:n(r.score)+"%"}):null));
+    if(r.levels){const L=r.levels;B.append(el("div",{class:"ai-lv"},...[["تذكر وفهم",L.knowledge,50],["تطبيق",L.apply,30],["استدلال",L.reason,20]].map(([t,v,want])=>el("div",null,el("span",{text:t}),el("div",{class:"bar"},el("i",{style:"width:"+Math.min(100,n(v)||0)+"%"})),el("small",{text:(n(v)||0)+"% (المرجع "+want+"%)"})))));}
+    if(Array.isArray(r.checks)&&r.checks.length)B.append(el("h4",{text:"المطابقة مع وثيقة التقويم"}),el("ul",{class:"ai-checks"},...r.checks.map(c=>el("li",{class:s(c.status)},el("b",{text:({ok:"✓ ",warn:"! ",fail:"✗ "}[s(c.status)]||"")+s(c.criterion)}),el("span",{text:s(c.note)}),c.ref?el("small",{text:"الوثيقة: "+s(c.ref)}):null))));
+    if(Array.isArray(r.items)&&r.items.length)B.append(el("h4",{text:"تحليل المفردات"}),el("div",{class:"ai-items"},...r.items.map(it=>el("div",{class:"ai-it"+(it.ok===false?" bad":"")},el("div",{class:"h"},el("b",{text:"المفردة "+s(it.no)}),el("span",{class:"tag v",text:s(it.level)}),it.type?el("span",{class:"tag",text:s(it.type)}):null,it.marks!=null?el("span",{class:"tag g",text:s(it.marks)+" درجة"}):null),el("p",{text:s(it.text)}),it.lesson?el("small",{text:"📚 "+s(it.lesson)}):null,it.issue?el("p",{class:"iss",text:"⚠️ "+s(it.issue)}):null,it.improved?el("p",{class:"imp",text:"✍️ صياغة مقترحة: "+s(it.improved)}):null))));
+    if(Array.isArray(r.fixes)&&r.fixes.length)B.append(el("h4",{text:"خطوات التحسين المقترحة"}),el("ol",null,...r.fixes.map(f=>el("li",{text:s(f)}))));
+  }else{
+    B.append(el("div",{class:"ai-verdict ok"},el("span",{class:"big",text:"✨"}),el("div",null,el("b",{text:s(r.title)||"المقترح"}),el("p",{text:s(r.spec)})),r.total!=null?el("span",{class:"ai-score num",text:s(r.total)+" درجة"}):null));
+    if(r.time)B.append(el("p",{class:"sm",text:"⏱️ الزمن المقترح: "+s(r.time)}));
+    B.append(el("div",{class:"ai-items"},...(r.items||[]).map(it=>el("div",{class:"ai-it"},el("div",{class:"h"},el("b",{text:s(it.no)}),el("span",{class:"tag v",text:s(it.level)}),it.type?el("span",{class:"tag",text:s(it.type)}):null,el("span",{class:"tag g",text:s(it.marks)+" درجة"})),el("p",{class:"stem",text:s(it.stem)}),Array.isArray(it.options)?el("ol",{class:"opts"},...it.options.map(o=>el("li",{text:s(o)}))):null,el("details",null,el("summary",{text:"الإجابة النموذجية"}),el("p",{text:s(it.answer)})),it.lesson?el("small",{text:"📚 "+s(it.lesson)}):null))));
+    if(Array.isArray(r.tips)&&r.tips.length)B.append(el("h4",{text:"نصائح للتطبيق"}),el("ul",null,...r.tips.map(t=>el("li",{text:s(t)}))));
+    B.append(el("div",{class:"actions"},el("button",{class:"btn pri",type:"button",onclick:()=>aiPrintable(r)},"🖨️ طباعة / حفظ PDF"),el("button",{class:"btn",type:"button",onclick:()=>{const t=(r.items||[]).map(it=>s(it.no)+") "+s(it.stem)+(Array.isArray(it.options)?"\n"+it.options.map((o,i)=>"   "+"أبجد"[i]+"- "+o).join("\n"):"")+"  ("+s(it.marks)+" درجة)").join("\n\n");navigator.clipboard.writeText(s(r.title)+"\n\n"+t).then(()=>toast("نُسخت الأسئلة"));}},"📋 نسخ الأسئلة")));
+  }
+  B.append(el("p",{class:"sm muted ai-note",text:"🔒 حُفظت هذه النتيجة في «سجلّي الخاص» ولا يراها غيرك. المساعد أداة مُعينة؛ راجِع/ي النتيجة واعتمد/ي على حكمك المهني."}));
+  return B;
+}
+async function renderAssist(){
+  const V=$("#aiBox");if(!V)return;V.replaceChildren();
+  const S=await aiGetSample();
+  if(!S){V.append(el("div",{class:"card ai-off"},el("h3",{text:"🤖 مُعين التقويم يعمل في نسخة المنصة على Claude"}),el("p",{text:"في هذه النسخة يمكنك استخدام مساعد GPT الذي أعدّته المشرفة لإعداد الاختبارات."}),el("a",{class:"btn pri",href:"#assess"},"اذهب/ي إلى أدوات التقويم ←")));return;}
+  if(!myId){V.append(emptyBox("سجّل/ي الدخول لاستخدام مُعين التقويم","المراجعات تُحفظ لك وحدك، لذا يلزم تسجيل الدخول."));return;}
+  if(!aiSt.g){aiSt.g=(typeof myGrades==="function"&&myGrades()[0])||7;}
+  aiKnow().then(()=>{if(!V.dataset.k){V.dataset.k=1;renderAssist();}});aiLoadKB();
+  const tools=aiTools(aiSt.g);if(!tools.includes(aiSt.tool))aiSt.tool=tools.find(t=>t!=="الحوار")||tools[0];
+  const tabs=el("div",{class:"ai-tabs"},...[["review","🔍 راجِع/ي أداة تقويم"],["make","✍️ اقترح/ي أسئلة أو مهام"],["ask","💬 اسأل/ي عن الوثيقة"]].map(([k,t])=>el("button",{type:"button",class:"ai-tab","aria-pressed":String(aiSt.mode===k),onclick:()=>{aiSt.mode=k;aiSt.res=null;aiSt.err="";renderAssist();}},t)));
+  const gsel=el("select",{id:"ai_g",onchange:e=>{aiSt.g=Number(e.target.value);aiSt.lessons=[];renderAssist();}},...Array.from({length:12},(_,i)=>el("option",{value:String(i+1),selected:i+1===aiSt.g,text:"الصف "+GN[i+1]})));
+  const tsel=el("select",{id:"ai_t",onchange:e=>{aiSt.tool=e.target.value;renderAssist();}},...tools.map(t=>el("option",{value:t,selected:t===aiSt.tool,text:(AI_TOOLIC[AI_TOOLKEY[t]]||"")+" "+t})));
+  const sp=specs(aiSt.g).find(([h])=>h.includes(aiSt.tool));
+  const L=aiLessons(aiSt.g);
+  const lessonBox=el("div",{class:"ai-lessons"},...L.map(x=>el("label",{class:"chip"+(aiSt.lessons.includes(x.l)?" on":"")},el("input",{type:"checkbox",checked:aiSt.lessons.includes(x.l),onchange:e=>{if(e.target.checked)aiSt.lessons.push(x.l);else aiSt.lessons=aiSt.lessons.filter(y=>y!==x.l);e.target.parentNode.classList.toggle("on",e.target.checked);}}),x.l)));
+  const form=el("div",{class:"card ai-form"},
+    el("div",{class:"ai-row"},el("label",null,"الصف",gsel),el("label",null,"أداة التقويم",tsel)),
+    sp?el("div",{class:"ai-spec"},el("b",{text:"📏 المواصفات في الوثيقة: "}),sp[1].join(" ")):null,
+    aiSt.mode!=="ask"?el("details",{class:"ai-ld",open:aiSt.lessons.length?"":null},el("summary",{text:"📚 الدروس المشمولة ("+(aiSt.lessons.length||"اختياري")+")"}),lessonBox):null);
+  V.append(tabs,form);
+  if(aiSt.mode==="ask"){
+    const C=el("div",{class:"card ai-chat"});
+    if(!aiSt.chat.length)C.append(el("div",{class:"ai-sugg"},el("p",{class:"sm muted",text:"أمثلة:"}),...["كم سؤالًا في السؤال القصير للصف "+GN[aiSt.g]+" وما درجاته؟","كيف أصوغ سؤال استدلال جيدًا في "+(L[0]?L[0].l:"الدرس")+"؟","ما ضوابط استمارة النشاط العملي؟"].map(q=>el("button",{class:"chip",type:"button",onclick:()=>aiAsk(q)},q))));
+    aiSt.chat.forEach((m,i)=>C.append(el("div",{class:"ai-msg "+m.role,id:i===aiSt.chat.length-1&&m.role==="assistant"?"aiLast":null,text:m.content||(aiSt.busy?"…":"")})));
+    const ta=el("textarea",{placeholder:"اكتب/ي سؤالك عن الوثيقة أو صياغة الأسئلة…",rows:2});
+    C.append(el("div",{class:"ai-ask"},ta,el("button",{class:"btn pri",type:"button",disabled:aiSt.busy?"":null,onclick:()=>{aiAsk(ta.value);}},aiSt.busy?"…":"إرسال")),aiSt.chat.length?el("button",{class:"btn s ghost",type:"button",onclick:()=>{aiSt.chat=[];renderAssist();}},"محادثة جديدة"):null);
+    V.append(C);
+  }else{
+    const ta=el("textarea",{class:"ai-ta",rows:aiSt.mode==="review"?8:3,placeholder:aiSt.mode==="review"?"الصق/ي هنا نص الاختبار أو الأسئلة أو استمارة النشاط العملي مع الدرجات…":"ملاحظات إضافية (اختياري): مثل التركيز على مهارة معينة، أو سياق من بيئة الطلبة…",oninput:e=>{aiSt.text=e.target.value;}});ta.value=aiSt.text;
+    const fi=el("input",{type:"file",multiple:true,accept:".docx,.pptx,.pdf,.txt,image/*",style:"display:none",onchange:async e=>{for(const f of e.target.files){if(f.size>15e6){toast("الملف كبير جدًا: "+f.name);continue;}try{aiSt.files.push(await aiReadFile(f));}catch(err){toast(err.message==="pdf"?"تعذّرت قراءة PDF هنا؛ ارفع/ي صورًا للصفحات أو ملف Word":"نوع الملف غير مدعوم: "+f.name);}}renderAssist();}});
+    const files=el("div",{class:"ai-files"},...aiSt.files.map((f,i)=>el("span",{class:"chip"},(f.blob?"🖼️ ":f.kind==="pdf"?"📕 ":"📄 ")+f.name,el("button",{type:"button","aria-label":"إزالة",onclick:()=>{aiSt.files.splice(i,1);renderAssist();}},"×"))));
+    const extra=aiSt.mode==="make"&&!/الأنشطة|المشروع|العملي/.test(aiSt.tool)?el("div",{class:"ai-row"},el("label",null,"التركيز",el("select",{onchange:e=>{aiSt.lv=e.target.value;}},...[["mix","وفق الوثيقة (50/30/20)"],["know","تذكر وفهم"],["apply","تطبيق"],["reason","استدلال"]].map(([k,t])=>el("option",{value:k,selected:k===aiSt.lv,text:t}))))):null;
+    const go=el("div",{class:"actions"},aiSt.busy?el("button",{class:"btn",type:"button",onclick:()=>{if(aiSt.ctrl)aiSt.ctrl.abort();}},"إيقاف"):null,el("button",{class:"btn pri ai-go",type:"button",disabled:aiSt.busy?"":null,onclick:aiRun},aiSt.busy?"⏳ يعمل مُعين على "+(aiSt.mode==="review"?"المراجعة":"الإعداد")+"… (قد يستغرق دقيقة)":aiSt.mode==="review"?"🔍 راجِع المطابقة":"✨ اقترح وفق المواصفات"));
+    V.append(el("div",{class:"card ai-in"},ta,el("div",{class:"ai-row"},el("button",{class:"btn s",type:"button",onclick:()=>fi.click()},"📎 إرفاق ملف (Word · PowerPoint · PDF · صورة)"),fi),files,extra,go));
+    if(aiSt.err)V.append(el("p",{class:"ai-err",text:aiSt.err}));
+    if(aiSt.res)V.append(aiResultEl(aiSt.res));
+  }
+  // السجل الخاص + ما تعلّمه مُعين
+  const H=el("details",{class:"card ai-hist",open:aiSt.histOpen?"":null,ontoggle:async e=>{aiSt.histOpen=e.target.open;if(e.target.open&&!aiSt.hist){await aiHist();renderAssist();}}},el("summary",{text:"🗂️ سجلّي الخاص (لا يراه غيرك)"}));
+  if(aiSt.histOpen){const hs=aiSt.hist||[];if(!aiSt.hist)H.append(el("p",{class:"sm muted",text:"جارٍ التحميل…"}));else if(!hs.length)H.append(el("p",{class:"sm muted",text:"لا توجد مراجعات بعد."}));
+    hs.forEach(h=>H.append(el("div",{class:"ai-h"},el("span",{text:({review:"🔍",make:"✍️",ask:"💬"}[h.mode]||"")+" الصف "+(GN[h.g]||"")+" · "+s(h.tool)+(h.res&&h.res.verdict?" · "+h.res.verdict:"")+(h.res&&h.res.title?" · "+h.res.title:"")}),el("small",{class:"muted",text:fmtDate(h.at)}),el("span",{style:"margin-inline-start:auto;display:flex;gap:6px"},el("button",{class:"btn s",type:"button",onclick:()=>{aiSt.g=h.g;aiSt.tool=h.tool;if(h.mode==="ask"){aiSt.mode="ask";aiSt.chat=h.chat||[];}else{aiSt.mode=h.mode;aiSt.res=Object.assign({mode:h.mode},h.res||{});aiSt.lessons=h.lessons||[];aiSt.text=h.input||"";}renderAssist();scrollTo(0,0);}},"عرض"),el("button",{class:"btn s danger",type:"button",onclick:async()=>{try{await db.collection("data/users/"+myId+"/assist").doc(h.id).delete();aiSt.hist=null;await aiHist();renderAssist();}catch(e){toast("تعذّر الحذف");}}},"حذف")))));}
+  V.append(H);
+  const kb=(aiSt.kb||[]).slice(0,12);
+  if(kb.length)V.append(el("details",{class:"card ai-kb"},el("summary",{text:"💡 ما تعلّمه مُعين من مراجعات الزملاء ("+(aiSt.kb||[]).length+")"}),el("p",{class:"sm muted",text:"ملاحظات عامة مجهولة المصدر يستخلصها المساعد بعد كل مراجعة، دون أي سؤال أو اسم، ويسترشد بها في المراجعات القادمة."}),el("ul",null,...kb.map(t=>el("li",{text:s(t.t)+(t.g?" (الصف "+GN[t.g]+")":"")})))));
+}
+
 st.bsMode=st.bsMode||"";st.bsTool=st.bsTool||"";
 function renderBasma(){
   const mode=st.bsMode;$("#bsChoose").hidden=!!mode;$("#bsLevelsWrap").hidden=mode!=="levels";$("#bsBoard").hidden=mode!=="board";$("#bsBack").hidden=!mode;
