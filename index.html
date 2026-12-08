@@ -1067,6 +1067,7 @@ body.gated{overflow:hidden}
 @media print{.wa-fab{display:none}}
 .rights{background:#fff8e6;border:1px solid #f0d49a;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.8}.rights p{margin:0 0 6px}.rights label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.rights.need{border-color:#c0262c;box-shadow:0 0 0 3px rgba(192,38,44,.15)}[data-mode="dark"] .rights{background:#3a2f17;border-color:#7a6230}
 .tag.smp{background:#eef4ff;color:#2f5dbd;border:1px dashed #9db6ea}
+.ft-cred{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}.ft-cred .ft-l{font-size:11px;opacity:.7;letter-spacing:.5px}.ft-cred ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.ft-cred li{display:flex;flex-direction:column;align-items:center;padding:0 16px;line-height:1.5}.ft-cred li+li{border-inline-start:1px solid currentColor;border-color:rgba(127,127,127,.35)}.ft-cred li b{font-size:12.5px;font-weight:700}.ft-cred li span{font-size:11px;opacity:.75}.ft-cred .ft-gov{font-size:11px;opacity:.75;margin-top:2px}@media(max-width:700px){.ft-cred ul{flex-direction:column}.ft-cred li+li{border:0}}
 </style>
 </head>
 <body>
@@ -1435,7 +1436,7 @@ body.gated{overflow:hidden}
   <a href="#discuss" data-b="discuss"><span>💬</span>النقاش</a>
 </nav>
 
-<footer><div class="wrap ft-simple"><span>«منصة أثر» · معًا نُلهم لنصنع أثرًا</span><small>إعداد وتطوير: أ. منيرة الحراصي · أ. عبير اليحمدي · أ. نجلاء الزدجالي</small></div></footer>
+<footer><div class="wrap ft-simple"><span>«منصة أثر» · معًا نُلهم لنصنع أثرًا</span><div class="ft-cred"><small class="ft-l">إعداد وتطوير</small><ul><li><b>أ. منيرة الحراصي</b><span>مشرفة تقنية المعلومات</span></li><li><b>أ. عبير اليحمدي</b><span>معلمة تقنية المعلومات · مدرسة مزن المعرفة (1-4)</span></li><li><b>أ. نجلاء الزدجالي</b><span>معلمة تقنية المعلومات · مدرسة التآلف (1-4)</span></li></ul><small class="ft-gov">محافظة جنوب الباطنة</small></div></div></footer>
 
 <!-- Detail dialog -->
 <dialog id="dDetail" aria-labelledby="dTitle">
@@ -1466,7 +1467,7 @@ body.gated{overflow:hidden}
       <button class="gbtn" type="submit" id="gGo">دخول المنصة</button>
     </form>
     <button class="glink" type="button" id="gGuest">تصفح المنصة كزائر دون تسجيل</button>
-    <div class="gown">إعداد وتطوير: أ. منيرة الحراصي · أ. عبير اليحمدي · أ. نجلاء الزدجالي</div>
+    <div class="gown">إعداد وتطوير: أ. منيرة الحراصي (مشرفة تقنية المعلومات) · أ. عبير اليحمدي · أ. نجلاء الزدجالي (معلمتا تقنية المعلومات)<br>محافظة جنوب الباطنة</div>
   </div>
 </div>
 
@@ -1681,6 +1682,7 @@ const LD_POSTERS=[
   {img:"img/ld/ld-assess-n.jpg",hd:"img/ld/ld-assess-n-hd.jpg",t:"التقويم والتكييفات العادلة"}
 ];
 const FLASHES=[
+  {img:"img/flash-format-g3.jpg",t:"مثال تطبيقي: درس تنسيق النص للصف الثالث بالتمايز"},
   {img:"img/flash-intro.jpg",t:"التمهيد الفعّال للدرس"},
   {img:"img/flash-assess.jpg",t:"التقويم الختامي"},
   {img:"img/flash-fair.jpg",t:"اختيار الطالب بإنصاف"},
