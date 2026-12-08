@@ -6,6 +6,12 @@
 <title>منصة أثر</title>
 <meta name="description" content="معًا نُلهم لنصنع أثرًا · مجتمع ممارسة لمعلمي ومعلمات تقنية المعلومات">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7c78">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة أثر">
 <link rel="apple-touch-icon" href="img/logo-180.png">
 <meta property="og:title" content="منصة أثر · معًا نُلهم لنصنع أثرًا">
 <meta property="og:description" content="مجتمع ممارسة لتبادل الخبرات في مادة تقنية المعلومات · أ. منيرة الحراصي وأ. عبير اليحمدي">
@@ -1082,6 +1088,12 @@ body.gated{overflow:hidden}
 .ai-msg{padding:10px 14px;border-radius:14px;line-height:1.9;white-space:pre-wrap;max-width:88%}.ai-msg.user{align-self:flex-start;background:#10a37f;color:#fff}.ai-msg.assistant{align-self:flex-end;background:var(--soft)}.ai-ask{display:flex;gap:8px;align-items:flex-end}.ai-ask textarea{flex:1}.ai-sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ai-hist summary,.ai-kb summary{font-weight:700;cursor:pointer}.ai-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.ai-off{padding:22px;text-align:center}.gpt-c.ai-link{border-color:#10a37f;background:linear-gradient(135deg,#e2f7ef,var(--paper) 60%)}
 @media(max-width:700px){.ai-hero{flex-direction:column}.ai-lv{grid-template-columns:1fr}.ai-msg{max-width:100%}}
+a.card.lk{text-decoration:none;color:var(--ink);transition:.2s}a.card.lk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.hm-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.hm-quick .q-l{font-weight:800;color:var(--muted);font-size:14px}.hm-quick .q-b{display:inline-flex;gap:6px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.04)}.hm-quick .q-b:hover{border-color:#0e7c78;color:#0e7c78}
+.inst-card{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:14px;border:2px solid #0e7c7833;background:linear-gradient(135deg,#e6f6f4,var(--paper) 70%);position:relative}.inst-card[hidden]{display:none}.inst-card img{border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.1)}.inst-card b{display:block;font-size:17px}.inst-card small{color:var(--muted)}.inst-card .inst-go{margin-inline-start:auto;white-space:nowrap}.inst-x{position:absolute;top:4px;left:8px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted)}
+.inst-steps{display:grid;gap:12px}.inst-steps>div{background:var(--soft);border-radius:12px;padding:10px 14px}.inst-steps ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9}
+.mj-card{margin-top:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border-inline-start:5px solid #8e4fa0}.mj-h{display:flex;gap:14px;align-items:flex-start}.mj-h h3{margin:6px 0}.mj-h p{margin:0;line-height:1.9}.mj-ic{font-size:34px;width:60px;height:60px;border-radius:16px;background:#f3e8f7;display:grid;place-items:center;flex:none}.mj-by{color:var(--muted);display:block;margin-top:6px}.mj-v{width:100%;max-height:420px;border-radius:12px;background:#000}.mj-a{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.inst-card{flex-wrap:wrap}.inst-card .inst-go{margin-inline-start:0;width:100%}}
 </style>
 </head>
 <body>
@@ -1117,6 +1129,8 @@ body.gated{overflow:hidden}
     <div class="hm-greet"><span class="greet" id="greet" aria-live="polite"></span></div>
     <div class="sec">
       <div class="hm-h"><h2>🧭 أقسام المنصة</h2></div>
+      <div class="card inst-card" id="instCard" hidden><img src="img/icon-192.png" alt="" width="56" height="56"><div><b>📲 ثبّت/ي منصة أثر على هاتفك</b><small>افتحها كتطبيق من الشاشة الرئيسية بضغطة واحدة، دون البحث عن الرابط.</small></div><button class="btn pri inst-go" type="button">ثبّت التطبيق</button><button class="inst-x" type="button" aria-label="إخفاء">×</button></div>
+      <div class="hm-quick" id="hmQuick"></div>
       <div class="hm-tiles" id="hmTiles"></div>
     </div>
     <div class="sec"><div class="card hm-stats" id="hmStats"></div></div>
@@ -1216,6 +1230,11 @@ body.gated{overflow:hidden}
     <div class="sec-h"><div><h2>أدوات الموقف الصفي</h2><p>مؤقت ولوحة تعزيز واختيار الأسماء: تجربة الأداة هنا، أو فتحها بملء الشاشة على جهاز العرض، أو تنزيلها لتعمل دون إنترنت</p></div></div>
     <div class="tools" id="toolsGrid"></div>
     <a class="card tl-guide" href="#basma"><span class="ic">🧑‍🏫</span><span><b>تحتاج/ين اختيار الأسماء أو المجموعات حسب مستويات التمايز؟</b><small>استخدم/ي «لوحة المعلم» في بصمة أثر: طلابك بمستويات نزوى وصور وعبري، مع سهم الحظ وفِرَق أثر ونجوم أثر وساعة الحصة.</small></span><span class="go">افتح لوحة المعلم ←</span></a>
+    <div class="card mj-card"><div class="mj-h"><span class="mj-ic">🖥️</span><div><span class="tag w">تجربة من الميدان · أ. فاطمة العوفي</span><h3>برنامج «الطالب المجيد» للاختيار العشوائي</h3><p>يختار اسم طالب عشوائيًا من قائمة الصف بشكل مشوّق لسؤاله في بداية الحصة أو نهايتها، ويحجب الاسم بعد ظهوره حتى يُقيَّم جميع الطلبة، و<b>يرصد عدد الطلبة المتبقين للحصة القادمة</b>، مع إمكانية تأجيل الطالب الغائب.</p><small class="mj-by">تصميم وبرمجة: أ. طلال بن سالم المحرزي · أ. حمد بن هلال المعولي — بحسب بيانات البرنامج</small></div></div>
+      <video class="mj-v" src="works/almajeed.mp4" controls preload="metadata" playsinline></video>
+      <p class="sm muted">🎬 فيديو توضيحي لطريقة الاستخدام (أسماء الطلبة مُخفاة حفاظًا على خصوصيتهم).</p>
+      <div class="mj-a"><a class="btn pri" id="mjDl" href="works/almajeed.zip" download hidden>⬇ تنزيل البرنامج (Windows)</a><span class="sm muted">💻 يعمل على أجهزة الحاسوب بنظام Windows، ويستورد أسماء الطلبة من ملف Excel لكل صف.</span></div>
+    </div>
     <div class="sec" id="toolStageWrap" hidden>
       <div class="sec-h"><h2 id="toolStageTitle"></h2><div class="actions" style="margin:0" id="toolStageActs"></div></div>
       <iframe class="stage-frame" id="toolStage" title="معاينة الأداة"></iframe>
@@ -1446,6 +1465,12 @@ body.gated{overflow:hidden}
   </section>
 </main>
 <a class="wa-fab" href="https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s" target="_blank" rel="noopener noreferrer" aria-label="انضم/ي إلى مجموعة واتساب منصة أثر"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>مجموعة واتساب</span></a>
+<dialog id="dInst" class="dlg"><form method="dialog"><h3>📲 تثبيت منصة أثر على هاتفك</h3>
+<div class="inst-steps"><div><b>📱 iPhone / iPad (متصفح Safari)</b><ol><li>اضغط/ي زر المشاركة <b>⬆️</b> أسفل الشاشة.</li><li>اختر/ي <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط/ي <b>«إضافة»</b>؛ ستظهر أيقونة أثر بين تطبيقاتك.</li></ol></div>
+<div><b>🤖 Android (متصفح Chrome)</b><ol><li>اضغط/ي القائمة <b>⋮</b> أعلى المتصفح.</li><li>اختر/ي <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>أكّد/ي التثبيت.</li></ol></div>
+<div><b>💻 الحاسوب (Chrome أو Edge)</b><ol><li>اضغط/ي أيقونة التثبيت ⊕ في شريط العنوان.</li><li>أو من القائمة: «تثبيت منصة أثر».</li></ol></div></div>
+<p class="sm muted">التثبيت مجاني ولا يحتاج متجر تطبيقات، ويُحدَّث التطبيق تلقائيًا مع كل تحديث للمنصة.</p>
+<div class="actions"><button class="btn pri">تم</button></div></form></dialog>
 <nav class="bbar" aria-label="اختصارات">
   <a href="#home" data-b="home"><span>🏠</span>الرئيسية</a>
   <a href="#grades" data-b="grades"><span>📚</span>الصفوف</a>
@@ -1834,7 +1859,7 @@ function renderHome(){
   const gt=$("#gradeTiles");gt.replaceChildren();
   for(let g=1;g<=12;g++){const c=ps.filter(p=>n(p.grade)===g).length;const L=allLessonNames(g).length;
     gt.append(el("a",{class:"hm-g",href:"#grade-"+g,style:"--band:"+band(g).c},el("span",{class:"n num",text:String(g)}),el("b",{text:"الصف "+GN[g]}),el("small",{text:L+" درسًا"+(c?" · "+c+" تجربة":"")})));}
-  renderHomeTiles();renderHomeStats();renderChannels();
+  renderHomeTiles();renderHomeStats();renderChannels();try{renderLinks();}catch(e){console.error(e);}
   renderBoard();try{renderMyBadges();}catch(e){console.error(e);}
 }
 const HM_TILES=[
@@ -1875,15 +1900,16 @@ function renderChannels(){const C=$("#hmChannels");if(!C)return;C.replaceChildre
     C.append(el(link?"a":"div",Object.assign({class:"hm-c"},link?{href:link,target:"_blank",rel:"noopener noreferrer"}:{}),el("span",{class:"cv"},ico),el("b",{text:s(i.title)}),el("small",{text:link?(yt?"يوتيوب":"زيارة"):"قريبًا"}),isOwner&&i.id?el("button",{class:"btn s",type:"button",onclick:e=>{e.preventDefault();openInit(i);}},"تعديل"):null,isOwner&&!i.id?el("button",{class:"btn s pri",type:"button",onclick:e=>{e.preventDefault();openInit(null);$("#i_kind").value="channel";$("#i_title").value=s(i.title);$("#i_desc").value=s(i.desc);$("#i_link").focus();}},link?"تعديل":"+ أضيفي رابط القناة"):null));});
   if(isOwner)C.append(el("button",{class:"hm-c add",type:"button",onclick:()=>{openInit(null);$("#i_kind").value="channel";}},el("span",{class:"cv"},el("span",{class:"ci",text:"+"})),el("b",{text:"إضافة قناة"})));}
 /* ---------- Links ---------- */
-const LK_DEF=[{title:"منصة نور",ic:"🟢",desc:"تخطيط الدروس والمحتوى الرقمي ومتابعة الطلبة"},{title:"منظومة إجادة",ic:"📈",desc:"قياس الأداء الفردي والإجادة المؤسسية"},{title:"مورد",ic:"🎬",desc:"دروس ومصادر تعليمية مصوّرة"},{title:"البوابة التعليمية",ic:"🏫",desc:"خدمات المعلم والمدرسة"},{title:"منصة عين",ic:"👁️",desc:"المحتوى التعليمي الرقمي"},{title:"منصة خطى",ic:"🧭",desc:"الإرشاد المهني"}];
+const LK_DEF=[{title:"منصة نور",ic:"🟢",desc:"منصة التعلم الإلكتروني: الدروس والمحتوى الرقمي ومتابعة الطلبة",link:"https://lms.moe.gov.om"},{title:"منظومة إجادة",ic:"📈",desc:"قياس الأداء الفردي والإجادة المؤسسية",link:"https://ejada.gov.om"},{title:"البوابة التعليمية",ic:"🏫",desc:"خدمات المعلم والمدرسة",link:"https://home.moe.gov.om"},{title:"مورد",ic:"🗂️",desc:"الخدمة الذاتية للموظف: تسجيل الإجازات المرضية وغيرها",link:"https://pext-hrss.mol.gov.om"},{title:"موقع تقنيات التعليم",ic:"📚",desc:"مكتبة المناهج العمانية والمحتوى الإلكتروني",link:"https://ict.moe.gov.om/book"}];
 function renderLinks(){const G=$("#lkGrid");if(!G)return;G.replaceChildren();
   const list=initiatives.filter(i=>i.kind==="link");const all=[...list];
   LK_DEF.forEach(d=>{if(!list.some(x=>s(x.title).includes(d.title.replace(/^منصة |^منظومة /,""))))all.push(Object.assign({def:true},d));});
   all.forEach(i=>{const link=safeUrl(i.link);
-    G.append(el("div",{class:"card lk"},el("span",{class:"lk-ic",text:i.ic||"🔗"}),el("div",{class:"lk-b"},el("b",{text:s(i.title)}),el("small",{text:s(i.desc||"")})),
+    G.append(el(link?"a":"div",Object.assign({class:"card lk"},link?{href:link,target:"_blank",rel:"noopener noreferrer"}:{}),el("span",{class:"lk-ic",text:i.ic||"🔗"}),el("div",{class:"lk-b"},el("b",{text:s(i.title)}),el("small",{text:s(i.desc||"")})),
       el("div",{class:"lk-a"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):el("span",{class:"sm muted",text:isOwner?"":"يُضاف الرابط قريبًا"}),
-        isOwner?el("button",{class:"btn s",type:"button",onclick:()=>{if(i.def){openInit(null);$("#i_title").value=i.title;$("#i_desc").value=i.desc;$("#i_kind").value="link";}else openInit(i);}},i.def?"+ أضيفي الرابط":"تعديل"):null,
-        isOwner&&!i.def?delBtn(()=>delInit(i)):null)));});}
+        isOwner?el("button",{class:"btn s",type:"button",onclick:e=>{e.preventDefault();e.stopPropagation();if(i.def){openInit(null);$("#i_title").value=i.title;$("#i_desc").value=i.desc;$("#i_link").value=i.link||"";$("#i_kind").value="link";}else openInit(i);}},i.def&&!link?"+ أضيفي الرابط":"تعديل"):null,
+        isOwner&&!i.def?delBtn(()=>delInit(i)):null)));});
+  const Q=$("#hmQuick");if(Q){Q.replaceChildren(el("span",{class:"q-l",text:"⚡ دخول سريع:"}),...all.filter(i=>safeUrl(i.link)).map(i=>el("a",{class:"q-b",href:safeUrl(i.link),target:"_blank",rel:"noopener noreferrer"},el("span",{text:i.ic||"🔗"}),s(i.title))));}}
 $("#lkAdd").addEventListener("click",()=>{openInit(null);$("#i_kind").value="link";});
 /* ---------- Inspire: initiatives per grade ---------- */
 st.inG=st.inG||0;
@@ -2155,6 +2181,19 @@ $("#bsDelClass").addEventListener("click",()=>{const D=bsLoad();if(!D.cur)return
 $("#bsAddClass").addEventListener("click",()=>{const v=$("#bsNewClass").value.trim();if(!v){toast("اكتب/ي اسم الصف");return;}const D=bsLoad();D.classes[v]=D.classes[v]||{};D.cur=v;bsSave(D);$("#bsNewClass").value="";bsPick.name="";renderBasma();});
 document.addEventListener("submit",e=>{const r=e.target&&e.target.querySelector&&e.target.querySelector(".rights input");if(r&&!r.checked){e.preventDefault();e.stopImmediatePropagation();r.closest(".rights").classList.add("need");toast("فضلًا: اذكر/ي اسم صاحب/ة العمل وحقوقه، ثم أكّد/ي ذلك");r.focus();}},true);
 document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches(".rights input"))e.target.closest(".rights").classList.remove("need");});
+/* ===== تثبيت التطبيق ===== */
+(function(){const inFrame=(()=>{try{return window.top!==window;}catch(e){return true;}})();const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;let dp=null;
+  const web=/^https?:$/.test(location.protocol);
+  if(!inFrame&&web&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const card=document.getElementById("instCard");let hid=false;try{hid=localStorage.getItem("athar-inst-hide")==="1";}catch(e){}
+  const show=()=>{if(card&&!standalone&&!inFrame&&web&&!hid)card.hidden=false;};
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;show();});
+  window.addEventListener("appinstalled",()=>{if(card)card.hidden=true;toast("تم تثبيت منصة أثر 🎉");});
+  show();
+  document.querySelectorAll(".inst-go").forEach(b=>b.addEventListener("click",async()=>{if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==="accepted"&&card)card.hidden=true;}catch(e){}dp=null;}else document.getElementById("dInst").showModal();}));
+  const x=card&&card.querySelector(".inst-x");if(x)x.addEventListener("click",()=>{card.hidden=true;try{localStorage.setItem("athar-inst-hide","1");}catch(e){}});
+  const dl=document.getElementById("mjDl");if(dl&&web)fetch("works/almajeed.zip",{method:"HEAD"}).then(r=>{if(r.ok)dl.hidden=false;}).catch(()=>{});
+})();
 document.querySelectorAll(".tl-guide").forEach(b=>b.addEventListener("click",()=>{st.bsMode="board";st.bsTool="";}));
 document.querySelectorAll(".bs-mode").forEach(b=>b.addEventListener("click",()=>{st.bsMode=b.dataset.mode;st.bsTool="";renderBasma();scrollTo(0,0);}));
 $("#bsBack").addEventListener("click",()=>{if(st.bsMode==="board"&&st.bsTool){st.bsTool="";}else st.bsMode="";bsStopTimer();renderBasma();scrollTo(0,0);});
