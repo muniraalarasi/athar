@@ -1203,15 +1203,12 @@ body.gated{overflow:hidden}
 
   <!-- ASSESS -->
   <section class="view" id="v-assess">
-    <div class="sec-h"><div><span class="eyebrow">وفق وثيقة التقويم التربوي لمادة تقنية المعلومات</span><h2>أدوات التقويم المستمر</h2><p>توزيع الدرجات ومواصفات كل أداة، وأداة تقدير الحوار، وحاسبة رصد الدرجات لكل شعبة</p></div></div>
+    <div class="sec-h"><div><span class="eyebrow">وفق وثيقة التقويم التربوي لمادة تقنية المعلومات</span><h2>أدوات التقويم المستمر</h2><p>توزيع الدرجات ومواصفات كل أداة، وأداة تقدير الحوار</p></div></div>
     <a class="card gpt-c ai-link" href="#assist"><span class="gi">🤖</span><span class="gpt-t"><span class="tag v" style="align-self:flex-start">داخل المنصة</span><b>مُعين التقويم</b><small>ارفع/ي اختبارك أو أسئلتك القصيرة أو نشاطك العملي ليخبرك هل هو مطابق للوثيقة، ويقترح صياغات وأسئلة صحيحة وفق المنهج. نتائجك خاصة بك.</small></span><span class="go">ابدأ/ي المراجعة ←</span></a>
-    <a class="card gpt-c" href="https://chatgpt.com/g/g-p-6ae56f494d3481918fa94c6504288f58-m-yn-dd-mfrdt-mthny-lmd-tqny-m-lwmt/project" target="_blank" rel="noopener noreferrer"><span class="gi">🤖</span><span class="gpt-t"><span class="tag w" style="align-self:flex-start">أداة ذكاء اصطناعي</span><b>مساعد إعداد الاختبارات</b><small>يساعد المعلم/ة في إعداد اختبارات وفق وثيقة التقويم التربوي وكتب المادة والخطط الدراسية.</small><small class="gby">إعداد وتدريب: أ. منيرة الحراصي · مشرفة تقنية المعلومات</small></span><span class="go">افتح المساعد ↗</span></a>
-    <p class="sm muted gpt-n">يفتح في ChatGPT. راجِع/ي الأسئلة التي يقترحها قبل اعتمادها؛ فالمساعد أداة مُعينة لا بديلة عن خبرة المعلم/ة.</p>
     <div class="as-grades" id="asGrades" role="group" aria-label="الصف"></div>
     <div class="sec"><h3 class="mini-h">توزيع الدرجات (استمارة الرصد الرسمية)</h3><div id="asDist"></div></div>
     <div class="sec"><h3 class="mini-h">مواصفات أدوات التقويم</h3><div class="as-specs" id="asSpecs"></div></div>
     <div class="sec card" id="asRubric" style="padding:16px"></div>
-    <div class="sec card" style="padding:16px"><h3 style="margin-top:0">🧮 حاسبة رصد الدرجات</h3><div id="asCalc"></div></div>
   </section>
 
   <!-- TOOLS -->
@@ -1850,7 +1847,7 @@ const HM_TILES=[
   {ic:"📋",t:"النشرة التوجيهية ووثيقة التقويم",h:"#resources",c:"#1f6f6a"},
   {ic:"⚡",t:"ومضات إشرافية",d:"كل النشرات والومضات",h:"#bulletins",c:"#c07a12"},
   {ic:"🤖",t:"مُعين التقويم",d:"راجِع/ي اختبارك واقترح/ي أسئلة وفق الوثيقة",h:"#assist",c:"#10a37f"},
-  {ic:"🧮",t:"أدوات التقويم المستمر",d:"التوزيع والمواصفات والرصد",h:"#assess",c:"#4b5fb0"},
+  {ic:"🧮",t:"أدوات التقويم المستمر",d:"توزيع الدرجات والمواصفات",h:"#assess",c:"#4b5fb0"},
   {ic:"🧰",t:"أدوات وورش",h:"#tools",c:"#5e7f2a"},
   {ic:"💡",t:"مقترحات تطوير المنصة",h:"#ideas",c:"#d0662b"},
   {ic:"🎯",t:"الاحتياجات التدريبية",h:"#needs",c:"#b5487a"},
@@ -2079,7 +2076,7 @@ function aiResultEl(r){
 async function renderAssist(){
   const V=$("#aiBox");if(!V)return;V.replaceChildren();
   const S=await aiGetSample();
-  if(!S){V.append(el("div",{class:"card ai-off"},el("h3",{text:"🤖 مُعين التقويم يعمل في نسخة المنصة على Claude"}),el("p",{text:"في هذه النسخة يمكنك استخدام مساعد GPT الذي أعدّته المشرفة لإعداد الاختبارات."}),el("a",{class:"btn pri",href:"#assess"},"اذهب/ي إلى أدوات التقويم ←")));return;}
+  if(!S){V.append(el("div",{class:"card ai-off"},el("h3",{text:"🤖 مُعين التقويم يعمل في نسخة المنصة على Claude"}),el("p",{text:"افتح/ي المنصة من رابطها على Claude لاستخدام المساعد الذكي في مراجعة الاختبارات واقتراح الأسئلة."})));return;}
   if(!myId){V.append(emptyBox("سجّل/ي الدخول لاستخدام مُعين التقويم","المراجعات تُحفظ لك وحدك، لذا يلزم تسجيل الدخول."));return;}
   if(!aiSt.g){aiSt.g=(typeof myGrades==="function"&&myGrades()[0])||7;}
   aiKnow().then(()=>{if(!V.dataset.k){V.dataset.k=1;renderAssist();}});aiLoadKB();
@@ -3274,7 +3271,7 @@ function renderAssess(){
   renderCalc();
 }
 function renderCalc(){
-  const g=asSt.g;const C=$("#asCalc");C.replaceChildren();const cl=cols(g);
+  const g=asSt.g;const C=$("#asCalc");if(!C)return;C.replaceChildren();const cl=cols(g);
   const secs=calcSections(g);if(!asSt.sec&&secs.length)asSt.sec=secs[0];
   const secIn=el("input",{id:"as_sec",placeholder:"اسم الشعبة، مثال: 12/1",value:asSt.sec,"aria-label":"الشعبة",list:"as_secs"});
   const top=el("div",{class:"as-top"},el("label",{class:"pp-f"},el("span",{text:"الشعبة"}),secIn,el("datalist",{id:"as_secs"},...secs.map(x=>el("option",{value:x})))),
