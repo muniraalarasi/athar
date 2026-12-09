@@ -185,11 +185,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
       <button class="wheelbtn b3d" id="wOpen"><span class="spin">🎡</span>عجلة الأسماء<span class="cnt" id="wCnt">0</span></button>
       <div class="score" id="sc">⭐ <span id="scN">0</span> <small>نقطة</small></div>
       <button class="ib" id="rd" title="اقرأ بصوت مسموع">🔈</button>
-      <button class="ib" id="dy" title="قراءة مريحة (صعوبات التعلم)">🔤</button>
+      <button class="ib" id="dy" title="قراءة مريحة (الاحتياجات التعليمية)">🔤</button>
       <button class="ib" id="snd" title="الصوت">🔊</button>
     </div>
   </div>
-  <nav class="tabs"><button class="tab on" data-tab="cards">📚 بطاقات الدرس</button><button class="tab" data-tab="games">🎮 الألعاب التفاعلية</button><button class="tab" data-tab="sup">🤝 دعم صعوبات التعلّم والتميّز</button></nav>
+  <nav class="tabs"><button class="tab on" data-tab="cards">📚 بطاقات الدرس</button><button class="tab" data-tab="games">🎮 الألعاب التفاعلية</button><button class="tab" data-tab="sup">🤝 دعم الاحتياجات التعليمية والتميّز</button></nav>
 </div></header>
 <main class="wrap">
   <section class="v on" id="v-cards"></section>
@@ -334,7 +334,7 @@ function renderSup(){const d=C.diff||{};const sup=d.sup||C.ld||"",core=d.core||C
   const X=[];if(d.ext)X.push(["🚀","تحدّي الإثراء",d.ext]);(C.ideas||[]).forEach(t=>{const m=String(t).match(/^«([^»]+)»[:：]?\s*(.*)$/);X.push(["💡",m?m[1]:"فكرة مميزة",m?m[2]:t]);});(P.extra||[]).forEach(x=>X.push(x));
   if(X.length<3)[["🎤","المعلم/ة الصغير/ة","اشرح/ي فكرة من الدرس لزملائك في دقيقة."],["❓","صانع/ة الأسئلة","صمّم/ي سؤالًا جديدًا لإحدى ألعاب الدرس مع إجابته."]].forEach(x=>{if(X.length<3)X.push(x);});
   $("#v-sup").innerHTML=`<div class="two">
-   <div class="box" style="--bb:#e9d5ff;--bt:#7e22ce"><h2>🤝 دعم طلبة صعوبات التعلّم</h2><p>${esc(sup)}</p>${C.ld&&C.ld!==sup?`<p style="color:#6b21a8">${esc(C.ld)}</p>`:""}
+   <div class="box" style="--bb:#e9d5ff;--bt:#7e22ce"><h2>🤝 دعم طلبة الاحتياجات التعليمية</h2><p>${esc(sup)}</p>${C.ld&&C.ld!==sup?`<p style="color:#6b21a8">${esc(C.ld)}</p>`:""}
      <div class="lds">${LDK.map(t=>"<span>"+t+"</span>").join("")}</div>
      <div style="margin-top:10px"><button class="mini" id="rAct">🔊 اقرأ النشاط بصوت</button><button class="mini alt" id="dy2">🔤 قراءة مريحة</button></div></div>
    <div class="box" style="--bb:#fde68a;--bt:#b45309"><h2>🌟 أنشطة التميّز</h2><div class="xl">${X.slice(0,4).map((x,k)=>`<div class="xc"><div><span class="pt">+${AR((k+1)*10)} ⭐</span><b>${x[0]} ${esc(x[1])}</b></div><p>${esc(x[2])}</p><button data-xw="${(k+1)*10}">🏅 أنجزتُ التحدي</button></div>`).join("")}</div></div></div>

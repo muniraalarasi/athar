@@ -152,7 +152,7 @@ body.dys .body,body.dys .list li,body.dys .tier p,body.dys .xcard p{line-height:
   <button id="bPick" title="اختيار اسم عشوائي (R)">🎲 <span class="lbl">اختيار اسم</span></button>
   <button id="bRead" title="قراءة الشريحة بصوت مسموع">🔊 <span class="lbl">اقرأ</span></button>
   <button id="bBig" title="تكبير الخط">A+</button>
-  <button id="bDys" title="تباعد مريح للقراءة (صعوبات التعلم)">🔤 <span class="lbl">قراءة مريحة</span></button>
+  <button id="bDys" title="تباعد مريح للقراءة (الاحتياجات التعليمية)">🔤 <span class="lbl">قراءة مريحة</span></button>
   <button id="bRuler" title="مسطرة تركيز القراءة">📏 <span class="lbl">مسطرة</span></button>
   <button id="bNotes" title="ملاحظات للمعلم/ة (N)">📝 <span class="lbl">للمعلم/ة</span></button>
   <a id="bCard" href="#" target="_blank" title="بطاقة الدرس">📄</a>
@@ -209,7 +209,7 @@ function build(){
      <div><b style="font-size:26px;color:var(--teal)">✅ قائمة المهمة (اشطب/ي ما أنجزته)</b><ul class="checks" style="margin-top:12px">${["أقرأ المطلوب جيدًا","أنفّذ الخطوة الأولى","أكمل بقية الخطوات","أراجع عملي وأحفظه","أساعد زميلي أو أعرض عملي"].map(t=>`<li data-chk><span class="bx"></span>${t}</li>`).join("")}</ul>
      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="mini" data-timer="10">⏱️ 10 دقائق</button><button class="mini alt" data-timer="15">15 دقيقة</button><button class="mini alt" data-act="pick">🎲 من يعرض؟</button></div></div></div></div>`});
   // 7 learning-difficulties support
-  S.push({read:"دعم طلبة صعوبات التعلم. "+sup,html:head("🤝","دعم طلبة صعوبات التعلّم","كل طالب يتعلّم بطريقته")+`<div class="body"><div class="row2"><div><div class="panel ld"><b style="font-size:24px;color:var(--violet)">💜 في هذا الدرس</b><div class="big" style="font-size:calc(32px*var(--fs));margin-top:8px">${esc(sup)}</div>
+  S.push({read:"دعم طلبة الاحتياجات التعليمية. "+sup,html:head("🤝","دعم طلبة الاحتياجات التعليمية","كل طالب يتعلّم بطريقته")+`<div class="body"><div class="row2"><div><div class="panel ld"><b style="font-size:24px;color:var(--violet)">💜 في هذا الدرس</b><div class="big" style="font-size:calc(32px*var(--fs));margin-top:8px">${esc(sup)}</div>
      ${D.ld&&D.ld!==sup?`<p style="font-size:calc(24px*var(--fs));margin:14px 0 0;color:#4b3a66">${esc(D.ld)}</p>`:""}</div>
      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="mini v" data-act="readact">🔊 اقرأ النشاط بصوت</button><button class="mini alt" data-act="dys">🔤 قراءة مريحة</button><button class="mini alt" data-act="ruler">📏 مسطرة التركيز</button></div></div>
      <div><b style="font-size:26px;color:var(--violet)">🧰 أدوات الدعم أثناء الحصة</b><div class="ldgrid">${LD_KIT.map(([i,t])=>`<span class="chip ld">${i} ${t}</span>`).join("")}</div></div></div></div>`});
@@ -237,7 +237,7 @@ function build(){
 function render(){
   slides=build();const deck=$("#deck");deck.innerHTML=slides.map((s,i)=>`<section class="slide ${s.cls||""}" data-i="${i}">${s.html}${s.cls==="cover"?"":corner()}</section>`).join("");
   $("#title").textContent=D.title;document.title="العرض التفاعلي: "+D.title+" | منصة أثر";$("#bCard").href="card.html?d="+DID;
-  $("#notes").innerHTML=`<h3>📝 ملاحظات للمعلم/ة</h3>${D.strats&&D.strats.length?`<p><b>الاستراتيجيات:</b> ${D.strats.map(esc).join("، ")}</p>`:""}${D.tools?`<p><b>الأدوات:</b> ${esc(D.tools)}</p>`:""}${D.chall?`<p><b>⚠️ التحديات المتوقعة:</b> ${esc(D.chall)}</p>`:""}<p><b>💜 صعوبات التعلّم:</b> ${esc(D.ld||"")}</p>${D.src?`<p style="color:var(--muted);font-size:14px">${esc(D.src)}</p>`:""}<p style="color:var(--muted);font-size:14px">اختصارات: ← التالي · → السابق · T مؤقت · R اختيار اسم · F ملء الشاشة · N الملاحظات</p>`;
+  $("#notes").innerHTML=`<h3>📝 ملاحظات للمعلم/ة</h3>${D.strats&&D.strats.length?`<p><b>الاستراتيجيات:</b> ${D.strats.map(esc).join("، ")}</p>`:""}${D.tools?`<p><b>الأدوات:</b> ${esc(D.tools)}</p>`:""}${D.chall?`<p><b>⚠️ التحديات المتوقعة:</b> ${esc(D.chall)}</p>`:""}<p><b>💜 الاحتياجات التعليمية:</b> ${esc(D.ld||"")}</p>${D.src?`<p style="color:var(--muted);font-size:14px">${esc(D.src)}</p>`:""}<p style="color:var(--muted);font-size:14px">اختصارات: ← التالي · → السابق · T مؤقت · R اختيار اسم · F ملء الشاشة · N الملاحظات</p>`;
   const h=Number((location.hash.match(/s=(\d+)/)||[])[1])||1;go(Math.min(slides.length,h)-1,true);fit();autofit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(autofit);
 }
 function fragments(){return $$(`.slide[data-i="${cur}"] .f`);}
