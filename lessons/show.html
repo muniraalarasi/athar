@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العرض التفاعلي للدرس | منصة أثر</title>
+<link rel="icon" href="../img/favicon-64.png">
+<style>
+:root{--teal:#163f52;--teal2:#1f6a78;--sage:#2f8f85;--gold:#c9962e;--goldsoft:#fbf3e1;--violet:#6a3f9e;--vsoft:#f3eefa;--rose:#d9667a;--ink:#17303b;--muted:#5d7480;--line:#dde7ea;--bg:#eef3f4;--fs:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Tajawal","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#view{position:fixed;inset:0 0 64px 0;display:grid;place-items:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:#fff;border-radius:34px;box-shadow:0 18px 60px rgba(22,63,82,.13);overflow:hidden;padding:70px 90px 60px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(-60px) scale(.985);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .6s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.prev{transform:translateX(60px) scale(.985)}
+.slide::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:linear-gradient(90deg,var(--gold),var(--sage),var(--teal))}
+.slide .corner{position:absolute;bottom:26px;left:40px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:20px}
+.slide .corner img{width:42px;height:42px;border-radius:50%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:var(--sage);letter-spacing:.3px}
+.eyebrow .dot{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+h1.t{font-size:calc(58px*var(--fs));line-height:1.3;margin:12px 0 26px;color:var(--teal)}
+h1.t small{display:block;font-size:.5em;color:var(--muted);font-weight:500;margin-top:6px}
+.body{font-size:calc(32px*var(--fs));line-height:1.75;flex:1;min-height:0}
+.f{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.f.shown{opacity:1;transform:none}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.list li{display:flex;gap:18px;align-items:flex-start;background:#f7fafb;border:1px solid var(--line);border-radius:20px;padding:16px 22px}
+.list li .n{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px}
+.list li.cur{border-color:var(--gold);box-shadow:0 0 0 4px var(--goldsoft);background:#fff}
+/* cover */
+.cover{background:radial-gradient(circle at 85% 15%,#e6f3f1 0,#fff 45%),#fff;justify-content:center;align-items:center;text-align:center}
+.cover .lg{width:170px;height:170px;border-radius:50%;box-shadow:0 14px 40px rgba(201,150,46,.3),0 0 0 10px #fff,0 0 0 12px #efe3c6;margin-bottom:26px;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.cover .badge{display:inline-block;background:var(--goldsoft);color:#7a5714;border:1px solid #ecd9ad;border-radius:999px;padding:8px 24px;font-size:24px;font-weight:700}
+.cover h1{font-size:calc(84px*var(--fs));margin:18px 0 6px;color:var(--teal);line-height:1.25}
+.cover .unit{font-size:30px;color:var(--muted)}
+.cover .go{margin-top:40px;background:var(--teal);color:#fff;border:0;border-radius:18px;padding:18px 44px;font-size:30px;font-weight:800;box-shadow:0 12px 30px rgba(22,63,82,.25)}
+@keyframes pop{from{transform:scale(.4) rotate(-120deg);opacity:0}}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.vcard{background:linear-gradient(160deg,#f5fbfa,#fff);border:2px solid #cfe6e1;border-radius:24px;padding:26px 20px;text-align:center;font-weight:800;font-size:calc(30px*var(--fs));color:var(--teal);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,63,82,.12)}
+.vcard.hit{border-color:var(--gold);background:var(--goldsoft);animation:wig .5s}
+.vcard small{display:block;font-size:18px;color:var(--muted);font-weight:500;margin-top:6px}
+@keyframes wig{30%{transform:rotate(-2deg) scale(1.04)}60%{transform:rotate(2deg) scale(1.04)}}
+/* boxes */
+.panel{border-radius:26px;padding:26px 32px;border:1px solid var(--line);background:#f8fbfb}
+.panel.warm{background:linear-gradient(150deg,#fff8e8,#fff);border-color:#f0dcae}
+.panel.act{background:linear-gradient(150deg,#ecf8f1,#fff);border-color:#bfe3cb}
+.panel.ld{background:linear-gradient(150deg,#f4eefb,#fff);border-color:#dccdf0}
+.panel.ex{background:linear-gradient(150deg,#fff6e4,#fff);border-color:#f0d49a}
+.big{font-size:calc(40px*var(--fs));line-height:1.6;font-weight:700;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.tps{display:flex;gap:14px;margin-top:22px}
+.tps button{flex:1;border:2px solid var(--line);background:#fff;border-radius:18px;padding:14px;font-size:26px;font-weight:700;color:var(--muted)}
+.tps button.on{border-color:var(--sage);background:#e7f5f2;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 20px;font-size:calc(24px*var(--fs));font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:8px}
+.ldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ldgrid .chip{font-size:calc(21px*var(--fs));border-radius:16px;padding:12px 14px}
+.chip.ld{border-color:#d7c7ee;color:var(--violet);background:#faf7fe}
+.mini{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 22px;font-size:24px;font-weight:700;background:var(--teal);color:#fff}
+.mini.alt{background:#fff;color:var(--teal);border:2px solid var(--line)}
+.mini.v{background:var(--violet)}
+.mini.g{background:var(--gold);color:#3a2806}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;font-size:calc(27px*var(--fs));cursor:pointer;transition:.2s}
+.checks li .bx{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:3px solid #b8cbd0;display:grid;place-items:center;font-weight:900;color:#fff}
+.checks li.done{background:#eef8f1;border-color:#9fd3b4;text-decoration:line-through;color:var(--muted)}
+.checks li.done .bx{background:#2f9e66;border-color:#2f9e66}
+.checks li.done .bx::after{content:"✓"}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1}
+.tier{border-radius:26px;padding:24px 24px;border:2px solid;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:.3s;position:relative}
+.tier h3{margin:0;font-size:calc(32px*var(--fs));display:flex;align-items:center;gap:10px}
+.tier p{margin:0;font-size:calc(25px*var(--fs));line-height:1.7}
+.tier .lv{font-size:18px;font-weight:700;border-radius:999px;padding:3px 14px;align-self:flex-start}
+.tier.s{border-color:#d7c7ee;background:#faf7fe}.tier.s h3{color:var(--violet)}.tier.s .lv{background:#ece2f9;color:var(--violet)}
+.tier.c{border-color:#bfe0da;background:#f3faf8}.tier.c h3{color:var(--sage)}.tier.c .lv{background:#dcf0ec;color:var(--sage)}
+.tier.e{border-color:#efd59b;background:#fffaf0}.tier.e h3{color:#9a6b12}.tier.e .lv{background:#fbecc9;color:#8a5e0c}
+.tier.pick{transform:translateY(-8px);box-shadow:0 18px 40px rgba(22,63,82,.15)}
+.tier .cnt{position:absolute;top:18px;left:18px;background:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:22px;border:1.5px solid var(--line)}
+/* excellence */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px}
+.xcard{border-radius:26px;background:linear-gradient(160deg,#fff7e6,#fff);border:2px solid #efd59b;padding:24px 26px;position:relative;display:flex;flex-direction:column;gap:10px}
+.xcard .pts{position:absolute;top:18px;left:18px;background:var(--gold);color:#3a2806;border-radius:999px;padding:4px 16px;font-weight:800;font-size:22px}
+.xcard h3{margin:0;font-size:calc(28px*var(--fs));color:#7a5714}
+.xcard p{margin:0;font-size:calc(25px*var(--fs));line-height:1.7}
+.xcard .done{align-self:flex-start;margin-top:auto}
+.xcard.won{border-color:#2f9e66;background:linear-gradient(160deg,#eaf8f0,#fff)}
+.stars{font-size:40px;letter-spacing:4px;color:var(--gold);text-align:center;margin-top:10px}
+/* exit ticket */
+.qbox{background:linear-gradient(150deg,#eef6f8,#fff);border:2px solid #cfe1e6;border-radius:30px;padding:40px 46px;text-align:center}
+.qbox .qn{font-size:24px;color:var(--muted);font-weight:700}
+.qbox .q{font-size:calc(46px*var(--fs));font-weight:800;color:var(--teal);line-height:1.5;margin:12px 0 8px;min-height:140px;display:grid;place-items:center}
+.lights{display:flex;gap:18px;justify-content:center;margin-top:26px}
+.lights button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:14px 26px;font-size:26px;font-weight:700;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lights button b{font-size:34px}
+.lights button:active{transform:scale(.96)}
+/* closing */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.three>div{border-radius:24px;padding:22px;border:1.5px solid var(--line);background:#f8fbfb;text-align:center}
+.three b{display:block;font-size:56px;color:var(--gold);line-height:1.1}
+.three span{font-size:calc(25px*var(--fs))}
+/* toolbar */
+#bar{position:fixed;inset:auto 0 0 0;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;z-index:20}
+#bar button,#bar a{border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;min-width:44px;padding:0 12px;font-size:17px;color:var(--teal);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+#bar button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+#bar .nav{background:var(--teal);color:#fff;border-color:var(--teal);font-size:20px}
+#bar .sp{flex:1}
+#prog{position:fixed;left:0;right:0;bottom:64px;height:5px;background:#e2ebed;z-index:21}
+#prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--sage));transition:width .4s}
+#count{font-weight:800;color:var(--muted);min-width:70px;text-align:center}
+#title{font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(14,34,42,.55);display:none;place-items:center;z-index:50;backdrop-filter:blur(3px)}
+.ov.on{display:grid}
+.ovc{background:#fff;border-radius:28px;padding:30px 36px;min-width:min(560px,92vw);max-width:92vw;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.ovc h2{margin:0 0 14px;color:var(--teal)}
+.ovc .x{float:left;border:0;background:#eef3f4;border-radius:50%;width:40px;height:40px;font-size:20px}
+#tBig{font-size:min(26vw,220px);font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.1}
+#tBig.end{color:var(--rose);animation:wig .5s 3}
+.tset{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.tset button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 18px;font-size:20px;font-weight:700;color:var(--teal)}
+#pName{font-size:min(12vw,96px);font-weight:900;color:var(--teal);min-height:1.4em;margin:10px 0}
+#pName.roll{color:var(--muted)}
+textarea{width:100%;min-height:120px;font:inherit;font-size:18px;border:1.5px solid var(--line);border-radius:14px;padding:10px}
+#notes{position:fixed;top:14px;left:14px;width:min(430px,40vw);max-height:calc(100vh - 110px);overflow:auto;background:#fffdf7;border:1.5px solid #efdcae;border-radius:20px;padding:16px 20px;z-index:30;display:none;box-shadow:0 14px 40px rgba(0,0,0,.12);font-size:16px;line-height:1.8}
+#notes.on{display:block}
+#notes h3{margin:0 0 6px;color:#7a5714;font-size:18px}
+#ruler{position:fixed;left:0;right:0;height:84px;pointer-events:none;z-index:15;display:none;box-shadow:0 0 0 100vmax rgba(14,34,42,.38);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+#ruler.on{display:block}
+body.dys .slide{letter-spacing:.04em;word-spacing:.12em}
+body.dys .body,body.dys .list li,body.dys .tier p,body.dys .xcard p{line-height:2.05}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 22px;border-radius:999px;z-index:60;font-weight:700;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.msg{background:#fff;border-radius:24px;padding:60px;font-size:24px;color:var(--muted);text-align:center}
+@media (max-width:820px){#title{display:none}#bar .lbl{display:none}}
+@media print{#bar,#prog,.ov,#notes,#ruler{display:none!important}html,body{overflow:visible;height:auto;background:#fff}#view{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}.slide{position:relative;opacity:1;visibility:visible;transform:none;page-break-after:always;box-shadow:none;border:1px solid #ddd;width:1600px;height:900px;zoom:.6}.f{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="view"><div id="deck"><div class="msg">جارٍ تحميل العرض…</div></div></div>
+<div id="prog"><i></i></div>
+<div id="bar">
+  <button class="nav" id="bPrev" title="السابق (→)">→</button>
+  <span id="count">1 / 1</span>
+  <button class="nav" id="bNext" title="التالي (← أو مسافة)">←</button>
+  <span id="title"></span>
+  <span class="sp"></span>
+  <button id="bTimer" title="المؤقت (T)">⏱️ <span class="lbl">مؤقت</span></button>
+  <button id="bPick" title="اختيار اسم عشوائي (R)">🎲 <span class="lbl">اختيار اسم</span></button>
+  <button id="bRead" title="قراءة الشريحة بصوت مسموع">🔊 <span class="lbl">اقرأ</span></button>
+  <button id="bBig" title="تكبير الخط">A+</button>
+  <button id="bDys" title="تباعد مريح للقراءة (صعوبات التعلم)">🔤 <span class="lbl">قراءة مريحة</span></button>
+  <button id="bRuler" title="مسطرة تركيز القراءة">📏 <span class="lbl">مسطرة</span></button>
+  <button id="bNotes" title="ملاحظات للمعلم/ة (N)">📝 <span class="lbl">للمعلم/ة</span></button>
+  <a id="bCard" href="#" target="_blank" title="بطاقة الدرس">📄</a>
+  <button id="bFull" title="ملء الشاشة (F)">⛶</button>
+</div>
+<div id="ruler"></div>
+<aside id="notes"></aside>
+<div class="ov" id="ovTimer"><div class="ovc"><button class="x" data-close>✕</button><h2>⏱️ المؤقت</h2>
+  <div id="tBig">03:00</div>
+  <div class="tset"><button data-m="1">1 د</button><button data-m="2">2 د</button><button data-m="3">3 د</button><button data-m="5">5 د</button><button data-m="10">10 د</button><button data-m="15">15 د</button></div>
+  <div class="tset"><button id="tGo">▶ ابدأ</button><button id="tPause">⏸ إيقاف</button><button id="tReset">↺ إعادة</button><button id="tMinus">− 30ث</button><button id="tPlus">+ 30ث</button></div></div></div>
+<div class="ov" id="ovPick"><div class="ovc"><button class="x" data-close>✕</button><h2>🎲 من سيجيب؟</h2>
+  <div id="pName">—</div>
+  <div class="tset"><button id="pGo" style="background:var(--teal);color:#fff;border-color:var(--teal)">🎲 اختر/ي</button><label style="display:flex;align-items:center;gap:6px;font-size:18px"><input type="checkbox" id="pNoRep" checked> بدون تكرار</label></div>
+  <details style="text-align:right;margin-top:8px"><summary style="cursor:pointer;color:var(--muted)">أسماء الطلبة (اسم في كل سطر) أو اتركها فارغة لاستخدام الأرقام</summary>
+   <textarea id="pList" placeholder="أحمد&#10;مريم&#10;…"></textarea>
+   <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px;font-size:18px">عدد الطلبة إن لم تُكتب أسماء: <input id="pN" type="number" min="2" max="60" value="25" style="width:80px;font:inherit;padding:4px;border:1.5px solid var(--line);border-radius:10px"></div></details></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const DID=(new URLSearchParams(location.search).get("d")||"").replace(/[^\w-]/g,"");
+let D=null,slides=[],cur=0;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800);}
+
+/* ---------- build slides from the lesson card ---------- */
+const corner=()=>`<div class="corner"><img src="../img/logo-180.png" alt="">منصة أثر · ${esc(D.title)}</div>`;
+const head=(ic,eye,t,sub)=>`<span class="eyebrow"><span class="dot"></span>${ic} ${esc(eye)}</span><h1 class="t">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</h1>`;
+function chunk(a,n){const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o;}
+const LD_KIT=[["🧩","تجزئة المهمة إلى خطوات قصيرة"],["🖼️","صور وأيقونات بدل النص الطويل"],["🔊","قراءة التعليمات بصوت مسموع"],["⏳","وقت إضافي ومهام أقصر"],["🤝","زميل داعم (تعلّم بالأقران)"],["✅","قائمة تحقق يشطب منها الطالب"],["🎯","تعليمات واحدة في كل مرة"],["⭐","تعزيز فوري لكل إنجاز"]];
+function build(){
+  const S=[];const diff=D.diff||{};
+  const sup=diff.sup||D.ld||"";const core=diff.core||D.act||"";
+  const ideas=(D.ideas||[]).filter(Boolean);
+  const ext=diff.ext||(ideas[0]||"");
+  // 1 cover
+  S.push({cls:"cover",read:D.title,html:`<img class="lg" src="../img/logo-512.png" alt=""><span class="badge">${esc(D.badge||"")}</span><h1>${esc(D.title)}</h1><div class="unit">${D.unit?"الوحدة: "+esc(D.unit):""}</div><button class="go" data-next>ابدأ الدرس ←</button>`});
+  // 2 goals (split if long)
+  chunk(D.goals||[],5).forEach((part,pi,all)=>S.push({read:"أهداف الدرس. "+part.join(". "),html:head("🎯","أهداف الدرس"+(all.length>1?" ("+AR(pi+1)+"/"+AR(all.length)+")":""),"في نهاية الدرس سأكون قادرًا/ة على:")+`<div class="body"><ul class="list">${part.map((g,i)=>`<li class="f"><span class="n">${AR(pi*5+i+1)}</span><span>${esc(g)}</span></li>`).join("")}</ul></div>`}));
+  // 3 vocab
+  if((D.vocab||[]).length)S.push({read:"مفردات الدرس. "+D.vocab.join("، "),html:head("🔤","مفردات الدرس","المس/ي البطاقة لتسمعها، ثم اشرحها بكلماتك")+`<div class="body"><div class="vgrid">${D.vocab.map(v=>`<div class="vcard" data-say="${esc(v)}">${esc(v)}<small>🔊 المس/ي للاستماع</small></div>`).join("")}</div><div style="margin-top:22px;display:flex;gap:12px"><button class="mini g" data-act="vrand">🎲 مفردة عشوائية + طالب يشرحها</button></div></div>`});
+  // 4 warm-up
+  S.push({read:"التهيئة. "+D.warm,html:head("✨","التهيئة · 3–5 دقائق","هيا نفكّر معًا")+`<div class="body"><div class="row2"><div class="panel warm"><div class="big">${esc(D.warm)}</div></div>
+    <div><div class="panel"><b style="font-size:26px;color:var(--teal)">فكّر · زاوج · شارك</b><div class="tps"><button data-tps>🤔 فكّر</button><button data-tps>👥 زاوج</button><button data-tps>📣 شارك</button></div>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="mini" data-timer="3">⏱️ 3 دقائق</button><button class="mini alt" data-act="pick">🎲 من يبدأ؟</button></div></div></div></div></div>`});
+  // 5 steps (split into chunks of 4)
+  const st=D.steps||[];chunk(st,4).forEach((part,pi,all)=>S.push({read:"عرض الدرس. "+part.join(". "),html:head("🪜","عرض الدرس"+(all.length>1?" ("+AR(pi+1)+"/"+AR(all.length)+")":""),"خطوة بخطوة")+`<div class="body"><ul class="list">${part.map((s,i)=>`<li class="f"><span class="n">${AR(pi*4+i+1)}</span><span>${esc(s)}</span></li>`).join("")}</ul></div>`}));
+  // 6 practical activity with task checklist
+  S.push({read:"النشاط العملي. "+D.act,html:head("💻","النشاط العملي","نطبّق معًا")+`<div class="body"><div class="row2"><div class="panel act"><div class="big" style="font-size:calc(34px*var(--fs))">${esc(D.act)}</div>
+     ${D.tools?`<div style="margin-top:16px;font-size:22px;color:var(--muted)">🧰 ${esc(D.tools)}</div>`:""}</div>
+     <div><b style="font-size:26px;color:var(--teal)">✅ قائمة المهمة (اشطب/ي ما أنجزته)</b><ul class="checks" style="margin-top:12px">${["أقرأ المطلوب جيدًا","أنفّذ الخطوة الأولى","أكمل بقية الخطوات","أراجع عملي وأحفظه","أساعد زميلي أو أعرض عملي"].map(t=>`<li data-chk><span class="bx"></span>${t}</li>`).join("")}</ul>
+     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="mini" data-timer="10">⏱️ 10 دقائق</button><button class="mini alt" data-timer="15">15 دقيقة</button><button class="mini alt" data-act="pick">🎲 من يعرض؟</button></div></div></div></div>`});
+  // 7 learning-difficulties support
+  S.push({read:"دعم طلبة صعوبات التعلم. "+sup,html:head("🤝","دعم طلبة صعوبات التعلّم","كل طالب يتعلّم بطريقته")+`<div class="body"><div class="row2"><div><div class="panel ld"><b style="font-size:24px;color:var(--violet)">💜 في هذا الدرس</b><div class="big" style="font-size:calc(32px*var(--fs));margin-top:8px">${esc(sup)}</div>
+     ${D.ld&&D.ld!==sup?`<p style="font-size:calc(24px*var(--fs));margin:14px 0 0;color:#4b3a66">${esc(D.ld)}</p>`:""}</div>
+     <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="mini v" data-act="readact">🔊 اقرأ النشاط بصوت</button><button class="mini alt" data-act="dys">🔤 قراءة مريحة</button><button class="mini alt" data-act="ruler">📏 مسطرة التركيز</button></div></div>
+     <div><b style="font-size:26px;color:var(--violet)">🧰 أدوات الدعم أثناء الحصة</b><div class="ldgrid">${LD_KIT.map(([i,t])=>`<span class="chip ld">${i} ${t}</span>`).join("")}</div></div></div></div>`});
+  // 8 three-level differentiation
+  S.push({read:"اختر مستوى المهمة. دعم: "+sup+". أساسي: "+core+". إثراء: "+ext,html:head("🪜","التمايز: اختر/ي مستوى مهمتك","المس/ي المستوى المناسب لك")+`<div class="body" style="display:flex"><div class="tiers">
+     <div class="tier s" data-tier="s"><span class="cnt">0</span><span class="lv">المستوى ١</span><h3>🤝 دعم</h3><p>${esc(sup)}</p></div>
+     <div class="tier c" data-tier="c"><span class="cnt">0</span><span class="lv">المستوى ٢</span><h3>🎯 أساسي</h3><p>${esc(core)}</p></div>
+     <div class="tier e" data-tier="e"><span class="cnt">0</span><span class="lv">المستوى ٣</span><h3>🚀 إثراء</h3><p>${esc(ext||"صمّم/ي مثالًا جديدًا يطبّق مهارة الدرس وقدّمه/قدّميه لزملائك.")}</p></div></div></div>`});
+  // 9 excellence activities
+  const X=[];if(diff.ext)X.push(["🚀","تحدّي الإثراء",diff.ext]);ideas.forEach(t=>{const m=String(t).match(/^«([^»]+)»[:：]?\s*(.*)$/);X.push(["💡",m?m[1]:"فكرة مميزة",m?m[2]:t]);});
+  if(X.length<3)[["🎤","المعلم/ة الصغير/ة","اشرح/ي فكرة من الدرس لزملائك في دقيقة واحدة بأسلوبك."],["❓","صانع/ة الأسئلة","اكتب/ي سؤالًا جديدًا لتذكرة الخروج مع إجابته."],["🌍","من حياتي","اذكر/ي موقفًا من حياتك اليومية تستخدم فيه مهارة هذا الدرس."]].forEach(x=>{if(X.length<3)X.push(x);});
+  S.push({read:"أنشطة التميّز. "+X.map(x=>x[1]+": "+x[2]).join(". "),html:head("🌟","أنشطة التميّز","للمتميزين ومن أنهى مهمته مبكرًا")+`<div class="body"><div class="xgrid">${X.slice(0,4).map((x,i)=>`<div class="xcard f"><span class="pts">+${AR((i+1)*10)} ⭐</span><h3>${x[0]} ${esc(x[1])}</h3><p>${esc(x[2])}</p><button class="mini g done" data-win>🏅 أنجزتُ التحدّي</button></div>`).join("")}</div><div class="stars" id="starLine"></div></div>`});
+  // 10 exit ticket
+  const ex=D.exit||[];
+  S.push({read:"تذكرة الخروج. "+(ex[0]||""),exit:ex,html:head("🎟️","تذكرة الخروج","أجب/أجيبي ثم قيّم/ي فهمك")+`<div class="body"><div class="qbox"><div class="qn" id="qn"></div><div class="q" id="qq"></div>
+     <div style="display:flex;gap:10px;justify-content:center"><button class="mini alt" data-q="-1">→ السابق</button><button class="mini" data-act="pick">🎲 من يجيب؟</button><button class="mini alt" data-q="1">التالي ←</button></div></div>
+     <div class="lights"><button data-l="g"><b>🟢</b>فهمت جيدًا<span id="lg">٠</span></button><button data-l="y"><b>🟡</b>أحتاج مراجعة<span id="ly">٠</span></button><button data-l="r"><b>🔴</b>لم أفهم بعد<span id="lr">٠</span></button></div></div>`});
+  // 11 closing
+  S.push({read:"ختام الدرس. ماذا تعلمنا اليوم؟",html:head("🏁","ختام الدرس","ماذا تعلّمنا اليوم؟")+`<div class="body"><div class="three"><div><b>٣</b><span>أشياء تعلّمتها اليوم</span></div><div><b>٢</b><span>معلومتان أثارتا اهتمامي</span></div><div><b>١</b><span>سؤال ما زال لديّ</span></div></div>
+     <div style="margin-top:28px"><b style="font-size:24px;color:var(--teal)">✔️ هل حققنا أهدافنا؟</b><ul class="checks" style="margin-top:10px">${(D.goals||[]).slice(0,4).map(g=>`<li data-chk><span class="bx"></span>${esc(g)}</li>`).join("")}</ul></div>
+     ${D.story?`<div style="margin-top:20px"><a class="mini g" style="text-decoration:none" href="${esc(D.story)}" target="_blank" rel="noopener">📖 القصة التفاعلية: ${esc(D.storyTitle||"")}</a></div>`:""}</div>`});
+  return S;
+}
+/* ---------- render & navigation ---------- */
+function render(){
+  slides=build();const deck=$("#deck");deck.innerHTML=slides.map((s,i)=>`<section class="slide ${s.cls||""}" data-i="${i}">${s.html}${s.cls==="cover"?"":corner()}</section>`).join("");
+  $("#title").textContent=D.title;document.title="العرض التفاعلي: "+D.title+" | منصة أثر";$("#bCard").href="card.html?d="+DID;
+  $("#notes").innerHTML=`<h3>📝 ملاحظات للمعلم/ة</h3>${D.strats&&D.strats.length?`<p><b>الاستراتيجيات:</b> ${D.strats.map(esc).join("، ")}</p>`:""}${D.tools?`<p><b>الأدوات:</b> ${esc(D.tools)}</p>`:""}${D.chall?`<p><b>⚠️ التحديات المتوقعة:</b> ${esc(D.chall)}</p>`:""}<p><b>💜 صعوبات التعلّم:</b> ${esc(D.ld||"")}</p>${D.src?`<p style="color:var(--muted);font-size:14px">${esc(D.src)}</p>`:""}<p style="color:var(--muted);font-size:14px">اختصارات: ← التالي · → السابق · T مؤقت · R اختيار اسم · F ملء الشاشة · N الملاحظات</p>`;
+  const h=Number((location.hash.match(/s=(\d+)/)||[])[1])||1;go(Math.min(slides.length,h)-1,true);fit();autofit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(autofit);
+}
+function fragments(){return $$(`.slide[data-i="${cur}"] .f`);}
+function go(i,instant){if(i<0||i>=slides.length)return;const prevI=cur;cur=i;
+  $$(".slide").forEach(s=>{const k=+s.dataset.i;s.classList.toggle("on",k===cur);s.classList.toggle("prev",k<cur);});
+  $("#count").textContent=AR(cur+1)+" / "+AR(slides.length);$("#prog i").style.width=((cur+1)/slides.length*100)+"%";
+  try{history.replaceState(null,"","#s="+(cur+1));}catch(e){}
+  if(slides[cur].exit)showQ(0);speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();}
+function next(){const hid=fragments().filter(f=>!f.classList.contains("shown"));if(hid.length){hid[0].classList.add("shown");markCur();return;}go(cur+1);}
+function prev(){const sh=fragments().filter(f=>f.classList.contains("shown"));if(sh.length&&sh.length<fragments().length){sh[sh.length-1].classList.remove("shown");markCur();return;}go(cur-1);}
+function markCur(){const sh=fragments().filter(f=>f.classList.contains("shown"));fragments().forEach(f=>f.classList.remove("cur"));if(sh.length)sh[sh.length-1].classList.add("cur");}
+function fit(){const W=innerWidth,H=innerHeight-64-5;const s=Math.min((W-24)/1600,(H-24)/900);$("#deck").style.transform=`scale(${s})`;}
+addEventListener("resize",fit);
+/* exit-ticket */
+let qi=0;function showQ(i){const ex=slides[cur].exit||[];if(!ex.length){$("#qq").textContent="ما أهم شيء تعلّمته اليوم؟";$("#qn").textContent="";return;}qi=(i+ex.length)%ex.length;$("#qq").textContent=ex[qi];$("#qn").textContent="السؤال "+AR(qi+1)+" من "+AR(ex.length);}
+const votes={g:0,y:0,r:0};
+/* ---------- speech (read aloud) ---------- */
+function say(t){try{if(!("speechSynthesis" in window)){toast("القراءة الصوتية غير مدعومة في هذا المتصفح");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.9;
+  const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){toast("تعذّرت القراءة الصوتية");}}
+/* ---------- timer ---------- */
+let tLeft=180,tRun=null,tTotal=180;
+function tShow(){const m=Math.floor(tLeft/60),s=tLeft%60;$("#tBig").textContent=AR(String(m).padStart(2,"0"))+":"+AR(String(s).padStart(2,"0"));$("#tBig").classList.toggle("end",tLeft<=0);$("#bTimer").classList.toggle("on",!!tRun);}
+function tSet(m){tTotal=tLeft=Math.round(m*60);clearInterval(tRun);tRun=null;tShow();}
+function tStart(){if(tRun)return;if(tLeft<=0)tLeft=tTotal;tRun=setInterval(()=>{tLeft--;tShow();if(tLeft<=0){clearInterval(tRun);tRun=null;tShow();beep();}},1000);tShow();}
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.3);o.start(A.currentTime+d);o.stop(A.currentTime+d+.32);});}catch(e){}}
+function openTimer(m){if(m)tSet(m);$("#ovTimer").classList.add("on");if(m)tStart();}
+/* ---------- picker ---------- */
+let used=[];
+function pool(){const L=$("#pList").value.split("\n").map(x=>x.trim()).filter(Boolean);if(L.length)return L;const n=Math.max(2,Math.min(60,+$("#pN").value||25));return Array.from({length:n},(_,i)=>"الطالب/ة رقم "+AR(i+1));}
+function pick(){let P=pool();if($("#pNoRep").checked){P=P.filter(x=>!used.includes(x));if(!P.length){used=[];P=pool();toast("بدأت دورة جديدة");}}
+  const el=$("#pName");el.classList.add("roll");let k=0;const iv=setInterval(()=>{el.textContent=P[Math.floor(Math.random()*P.length)];if(++k>14){clearInterval(iv);const w=P[Math.floor(Math.random()*P.length)];el.textContent=w;el.classList.remove("roll");used.push(w);}},70);}
+$("#pList").value=store.get("athar-show-names","");$("#pN").value=store.get("athar-show-n",25);
+$("#pList").addEventListener("input",()=>{store.set("athar-show-names",$("#pList").value);used=[];});$("#pN").addEventListener("input",()=>store.set("athar-show-n",+$("#pN").value));
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.closest("[data-close]")){t.closest(".ov").classList.remove("on");return;}
+  if(t.classList.contains("ov")){t.classList.remove("on");return;}
+  if(t.closest("[data-next]")){go(cur+1);return;}
+  const v=t.closest(".vcard");if(v){v.classList.remove("hit");void v.offsetWidth;v.classList.add("hit");say(v.dataset.say);return;}
+  const tp=t.closest("[data-tps]");if(tp){tp.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===tp));return;}
+  const tm=t.closest("[data-timer]");if(tm){openTimer(+tm.dataset.timer);return;}
+  const ck=t.closest("[data-chk]");if(ck){ck.classList.toggle("done");return;}
+  const tr=t.closest("[data-tier]");if(tr){tr.classList.add("pick");const c=tr.querySelector(".cnt");c.textContent=AR((+c.dataset.n||0)+1);c.dataset.n=(+c.dataset.n||0)+1;setTimeout(()=>tr.classList.remove("pick"),500);return;}
+  const w=t.closest("[data-win]");if(w){const c=w.closest(".xcard");c.classList.toggle("won");const n=$$(`.slide[data-i="${cur}"] .xcard.won`).length;const L=$(`.slide[data-i="${cur}"] #starLine`);if(L)L.textContent="⭐".repeat(n);if(c.classList.contains("won"))beepSoft();return;}
+  const q=t.closest("[data-q]");if(q){showQ(qi+ +q.dataset.q);return;}
+  const l=t.closest("[data-l]");if(l){votes[l.dataset.l]++;$("#l"+l.dataset.l).textContent=AR(votes[l.dataset.l]);return;}
+  const a=t.closest("[data-act]");if(a){const k=a.dataset.act;
+    if(k==="pick"){$("#ovPick").classList.add("on");pick();}
+    if(k==="vrand"){const V=D.vocab||[];const w=V[Math.floor(Math.random()*V.length)];$$(`.slide[data-i="${cur}"] .vcard`).forEach(c=>c.classList.toggle("hit",c.dataset.say===w));say(w);setTimeout(()=>{$("#ovPick").classList.add("on");pick();},900);}
+    if(k==="readact")say(D.act+". "+(D.diff&&D.diff.sup||""));
+    if(k==="dys")$("#bDys").click();if(k==="ruler")$("#bRuler").click();return;}
+});
+function beepSoft(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[660,880,1320].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;o.connect(g);g.connect(A.destination);const d=i*.09;g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.18,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.35);o.start(A.currentTime+d);o.stop(A.currentTime+d+.4);});}catch(e){}}
+$("#bNext").onclick=next;$("#bPrev").onclick=prev;
+$("#bTimer").onclick=()=>openTimer(0);$("#bPick").onclick=()=>{$("#ovPick").classList.add("on");};
+$("#pGo").onclick=pick;$("#tGo").onclick=tStart;$("#tPause").onclick=()=>{clearInterval(tRun);tRun=null;tShow();};$("#tReset").onclick=()=>tSet(tTotal/60);
+$("#tPlus").onclick=()=>{tLeft+=30;tShow();};$("#tMinus").onclick=()=>{tLeft=Math.max(0,tLeft-30);tShow();};
+$$("#ovTimer [data-m]").forEach(b=>b.onclick=()=>tSet(+b.dataset.m));
+$("#bRead").onclick=()=>say(slides[cur].read||"");
+let fs=1;$("#bBig").onclick=()=>{fs=fs>=1.25?1:fs+.12;autofit();$("#bBig").classList.toggle("on",fs>1);};
+function autofit(){$$(".slide").forEach(sl=>{const b=sl.querySelector(".body");let f=fs;sl.style.setProperty("--fs",f);if(!b)return;let n=0;while(b.scrollHeight>b.clientHeight+2&&f>.62&&n<20){f-=.04;n++;sl.style.setProperty("--fs",f);}});}
+$("#bDys").onclick=()=>{document.body.classList.toggle("dys");$("#bDys").classList.toggle("on");autofit();};
+$("#bRuler").onclick=()=>{$("#ruler").classList.toggle("on");$("#bRuler").classList.toggle("on");};
+addEventListener("pointermove",e=>{const r=$("#ruler");if(r.classList.contains("on"))r.style.top=(e.clientY-42)+"px";});
+$("#bNotes").onclick=()=>{$("#notes").classList.toggle("on");$("#bNotes").classList.toggle("on");};
+$("#bFull").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
+addEventListener("keydown",e=>{if(e.target.matches("textarea,input"))return;const k=e.key;
+  if(k==="ArrowLeft"||k===" "||k==="PageDown"){e.preventDefault();next();}else if(k==="ArrowRight"||k==="PageUp"){e.preventDefault();prev();}
+  else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+  else if(/^[tTت]$/.test(k))openTimer(0);else if(/^[rRق]$/.test(k)){$("#ovPick").classList.add("on");pick();}
+  else if(/^[fFب]$/.test(k))$("#bFull").click();else if(/^[nNى]$/.test(k))$("#bNotes").click();else if(k==="Escape")$$(".ov").forEach(o=>o.classList.remove("on"));});
+let sx=null;addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){dx>0?next():prev();}sx=null;});
+tShow();
+/* ---------- load ---------- */
+window.CARD=d=>{D=d;render();};
+(function(){if(!DID){$("#deck").innerHTML='<div class="msg">افتح العرض من صفحة الصف أو بطاقة الدرس في منصة أثر.</div>';return;}
+ const s=document.createElement("script");s.src="card-"+DID+".js";s.onerror=()=>{$("#deck").innerHTML='<div class="msg">لم يُعثر على هذا الدرس.</div>';};document.head.appendChild(s);})();
+</script>
+</body>
+</html>
