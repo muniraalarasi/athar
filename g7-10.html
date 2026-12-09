@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختيار الحاسوب وإصلاح الأنظمة | الصف السابع - الدرس ٢-٣</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #ECFEFF 0%, #F0FDF4 50%, #FEFCE8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 9999px; }
+
+    /* 3D Flip Card */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Tactile 3D Buttons */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Confetti */
+    @keyframes confetti-fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti {
+      position: fixed;
+      top: -10px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confetti-fall 3s linear forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 select-none">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-teal-200 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Lesson Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-500 to-cyan-500 flex items-center justify-center text-white font-black text-2xl shadow-md">
+          🛠️
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-amber-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">الصف السابع</span>
+            <span class="text-xs font-bold text-teal-700">الدرس ٢-٣</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black bg-gradient-to-l from-teal-700 to-emerald-600 bg-clip-text text-transparent">
+            اختيار الحاسوب وإصلاح الأنظمة
+          </h1>
+        </div>
+      </div>
+
+      <!-- Controls: Timer, Wheel, Score, Sound -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        
+        <!-- 10-Minute Timer -->
+        <div id="timer-box" class="flex items-center gap-2 bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-400 px-3 py-1.5 rounded-2xl shadow-sm">
+          <span class="text-lg">⏱️</span>
+          <span id="timer-display" class="font-black text-lg sm:text-xl text-orange-700 tracking-wider font-mono" dir="ltr">10:00</span>
+          <div class="flex items-center gap-1 mr-1">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" title="تشغيل / إيقاف المؤقت" class="w-8 h-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold flex items-center justify-center shadow transition">
+              ▶
+            </button>
+            <button onclick="resetTimer()" title="إعادة ضبط 10 دقائق" class="w-8 h-8 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold flex items-center justify-center shadow transition text-xs">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Wheel of Fortune Button -->
+        <button onclick="openWheelModal()" class="btn-3d flex items-center gap-2 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white font-extrabold px-3.5 py-2 rounded-2xl text-sm sm:text-base">
+          <span class="text-xl animate-spin" style="animation-duration: 8s;">🎡</span>
+          <span>عجلة الحظ</span>
+          <span id="wheel-count-badge" class="bg-white text-rose-600 text-xs font-black px-2 py-0.5 rounded-full">10</span>
+        </button>
+
+        <!-- Total Score -->
+        <div class="flex items-center gap-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-extrabold px-3.5 py-2 rounded-2xl shadow-md">
+          <span>⭐</span>
+          <span id="global-score" class="text-base sm:text-lg">0</span>
+          <span class="text-xs hidden sm:inline">نقطة</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="sound-btn" onclick="toggleSound()" title="تفعيل/كتم الصوت" class="w-10 h-10 rounded-2xl bg-teal-100 hover:bg-teal-200 text-teal-800 font-bold flex items-center justify-center text-lg transition">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button onclick="switchMainTab('cards')" id="tab-cards" class="px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-teal-600 text-white shadow-md transition whitespace-nowrap">
+        <span>📚</span> بطاقات محتوى الدرس (6 بطاقات)
+      </button>
+      <button onclick="switchMainTab('games')" id="tab-games" class="px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-teal-50 border-2 border-teal-100 transition whitespace-nowrap">
+        <span>🎮</span> الألعاب التفاعلية (6 ألعاب)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- SECTION 1: LESSON CONTENT CARDS -->
+    <section id="section-cards" class="space-y-6">
+      <div class="bg-gradient-to-l from-teal-600 via-emerald-500 to-cyan-600 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="space-y-2 text-center md:text-right">
+          <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-bold">💡 دليل الخبير التقني</span>
+          <h2 class="text-2xl sm:text-3xl font-black">بطاقات ملخص اختيار الحاسوب وإصلاح الأعطال</h2>
+          <p class="text-teal-50 text-sm sm:text-base max-w-2xl">
+            اضغط على كل بطاقة لقلبها والتعرّف على الجهاز الأنسب لكل استخدام، وكيفية حل مشكلات التجمّد، الفأرة، الإنترنت، الشحن، واستخدام الذكاء الاصطناعي!
+          </p>
+        </div>
+        <button onclick="switchMainTab('games')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2 shrink-0">
+          <span>ابدأ التحديات الست</span>
+          <span>🚀</span>
+        </button>
+      </div>
+
+      <div id="lesson-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- SECTION 2: 6 INTERACTIVE GAMES -->
+    <section id="section-games" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-teal-100">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-teal-800 flex items-center gap-2">
+            <span>🕹️</span> اختر لعبة من الألعاب الست التفاعلية:
+          </h2>
+          <span id="completed-games-counter" class="text-xs sm:text-sm font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">
+            أنجزت 0 من 6 ألعاب
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="game-selector-buttons"></div>
+      </div>
+
+      <div id="game-arena" class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-teal-100 min-h-[460px] relative overflow-hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- WHEEL OF FORTUNE MODAL -->
+  <div id="wheel-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border-4 border-pink-400 relative my-auto">
+      <button onclick="closeWheelModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xl flex items-center justify-center transition">✕</button>
+
+      <div class="text-center mb-4">
+        <span class="bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full">اختيار عشوائي عادل للطلاب</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🎡 عجلة الحظ الذكية</h3>
+        <p class="text-xs sm:text-sm text-slate-500">يتم <strong class="text-rose-600">حذف اسم الطالب تلقائيًا</strong> فور ظهوره لضمان مشاركة الجميع!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 flex flex-col items-center justify-center relative">
+          <div class="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[28px] border-t-rose-600 drop-shadow-md z-10 -mb-3"></div>
+          <div class="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px]">
+            <canvas id="wheel-canvas" class="w-full h-full rounded-full shadow-2xl border-8 border-amber-400"></canvas>
+            <button id="spin-btn" onclick="spinWheel()" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-white text-slate-900 font-black text-lg shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+              أدِر!
+            </button>
+          </div>
+          <div id="wheel-winner-banner" class="mt-4 hidden w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white p-3.5 rounded-2xl text-center shadow-lg animate-bounce">
+            <div class="text-xs font-bold opacity-90">🎉 الطالب المختار للإجابة هو:</div>
+            <div id="wheel-winner-name" class="text-2xl font-black mt-0.5">---</div>
+            <div class="text-xs mt-1 bg-black/20 inline-block px-2.5 py-0.5 rounded-full">تم حذفه من العجلة تلقائيًا ✓</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold text-sm text-slate-700">الأسماء المتبقية (<span id="remaining-names-count">10</span>):</label>
+            <button onclick="resetWheelNames()" class="text-xs bg-teal-100 hover:bg-teal-200 text-teal-800 font-bold px-2.5 py-1 rounded-lg transition">🔄 استعادة الأسماء</button>
+          </div>
+          <textarea id="wheel-names-input" rows="6" onchange="updateNamesFromTextarea()" placeholder="اكتب كل اسم في سطر..." class="w-full rounded-xl border-2 border-slate-300 focus:border-pink-500 focus:outline-none p-2.5 text-sm font-bold text-slate-700 leading-relaxed"></textarea>
+          <div class="flex gap-2">
+            <button onclick="updateNamesFromTextarea()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded-xl text-xs sm:text-sm transition">💾 تحديث العجلة</button>
+            <button onclick="spinWheel()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-bold py-2 rounded-xl text-xs sm:text-sm transition">🎯 سحب اسم الآن</button>
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <div class="text-xs font-bold text-slate-500 mb-1.5">الطلاب الذين تمت مشاركتهم (محذوفون):</div>
+            <div id="removed-names-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+              <span class="text-xs text-slate-400 italic">لم يتم اختيار أي طالب بعد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM MESSAGE MODAL -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-amber-400 space-y-4">
+      <div id="modal-icon" class="text-6xl mx-auto">⏰</div>
+      <h3 id="modal-title" class="text-2xl font-black text-slate-800">انتهى الوقت!</h3>
+      <p id="modal-body" class="text-slate-600 font-semibold leading-relaxed">لقد مرت 10 دقائق على بدء النشاط.</p>
+      <button onclick="closeCustomModal()" class="btn-3d w-full bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-black py-3 rounded-2xl text-lg">حسناً، متابعة! 👍</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SOUND ENGINE & CONFETTI
+    // ==========================================
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', duration = 0.15, volume = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.12, 0.2);
+      setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.2), 90);
+      setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.2), 180);
+    }
+    function playErrorSound() {
+      playTone(220, 'sawtooth', 0.18, 0.15);
+      setTimeout(() => playTone(180, 'sawtooth', 0.25, 0.15), 130);
+    }
+    function playClickSound() { playTone(600, 'sine', 0.06, 0.08); }
+    function playTickSound() { playTone(850, 'triangle', 0.03, 0.07); }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+    function launchConfetti() {
+      const colors = ['#f43f5e', '#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#06b6d4'];
+      for (let i = 0; i < 45; i++) {
+        const div = document.createElement('div');
+        div.className = 'confetti rounded-sm';
+        div.style.left = Math.random() * 100 + 'vw';
+        div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        div.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        div.style.width = (Math.random() * 8 + 6) + 'px';
+        div.style.height = (Math.random() * 8 + 6) + 'px';
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3500);
+      }
+    }
+
+    // ==========================================
+    // 2. SCORE & MODAL
+    // ==========================================
+    let globalScore = 0;
+    const completedGames = new Set();
+
+    function addScore(points) {
+      globalScore += points;
+      const el = document.getElementById('global-score');
+      el.textContent = globalScore;
+      el.parentElement.classList.add('scale-110');
+      setTimeout(() => el.parentElement.classList.remove('scale-110'), 200);
+    }
+    function markGameCompleted(gameId) {
+      completedGames.add(gameId);
+      document.getElementById('completed-games-counter').textContent = `أنجزت ${completedGames.size} من 6 ألعاب`;
+      renderGameSelectorButtons();
+    }
+    function showCustomModal(icon, title, body) {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+    function closeCustomModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 3. 10-MINUTE COUNTDOWN TIMER
+    // ==========================================
+    let timeLeft = 600;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const secs = (timeLeft % 60).toString().padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      const box = document.getElementById('timer-box');
+      display.textContent = `${mins}:${secs}`;
+      if (timeLeft <= 60 && timeLeft > 0) {
+        box.classList.remove('from-amber-100', 'to-orange-100', 'border-amber-400');
+        box.classList.add('from-rose-100', 'to-red-200', 'border-rose-500', 'animate-pulse');
+        display.classList.replace('text-orange-700', 'text-rose-700');
+      } else {
+        box.classList.add('from-amber-100', 'to-orange-100', 'border-amber-400');
+        box.classList.remove('from-rose-100', 'to-red-200', 'border-rose-500', 'animate-pulse');
+        display.classList.replace('text-rose-700', 'text-orange-700');
+      }
+    }
+    function toggleTimer() {
+      playClickSound();
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = '▶';
+        btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+      } else {
+        if (timeLeft <= 0) timeLeft = 600;
+        isTimerRunning = true;
+        btn.textContent = '⏸';
+        btn.classList.replace('bg-emerald-500', 'bg-amber-500');
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerDisplay();
+          if (timeLeft <= 10 && timeLeft > 0) playTickSound();
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = '▶';
+            btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+            playSuccessSound();
+            showCustomModal('⏰', 'انتهت الدقائق العشر!', 'أحسنت! انتهى الوقت المخصص للنشاط (10 دقائق). يمكنك إعادة ضبط المؤقت لجولة جديدة.');
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      playClickSound();
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timeLeft = 600;
+      const btn = document.getElementById('timer-toggle-btn');
+      btn.textContent = '▶';
+      btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+      updateTimerDisplay();
+    }
+
+    // ==========================================
+    // 4. SMART WHEEL OF FORTUNE (AUTO-REMOVES WINNER)
+    // ==========================================
+    const initialStudentNames = [
+      'أحمد المقبالي', 'سارة البلوشي', 'محمد الحارثي', 'مريم السيابي', 'عمر الكندي',
+      'فاطمة الزدجالي', 'خالد الهنائي', 'نور الرواحي', 'يوسف العامري', 'ريم الشكيلي'
+    ];
+    let wheelNames = [...initialStudentNames];
+    let removedNames = [];
+    let currentAngle = 0;
+    let isSpinning = false;
+    const wheelColors = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93', '#FF924C', '#00BBF9', '#F15BB5', '#00F5D4', '#9B5DE5'];
+
+    function initWheel() {
+      document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+      syncWheelCounts();
+      drawWheel();
+    }
+    function syncWheelCounts() {
+      document.getElementById('wheel-count-badge').textContent = wheelNames.length;
+      document.getElementById('remaining-names-count').textContent = wheelNames.length;
+      const removedContainer = document.getElementById('removed-names-list');
+      if (removedNames.length === 0) {
+        removedContainer.innerHTML = '<span class="text-xs text-slate-400 italic">لم يتم اختيار أي طالب بعد</span>';
+      } else {
+        removedContainer.innerHTML = removedNames.map(n => `<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full line-through">${n}</span>`).join('');
+      }
+    }
+    function updateNamesFromTextarea() {
+      const raw = document.getElementById('wheel-names-input').value;
+      wheelNames = raw.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+      syncWheelCounts();
+      drawWheel();
+    }
+    function resetWheelNames() {
+      playClickSound();
+      wheelNames = [...initialStudentNames];
+      removedNames = [];
+      document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+      document.getElementById('wheel-winner-banner').classList.add('hidden');
+      syncWheelCounts();
+      drawWheel();
+    }
+    function openWheelModal() {
+      playClickSound();
+      document.getElementById('wheel-modal').classList.remove('hidden');
+      drawWheel();
+    }
+    function closeWheelModal() {
+      playClickSound();
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const size = 340;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const cx = size / 2, cy = size / 2, radius = size / 2 - 4;
+      ctx.clearRect(0, 0, size, size);
+
+      if (wheelNames.length === 0) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 18px Cairo';
+        ctx.textAlign = 'center';
+        ctx.fillText('انتهت جميع الأسماء!', cx, cy - 10);
+        ctx.font = '14px Cairo';
+        ctx.fillText('اضغط استعادة الأسماء', cx, cy + 18);
+        return;
+      }
+
+      const arc = (Math.PI * 2) / wheelNames.length;
+      wheelNames.forEach((name, i) => {
+        const angle = currentAngle + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + arc);
+        ctx.closePath();
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 14px Cairo';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 4;
+        const displayName = name.length > 14 ? name.slice(0, 13) + '..' : name;
+        ctx.fillText(displayName, radius - 18, 5);
+        ctx.restore();
+      });
+    }
+    function spinWheel() {
+      if (isSpinning) return;
+      if (wheelNames.length === 0) {
+        showCustomModal('🎡', 'العجلة فارغة!', 'تم اختيار جميع الطلاب! اضغط على زر "استعادة الأسماء" للبدء من جديد.');
+        return;
+      }
+      isSpinning = true;
+      document.getElementById('wheel-winner-banner').classList.add('hidden');
+      const spinDuration = 3800;
+      const extraSpins = (Math.floor(Math.random() * 5) + 6) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const startAngle = currentAngle;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+      const startTime = performance.now();
+      let lastSector = -1;
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / spinDuration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+        drawWheel();
+
+        const arc = (Math.PI * 2) / wheelNames.length;
+        const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const currentSector = Math.floor(pointerAngle / arc) % wheelNames.length;
+        if (currentSector !== lastSector) {
+          playTickSound();
+          lastSector = currentSector;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          const finalPointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const winnerIndex = Math.floor(finalPointerAngle / arc) % wheelNames.length;
+          const winnerName = wheelNames[winnerIndex];
+
+          playSuccessSound();
+          launchConfetti();
+          document.getElementById('wheel-winner-name').textContent = winnerName;
+          document.getElementById('wheel-winner-banner').classList.remove('hidden');
+
+          removedNames.push(winnerName);
+          wheelNames.splice(winnerIndex, 1);
+          document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+          syncWheelCounts();
+          setTimeout(() => drawWheel(), 900);
+        }
+      }
+      requestAnimationFrame(animateSpin);
+    }
+
+    // ==========================================
+    // 5. LESSON 2-3 CONTENT CARDS (6 FLIP CARDS)
+    // ==========================================
+    const lessonCardsData = [
+      {
+        id: 1,
+        badge: 'اختيار الجهاز ١',
+        title: 'الحاسوب المكتبي والمحمول',
+        color: 'from-blue-500 to-indigo-600',
+        border: 'border-blue-300',
+        icon: '🖥️',
+        frontSummary: 'يعتمد اختيار الحاسوب على غرض المستخدم وميزانيته؛ فلا يوجد جهاز واحد مثالي للجميع.',
+        visualBox: '<div class="flex justify-around items-center py-3 text-4xl"><span>🖥️🎮</span><span class="text-slate-300">|</span><span>💻🎒</span></div>',
+        backTitle: 'المكتبي مقابل المحمول:',
+        backPoints: [
+          '🖥️ الحاسوب المكتبي (للألعاب والتصميم الاحترافي): معالج عالي الأداء، ذاكرة (RAM) كبيرة، قدرات رسومية عالية، وقابل للتحديث بسهولة.',
+          '💻 الحاسوب المحمول (للتعلم): سهل الحمل، يحتوي على كاميرا ويب وواي فاي مدمجين، ولا يحتاج معالجًا عالي الأداء.'
+        ]
+      },
+      {
+        id: 2,
+        badge: 'اختيار الجهاز ٢',
+        title: 'الجهاز اللوحي وإمكانية الوصول',
+        color: 'from-emerald-500 to-teal-600',
+        border: 'border-emerald-300',
+        icon: '📱',
+        frontSummary: 'الأجهزة اللوحية مثالية للسفر والأنشطة الإبداعية، وتدعم الأجهزة الحديثة ذوي الإعاقة البصرية.',
+        visualBox: '<div class="flex justify-around items-center py-3 text-4xl"><span>📱✈️</span><span class="text-slate-300">|</span><span>🔍👁️</span></div>',
+        backTitle: 'مميزات السفر وإمكانية الوصول:',
+        backPoints: [
+          '✈️ الجهاز اللوحي (للسفر والرسم البسيط): خفيف الوزن، عمر بطاريته طويل، وسهل الحمل.',
+          '♿ ميزات إمكانية الوصول لذوي الإعاقة البصرية: حجم النص القابل للتعديل، المكبّر، قارئ الشاشة، ووضع التباين العالي.'
+        ]
+      },
+      {
+        id: 3,
+        badge: 'إصلاح الأعطال ١',
+        title: 'توقف الحاسوب عن الاستجابة',
+        color: 'from-rose-500 to-pink-600',
+        border: 'border-rose-300',
+        icon: '🧊',
+        frontSummary: 'تختلف طريقة الحل حسب نوع التوقف: هل هو تطبيق واحد متجمد أم النظام بأكمله أم بطء مؤقت؟',
+        visualBox: '<div class="flex justify-around items-center py-3 text-3xl font-black text-rose-600"><span>Task Manager</span><span>⚡</span></div>',
+        backTitle: 'الحالات الثلاث وحلولها:',
+        backPoints: [
+          '1️⃣ تطبيق واحد لا يستجيب (الفأرة تتحرك): افتح Task Manager (بالنقر الأيمن على شريط المهام أو Ctrl+Alt+Delete) ثم اختر End task.',
+          '2️⃣ توقف كامل (الفأرة لا تتحرك): اضغط باستمرار على زر التشغيل حتى ينطفئ ثم أعد تشغيله.',
+          '3️⃣ بطء مؤقت: أعد تشغيل الحاسوب لمسح ذاكرة (RAM).'
+        ]
+      },
+      {
+        id: 4,
+        badge: 'إصلاح الأعطال ٢',
+        title: 'مشكلات الفأرة والاتصال بالإنترنت',
+        color: 'from-amber-500 to-orange-600',
+        border: 'border-amber-300',
+        icon: '🖱️',
+        frontSummary: 'خطوات عملية سريعة لفحص الفأرة السلكية واللاسلكية واستعادة اتصال الإنترنت المقطوع.',
+        visualBox: '<div class="flex justify-around items-center py-3 text-4xl"><span>🖱️🔋</span><span class="text-slate-300">|</span><span>📶✈️</span></div>',
+        backTitle: 'خطوات الفحص السريع:',
+        backPoints: [
+          '🖱️ الفأرة: افحص منفذ USB، تجنب الأسطح الزجاجية واللامعة مع الفأرة الضوئية، افحص بطاريات اللاسلكية، واستخدم لوحة المفاتيح للحفظ والإغلاق.',
+          '📶 الإنترنت: تأكد من الواي فاي، تحقق من الأجهزة الأخرى، أوقف وضع الطيران (Airplane Mode)، وأعد تشغيل الموجه (Router).'
+        ]
+      },
+      {
+        id: 5,
+        badge: 'إصلاح الأعطال ٣',
+        title: 'مشكلات شحن الأجهزة المحمولة',
+        color: 'from-purple-500 to-violet-600',
+        border: 'border-purple-300',
+        icon: '🔋',
+        frontSummary: 'حافظ على بطارية جهازك وسلامتك الشخصية باتباع قواعد الشحن الآمن والصحيح.',
+        visualBox: '<div class="flex justify-around items-center py-3 text-4xl"><span>🔌✅</span><span class="text-slate-300">|</span><span>⚠️🔥</span></div>',
+        backTitle: 'قواعد الشحن السليم والآمن:',
+        backPoints: [
+          '🔌 استخدم شاحنًا أصليًا أو موثوقًا، وافحص السلك والمنفذ (نظفه بعد فصله ودون أجسام معدنية).',
+          '🌡️ إذا ارتفعت حرارة الجهاز افصله ليبرد، وأغلق التطبيقات أو فعّل وضع الطيران لتسريع الشحن.',
+          '⚠️ تحذير: تجنب استخدام الجهاز أثناء الشحن لتجنب الصعق الكهربائي أو الحريق.'
+        ]
+      },
+      {
+        id: 6,
+        badge: 'المساعد الذكي',
+        title: 'الإصلاح بالذكاء الاصطناعي (GenAI)',
+        color: 'from-cyan-600 to-blue-700',
+        border: 'border-cyan-300',
+        icon: '🤖',
+        frontSummary: 'يمكنك وصف المشكلة التقنية بدقة لأدوات الذكاء الاصطناعي التوليدي للحصول على خطوات حل مبسطة.',
+        visualBox: '<div class="flex justify-around items-center py-3 text-4xl"><span>🤖💬</span><span class="text-slate-300">➔</span><span>🖨️✅</span></div>',
+        backTitle: 'كيف تكتب توجيهًا (Prompt) فعالاً؟',
+        backPoints: [
+          '📝 صف المشكلة بوضوح (مثال: طابعتي متصلة بالحاسوب لكنها لا تطبع).',
+          '🎯 حدد مستوى الشرح المطلوب (اشرح بخطوات بسيطة مناسبة لطلبة الصف السابع).',
+          '🔍 تذكّر: تحقق دائمًا من صحة اقتراحات الذكاء الاصطناعي وجربها بحذر.'
+        ]
+      }
+    ];
+
+    function renderLessonCards() {
+      const grid = document.getElementById('lesson-cards-grid');
+      grid.innerHTML = lessonCardsData.map(card => `
+        <div onclick="flipLessonCard(this)" class="group cursor-pointer perspective-1000 h-[355px]">
+          <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-5 shadow-lg border-4 ${card.border} flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="bg-gradient-to-r ${card.color} text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">${card.badge}</span>
+                  <span class="text-2xl">${card.icon}</span>
+                </div>
+                <h3 class="text-lg font-black text-slate-800 mb-2">${card.title}</h3>
+                <p class="text-sm text-slate-600 font-semibold leading-relaxed">${card.frontSummary}</p>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-2 border border-slate-100">${card.visualBox}</div>
+              <div class="text-center text-xs font-extrabold text-teal-700">🔄 اضغط لقلب البطاقة والتفاصيل</div>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br ${card.color} text-white rounded-3xl p-5 shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-white/25 pb-2 mb-2.5">
+                  <span class="font-black text-sm sm:text-base">${card.backTitle}</span>
+                  <span class="text-xl">${card.icon}</span>
+                </div>
+                <ul class="space-y-2 text-xs sm:text-sm font-bold leading-relaxed">
+                  ${card.backPoints.map(pt => `<li class="bg-white/15 backdrop-blur-sm p-2 rounded-xl">${pt}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="text-center text-xs font-extrabold bg-black/20 py-1.5 rounded-xl">↩ اضغط للعودة للواجهة</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function flipLessonCard(wrapper) {
+      playClickSound();
+      wrapper.querySelector('.card-inner').classList.toggle('rotate-y-180');
+    }
+
+    // ==========================================
+    // 6. TABS & 6 INTERACTIVE GAMES
+    // ==========================================
+    function switchMainTab(tab) {
+      playClickSound();
+      document.getElementById('section-cards').classList.toggle('hidden', tab !== 'cards');
+      document.getElementById('section-games').classList.toggle('hidden', tab !== 'games');
+      const btnCards = document.getElementById('tab-cards');
+      const btnGames = document.getElementById('tab-games');
+      if (tab === 'cards') {
+        btnCards.className = 'px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-teal-600 text-white shadow-md transition whitespace-nowrap';
+        btnGames.className = 'px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-teal-50 border-2 border-teal-100 transition whitespace-nowrap';
+      } else {
+        btnGames.className = 'px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-emerald-600 text-white shadow-md transition whitespace-nowrap';
+        btnCards.className = 'px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-teal-50 border-2 border-teal-100 transition whitespace-nowrap';
+        loadGame(currentGameIndex);
+      }
+    }
+
+    const gamesMeta = [
+      { id: 1, title: 'مستشار الأجهزة', icon: '💻', color: 'from-blue-500 to-indigo-600' },
+      { id: 2, title: 'طبيب الأعطال', icon: '🩺', color: 'from-rose-500 to-pink-600' },
+      { id: 3, title: 'محاكي مدير المهام', icon: '⚡', color: 'from-amber-500 to-orange-600' },
+      { id: 4, title: 'حارس الشحن الآمن', icon: '🔋', color: 'from-emerald-500 to-teal-600' },
+      { id: 5, title: 'تحدي صح أم خطأ', icon: '✅', color: 'from-purple-500 to-violet-600' },
+      { id: 6, title: 'مختبر التوجيه الذكي', icon: '🤖', color: 'from-cyan-500 to-blue-600' }
+    ];
+    let currentGameIndex = 1;
+
+    function renderGameSelectorButtons() {
+      const container = document.getElementById('game-selector-buttons');
+      container.innerHTML = gamesMeta.map(g => {
+        const isActive = g.id === currentGameIndex;
+        const isDone = completedGames.has(g.id);
+        return `
+          <button onclick="loadGame(${g.id})" class="p-3 rounded-2xl border-2 text-right transition flex flex-col justify-between ${
+            isActive ? `bg-gradient-to-br ${g.color} text-white border-transparent shadow-lg scale-[1.02]` : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200'
+          }">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-2xl">${g.icon}</span>
+              ${isDone ? '<span class="bg-emerald-400 text-emerald-950 text-[10px] font-black px-1.5 py-0.5 rounded-full">✓ مكتملة</span>' : `<span class="text-xs font-black opacity-75">#${g.id}</span>`}
+            </div>
+            <div class="font-extrabold text-xs sm:text-sm leading-tight">${g.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadGame(gameId) {
+      playClickSound();
+      currentGameIndex = gameId;
+      renderGameSelectorButtons();
+      const arena = document.getElementById('game-arena');
+      switch (gameId) {
+        case 1: initGame1_DeviceAdvisor(arena); break;
+        case 2: initGame2_TroubleshootDoctor(arena); break;
+        case 3: initGame3_TaskManagerSim(arena); break;
+        case 4: initGame4_ChargingSafety(arena); break;
+        case 5: initGame5_TrueFalseBlitz(arena); break;
+        case 6: initGame6_GenAIPromptLab(arena); break;
+      }
+    }
+
+    // GAME 1: مستشار الأجهزة (Device Advisor)
+    function initGame1_DeviceAdvisor(arena) {
+      const clients = [
+        { name: 'خالد (لاعب محترف)', need: 'أريد تشغيل أحدث الألعاب ثلاثية الأبعاد بأعلى دقة وأحتاج ذاكرة RAM كبيرة وإمكانية ترقية القطع مستقبلاً.', ans: 'desktop' },
+        { name: 'مريم (طالبة في الصف السابع)', need: 'أحتاج جهازًا لحضور الدروس عبر الإنترنت وكتابة الواجبات، سهل الحمل وبه كاميرا ويب وواي فاي مدمجان.', ans: 'laptop' },
+        { name: 'سالم (مسافر دائم ورسام هاوٍ)', need: 'أبحث عن جهاز خفيف الوزن جدًا، بطاريته تدوم طويلاً أثناء السفر، ومناسب للرسم الرقمي البسيط.', ans: 'tablet' },
+        { name: 'عمر (مصمم فيديوهات محترف)', need: 'أعمل على تحرير مقاطع الفيديو عالية الدقة والتصميم الرسومي المعقد وأحتاج معالجًا فائق القوة.', ans: 'desktop' }
+      ];
+      let step = 0;
+
+      function render() {
+        if (step >= clients.length) {
+          markGameCompleted(1);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🏆💻</div>
+              <h3 class="text-3xl font-black text-blue-700">مستشار تقني بارع!</h3>
+              <p class="text-slate-600 font-bold">لقد اخترت الجهاز الأنسب لكل مستخدم حسب احتياجه!</p>
+              <button onclick="loadGame(2)" class="btn-3d bg-rose-500 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 2 ⬅️</button>
+            </div>`;
+          return;
+        }
+        const c = clients[step];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-blue-100 text-blue-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 1 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">💻 مستشار اختيار الحاسوب</h3>
+              </div>
+              <span class="bg-blue-50 text-blue-700 font-black px-4 py-1.5 rounded-xl text-sm">العميل ${step + 1} / ${clients.length}</span>
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 p-5 rounded-3xl">
+              <div class="font-black text-indigo-800 text-base mb-1">👤 ${c.name}:</div>
+              <p class="text-base sm:text-lg font-bold text-slate-800">"${c.need}"</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button onclick="pickDevice('desktop')" class="btn-3d bg-white hover:bg-indigo-50 border-4 border-indigo-200 p-5 rounded-3xl text-center space-y-2">
+                <div class="text-5xl">🖥️</div>
+                <div class="font-black text-lg text-slate-800">حاسوب مكتبي</div>
+                <div class="text-xs text-slate-500 font-bold">Desktop PC</div>
+              </button>
+              <button onclick="pickDevice('laptop')" class="btn-3d bg-white hover:bg-emerald-50 border-4 border-emerald-200 p-5 rounded-3xl text-center space-y-2">
+                <div class="text-5xl">💻</div>
+                <div class="font-black text-lg text-slate-800">حاسوب محمول</div>
+                <div class="text-xs text-slate-500 font-bold">Laptop</div>
+              </button>
+              <button onclick="pickDevice('tablet')" class="btn-3d bg-white hover:bg-amber-50 border-4 border-amber-200 p-5 rounded-3xl text-center space-y-2">
+                <div class="text-5xl">📱</div>
+                <div class="font-black text-lg text-slate-800">جهاز لوحي</div>
+                <div class="text-xs text-slate-500 font-bold">Tablet</div>
+              </button>
+            </div>
+            <div id="g1-fb" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>`;
+      }
+      window.pickDevice = function(choice) {
+        const fb = document.getElementById('g1-fb');
+        if (choice === clients[step].ans) {
+          playSuccessSound(); addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">🌟 اختيار موفق! +15 نقطة</span>';
+          step++; setTimeout(render, 800);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ فكّر في مواصفات الجهاز المطلوبة وحاول مرة أخرى!</span>';
+        }
+      };
+      render();
+    }
+
+    // GAME 2: طبيب الأعطال (Troubleshooting Doctor)
+    function initGame2_TroubleshootDoctor(arena) {
+      const cases = [
+        {
+          symptom: 'تطبيق واحد فقط متجمد ولا يستجيب، ولكن مؤشر الفأرة ما زال يتحرك بحرية على الشاشة.',
+          options: ['الضغط باستمرار على زر التشغيل لإطفاء الجهاز', 'فتح Task Manager وإنهاء التطبيق المتوقف (End task)', 'تنظيف منفذ الشحن بقطعة معدنية'],
+          correct: 1
+        },
+        {
+          symptom: 'توقف الحاسوب عن الاستجابة بالكامل ومؤشر الفأرة متجمد تمامًا ولا يتحرك.',
+          options: ['الضغط باستمرار على زر التشغيل حتى ينطفئ ثم إعادة تشغيله', 'تفعيل وضع الطيران Airplane Mode', 'استخدام الفأرة على سطح زجاجي لامع'],
+          correct: 0
+        },
+        {
+          symptom: 'الحاسوب أصبح بطيئًا بشكل مؤقت ولكنه يستجيب للأوامر.',
+          options: ['حذف جميع الملفات من القرص الصلب', 'إعادة تشغيل الحاسوب لمسح ذاكرة RAM وإعادة ضبطها', 'شراء شاحن جديد'],
+          correct: 1
+        },
+        {
+          symptom: 'الفأرة الضوئية موصولة جيدًا بالمنفذ ولكن المؤشر يقفز ولا يتحرك بدقة.',
+          options: ['وضع الفأرة على سطح مناسب غير لامع أو زجاجي', 'فتح مدير المهام وإغلاق النظام', 'تفعيل وضع التباين العالي'],
+          correct: 0
+        }
+      ];
+      let idx = 0;
+
+      function render() {
+        if (idx >= cases.length) {
+          markGameCompleted(2); launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🩺🏅</div>
+              <h3 class="text-3xl font-black text-rose-600">طبيب الحواسيب الماهر!</h3>
+              <p class="text-slate-600 font-bold">شخّصت جميع الأعطال التقنية ووصفت العلاج الصحيح!</p>
+              <button onclick="loadGame(3)" class="btn-3d bg-amber-500 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 3 ⬅️</button>
+            </div>`;
+          return;
+        }
+        const cur = cases[idx];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-rose-100 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 2 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🩺 عيادة إصلاح الأعطال الشائعة</h3>
+              </div>
+              <span class="bg-rose-50 text-rose-700 font-black px-4 py-1.5 rounded-xl text-sm">الحالة ${idx + 1} / ${cases.length}</span>
+            </div>
+            <div class="bg-gradient-to-r from-rose-500 to-pink-600 text-white p-6 rounded-3xl shadow-lg">
+              <div class="text-xs font-bold opacity-85 mb-1">⚠️ الأعراض الظاهرة على الجهاز:</div>
+              <div class="text-lg sm:text-xl font-black">${cur.symptom}</div>
+            </div>
+            <div class="space-y-3">
+              ${cur.options.map((opt, i) => `
+                <button onclick="diagnoseCase(${i})" class="btn-3d w-full bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 p-4 rounded-2xl text-right font-extrabold text-slate-800 flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="g2-fb" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>`;
+      }
+      window.diagnoseCase = function(i) {
+        const fb = document.getElementById('g2-fb');
+        if (i === cases[idx].correct) {
+          playSuccessSound(); addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">✅ تشخيص سليم 100%! +15 نقطة</span>';
+          idx++; setTimeout(render, 800);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ هذا الإجراء غير مناسب لهذه الحالة، جرّب خيارًا آخر!</span>';
+        }
+      };
+      render();
+    }
+
+    // GAME 3: محاكي مدير المهام (Interactive Task Manager Simulation)
+    function initGame3_TaskManagerSim(arena) {
+      const processes = [
+        { name: 'Windows System Core', status: 'Running', cpu: '2%', safeToKill: false, reason: 'عملية أساسية لنظام التشغيل! إغلاقها يعطّل الجهاز.' },
+        { name: 'Video Editor Pro', status: 'Not Responding (لا يستجيب)', cpu: '89%', safeToKill: true, reason: 'أحسنت! هذا التطبيق متجمد ويستهلك المعالج.' },
+        { name: 'Antivirus Security Service', status: 'Running', cpu: '1%', safeToKill: false, reason: 'خدمة حماية أساسية، تجنب إغلاق العمليات غير المتوقفة!' },
+        { name: 'Browser Tab (Frozen)', status: 'Not Responding (لا يستجيب)', cpu: '64%', safeToKill: true, reason: 'ممتاز! تم إنهاء المتصفح المتجمد بأمان.' }
+      ];
+      let selectedIdx = null;
+      const killed = new Set();
+
+      function render() {
+        if (killed.size === 2) {
+          markGameCompleted(3); launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">⚡🛡️</div>
+              <h3 class="text-3xl font-black text-amber-600">عمل رائع في مدير المهام!</h3>
+              <p class="text-slate-600 font-bold">أغلقت التطبيقات المتجمدة فقط وحافظت على استقرار عمليات النظام الأساسية!</p>
+              <button onclick="loadGame(4)" class="btn-3d bg-emerald-600 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 4 ⬅️</button>
+            </div>`;
+          return;
+        }
+        arena.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-amber-100 text-amber-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 3 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">⚡ محاكي Task Manager (مدير المهام)</h3>
+              </div>
+              <span class="text-xs font-extrabold bg-slate-800 text-amber-400 px-3 py-1.5 rounded-xl" dir="ltr">Ctrl + Alt + Delete</span>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 p-3.5 rounded-2xl text-xs sm:text-sm font-bold text-amber-950">
+              ⚠️ <strong>قاعدة الحذر:</strong> حدّد فقط التطبيقات التي حالتها <strong>(Not Responding)</strong> ثم اضغط <strong>End task</strong>، واحذر من إغلاق عمليات النظام!
+            </div>
+
+            <!-- Simulated Window -->
+            <div class="border-4 border-slate-700 rounded-2xl overflow-hidden shadow-lg bg-white" dir="ltr">
+              <div class="bg-slate-800 text-white px-4 py-2 flex items-center justify-between text-xs font-bold">
+                <span>Task Manager - Processes</span>
+                <span class="text-emerald-400">Solved: ${killed.size}/2</span>
+              </div>
+              <div class="divide-y divide-slate-200">
+                ${processes.map((p, i) => {
+                  if (killed.has(i)) return '';
+                  const isSel = selectedIdx === i;
+                  const isFrozen = p.safeToKill;
+                  return `
+                    <div onclick="selectProc(${i})" class="cursor-pointer px-4 py-3 flex items-center justify-between transition ${isSel ? 'bg-blue-100 font-black' : 'hover:bg-slate-50 font-semibold'}">
+                      <span class="text-sm text-slate-800">${p.name}</span>
+                      <div class="flex items-center gap-4 text-xs">
+                        <span class="${isFrozen ? 'text-rose-600 font-black bg-rose-100 px-2 py-0.5 rounded' : 'text-emerald-700'}">${p.status}</span>
+                        <span class="font-mono text-slate-500">CPU: ${p.cpu}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="bg-slate-100 p-3 flex justify-end">
+                <button onclick="endSelectedTask()" class="btn-3d bg-rose-600 hover:bg-rose-700 text-white font-black px-5 py-2 rounded-xl text-sm">
+                  End task (إنهاء المهمة)
+                </button>
+              </div>
+            </div>
+
+            <div id="g3-fb" class="text-center font-extrabold text-sm sm:text-base min-h-[28px]" dir="rtl"></div>
+          </div>`;
+      }
+      window.selectProc = function(i) {
+        playClickSound();
+        selectedIdx = i;
+        render();
+      };
+      window.endSelectedTask = function() {
+        const fb = document.getElementById('g3-fb');
+        if (selectedIdx === null) {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-amber-600">⚠️ انقر على أحد التطبيقات في القائمة أولاً لتحديده!</span>';
+          return;
+        }
+        const proc = processes[selectedIdx];
+        if (proc.safeToKill) {
+          playSuccessSound(); addScore(20);
+          killed.add(selectedIdx);
+          selectedIdx = null;
+          render();
+          if (killed.size < 2) {
+            document.getElementById('g3-fb').innerHTML = `<span class="text-emerald-600">✅ ${proc.reason} (+20 نقطة)</span>`;
+          }
+        } else {
+          playErrorSound();
+          fb.innerHTML = `<span class="text-rose-600">🚨 خطر! ${proc.reason}</span>`;
+        }
+      };
+      render();
+    }
+
+    // GAME 4: حارس الشحن الآمن (Safe Charging Sorter)
+    function initGame4_ChargingSafety(arena) {
+      const behaviors = [
+        { text: 'فصل الجهاز عن الكهرباء وتركه يبرد عند ملاحظة ارتفاع درجة حرارته بشكل مفرط', safe: true },
+        { text: 'إدخال دبوس معدني في منفذ الشحن لتنظيفه من الغبار أثناء توصيله', safe: false },
+        { text: 'اللعب بالألعاب الثقيلة والهاتف موصول بالشاحن الكهربائي', safe: false },
+        { text: 'تفعيل وضع الطيران أو إغلاق التطبيقات غير الضرورية لتسريع الشحن البطيء', safe: true },
+        { text: 'استخدام الشاحن الأصلي المرفق بالجهاز أو شاحن بديل موثوق', safe: true },
+        { text: 'الاستمرار في استخدام شاحن سلكه مكشوف وتالف', safe: false }
+      ];
+      let idx = 0;
+
+      function render() {
+        if (idx >= behaviors.length) {
+          markGameCompleted(4); launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🔋🛡️</div>
+              <h3 class="text-3xl font-black text-emerald-700">حارس السلامة الكهربائية!</h3>
+              <p class="text-slate-600 font-bold">أنت تعرف كيف تحمي نفسك وجهازك أثناء عملية الشحن!</p>
+              <button onclick="loadGame(5)" class="btn-3d bg-purple-600 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 5 ⬅️</button>
+            </div>`;
+          return;
+        }
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-emerald-100 text-emerald-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 4 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🔋 تحدي الشحن الآمن للأجهزة المحمولة</h3>
+              </div>
+              <span class="bg-emerald-50 text-emerald-700 font-black px-4 py-1.5 rounded-xl text-sm">${idx + 1} / ${behaviors.length}</span>
+            </div>
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-7 rounded-3xl text-center shadow-lg max-w-2xl mx-auto">
+              <p class="text-lg sm:text-2xl font-black leading-relaxed">"${behaviors[idx].text}"</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+              <button onclick="checkSafety(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black py-5 rounded-3xl text-xl">✅ تصرف آمن وصحيح</button>
+              <button onclick="checkSafety(false)" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-black py-5 rounded-3xl text-xl">⚠️ تصرف خطير وخاطئ</button>
+            </div>
+            <div id="g4-fb" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>`;
+      }
+      window.checkSafety = function(ans) {
+        const fb = document.getElementById('g4-fb');
+        if (ans === behaviors[idx].safe) {
+          playSuccessSound(); addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">🌟 أحسنت! +15 نقطة</span>';
+          idx++; setTimeout(render, 750);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ انتبه! فكّر في سلامتك وسلامة البطارية وحاول مجددًا.</span>';
+        }
+      };
+      render();
+    }
+
+    // GAME 5: تحدي صح أم خطأ (True/False from Textbook Exercises)
+    function initGame5_TrueFalseBlitz(arena) {
+      const statements = [
+        { s: 'عادةً ما تحتوي أجهزة الحاسوب المخصصة للألعاب على ذاكرة RAM كبيرة ويمكن ترقيتها.', ans: true },
+        { s: 'يُفيد وضع التباين العالي وحجم النص القابل للتعديل المستخدمين ذوي الإعاقة البصرية.', ans: true },
+        { s: 'يُساعد تفعيل وضع الطيران (Airplane Mode) في تحسين اتصال الواي فاي.', ans: false },
+        { s: 'استخدم Task Manager لحل مشكلة توقف الحاسوب بالكامل عن الاستجابة.', ans: false },
+        { s: 'ينبغي على المستخدمين اتباع اقتراحات الذكاء الاصطناعي دائمًا دون التحقق من صحتها.', ans: false }
+      ];
+      let idx = 0;
+
+      function render() {
+        if (idx >= statements.length) {
+          markGameCompleted(5); launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🎯🌟</div>
+              <h3 class="text-3xl font-black text-purple-700">أجبت على أسئلة الكتاب بامتياز!</h3>
+              <p class="text-slate-600 font-bold">دقة عالية وتركيز رائع!</p>
+              <button onclick="loadGame(6)" class="btn-3d bg-cyan-600 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة الأخيرة ⬅️</button>
+            </div>`;
+          return;
+        }
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-purple-100 text-purple-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 5 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">✅ تحدي عبارات الكتاب (صحيحة أم خاطئة؟)</h3>
+              </div>
+              <span class="bg-purple-50 text-purple-700 font-black px-4 py-1.5 rounded-xl text-sm">${idx + 1} / ${statements.length}</span>
+            </div>
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-7 rounded-3xl text-center shadow-lg max-w-2xl mx-auto">
+              <p class="text-lg sm:text-2xl font-black leading-relaxed">${statements[idx].s}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto">
+              <button onclick="checkTF(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black py-5 rounded-3xl text-2xl">✔️ صحيحة</button>
+              <button onclick="checkTF(false)" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-black py-5 rounded-3xl text-2xl">✖️ خاطئة</button>
+            </div>
+            <div id="g5-fb" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>`;
+      }
+      window.checkTF = function(val) {
+        const fb = document.getElementById('g5-fb');
+        if (val === statements[idx].ans) {
+          playSuccessSound(); addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">🎉 إجابة صحيحة! +15 نقطة</span>';
+          idx++; setTimeout(render, 700);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ أعد قراءة العبارة بتركيز وحاول مرة أخرى!</span>';
+        }
+      };
+      render();
+    }
+
+    // GAME 6: مختبر التوجيه الذكي (GenAI Prompt Builder)
+    function initGame6_GenAIPromptLab(arena) {
+      const promptQuestions = [
+        {
+          problem: 'تظهر في متصفحك رسالة "Page cannot be loaded" ولا يمكنك فتح صفحة الويب.',
+          options: [
+            'حاسوبي خربان ساعدني بسرعة!',
+            'تظهر في متصفح الويب رسالة Page cannot be loaded ولا تفتح الصفحات، ما الخطوات التي يجب أن أفحصها لحل المشكلة؟ اشرحها ببساطة لطالب في الصف السابع.',
+            'افتح الصفحة الآن'
+          ],
+          correct: 1
+        },
+        {
+          problem: 'لا يوجد صوت يخرج من سماعات الحاسوب المحمول رغم تشغيل مقطع فيديو.',
+          options: [
+            'لا يوجد صوت في حاسوبي المحمول عند تشغيل الفيديو رغم أن مستوى الصوت مرتفع، ما الإعدادات والتوصيلات التي يجب فحصها خطوة بخطوة؟',
+            'لماذا لا أسمع شيئًا؟',
+            'أصلح الصوت فورًا'
+          ],
+          correct: 0
+        },
+        {
+          problem: 'الطابعة متصلة بالحاسوب لكنها لا تطبع المستندات.',
+          options: [
+            'طابعة لا تطبع',
+            'طابعتي متصلة بجهاز الحاسوب، لكنها لا تطبع. ما الذي يجب عليّ فحصه لإصلاح المشكلة؟ اشرح إجابتك بخطوات بسيطة مناسبة لطلبة الصف السابع.',
+            'اطبع الورقة'
+          ],
+          correct: 1
+        }
+      ];
+      let idx = 0;
+
+      function render() {
+        if (idx >= promptQuestions.length) {
+          markGameCompleted(6); launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🤖👑</div>
+              <h3 class="text-3xl font-black text-cyan-700">رائع! أتممت جميع ألعاب الدرس ٢-٣!</h3>
+              <p class="text-slate-600 font-bold">مجموع نقاطك الكلي: <span class="text-emerald-600 text-2xl font-black">${globalScore}</span> نقطة!</p>
+              <button onclick="loadGame(1)" class="btn-3d bg-teal-600 text-white font-black px-6 py-3 rounded-2xl text-lg">إعادة اللعب من البداية 🔄</button>
+            </div>`;
+          return;
+        }
+        const q = promptQuestions[idx];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-cyan-100 text-cyan-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 6 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🤖 مختبر التوجيه للذكاء الاصطناعي (GenAI)</h3>
+              </div>
+              <span class="bg-cyan-50 text-cyan-700 font-black px-4 py-1.5 rounded-xl text-sm">${idx + 1} / ${promptQuestions.length}</span>
+            </div>
+            <div class="bg-gradient-to-r from-cyan-600 to-blue-700 text-white p-5 rounded-3xl shadow-lg">
+              <div class="text-xs font-bold opacity-85 mb-1">المشكلة التي تواجهك:</div>
+              <div class="text-base sm:text-xl font-black">${q.problem}</div>
+              <div class="text-xs mt-2 text-cyan-100">اختر التوجيه (Prompt) الأوضح والأكثر دقة لمساعد الذكاء الاصطناعي:</div>
+            </div>
+            <div class="space-y-3">
+              ${q.options.map((opt, i) => `
+                <button onclick="pickPrompt(${i})" class="btn-3d w-full bg-white hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-400 p-4 rounded-2xl text-right font-bold text-slate-800 text-sm sm:text-base flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-cyan-100 text-cyan-800 font-black flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <span>"${opt}"</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="g6-fb" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>`;
+      }
+      window.pickPrompt = function(i) {
+        const fb = document.getElementById('g6-fb');
+        if (i === promptQuestions[idx].correct) {
+          playSuccessSound(); addScore(20);
+          fb.innerHTML = '<span class="text-emerald-600">🤖 توجيه احترافي ودقيق! +20 نقطة</span>';
+          idx++; setTimeout(render, 800);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ هذا التوجيه غامض جدًا! اختر التوجيه الذي يصف المشكلة بوضوح.</span>';
+        }
+      };
+      render();
+    }
+
+    window.onload = function() {
+      renderLessonCards();
+      renderGameSelectorButtons();
+      initWheel();
+      updateTimerDisplay();
+    };
+  </script>
+</body>
+</html>

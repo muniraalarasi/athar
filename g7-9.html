@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة شبكات الحاسوب | الصف السابع</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          animation: {
+            'bounce-slow': 'bounce 2.5s infinite',
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 50%, #ECFDF5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b5cf6;
+      border-radius: 9999px;
+    }
+
+    /* 3D Flip Card Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Game Button Tactile 3D Effect */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Confetti Particle */
+    @keyframes confetti-fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 12px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confetti-fall 3s linear forwards;
+    }
+
+    /* Data packet pulse line */
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animated-wire {
+      stroke-dasharray: 6, 6;
+      animation: dashMove 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-800 select-none">
+
+  <!-- Top Sticky Header with Timer, Score, and Wheel Trigger -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-indigo-200 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Brand / Lesson Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-black text-xl shadow-md">
+          🌐
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-amber-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">الصف السابع</span>
+            <span class="text-xs font-bold text-indigo-600">الدرس ١-٣</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black bg-gradient-to-l from-indigo-700 to-purple-600 bg-clip-text text-transparent">
+            شبكات الحاسوب التفاعلية
+          </h1>
+        </div>
+      </div>
+
+      <!-- Controls Cluster: Timer, Wheel, Points, Sound -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        
+        <!-- 10-Minute Countdown Timer Widget -->
+        <div id="timer-box" class="flex items-center gap-2 bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-400 px-3 py-1.5 rounded-2xl shadow-sm">
+          <span class="text-lg">⏱️</span>
+          <span id="timer-display" class="font-black text-lg sm:text-xl text-orange-700 tracking-wider font-mono" dir="ltr">10:00</span>
+          <div class="flex items-center gap-1 mr-1">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" title="تشغيل / إيقاف المؤقت" class="w-8 h-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold flex items-center justify-center shadow transition">
+              ▶
+            </button>
+            <button onclick="resetTimer()" title="إعادة ضبط 10 دقائق" class="w-8 h-8 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold flex items-center justify-center shadow transition text-xs">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Wheel of Fortune Button -->
+        <button onclick="openWheelModal()" class="btn-3d flex items-center gap-2 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white font-extrabold px-3.5 py-2 rounded-2xl text-sm sm:text-base">
+          <span class="text-xl animate-spin" style="animation-duration: 8s;">🎡</span>
+          <span>عجلة الحظ</span>
+          <span id="wheel-count-badge" class="bg-white text-rose-600 text-xs font-black px-2 py-0.5 rounded-full">10</span>
+        </button>
+
+        <!-- Total Score Badge -->
+        <div class="flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold px-3.5 py-2 rounded-2xl shadow-md">
+          <span>⭐</span>
+          <span id="global-score" class="text-base sm:text-lg">0</span>
+          <span class="text-xs hidden sm:inline">نقطة</span>
+        </div>
+
+        <!-- Sound Mute/Unmute -->
+        <button id="sound-btn" onclick="toggleSound()" title="تفعيل/كتم الصوت" class="w-10 h-10 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold flex items-center justify-center text-lg transition">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button onclick="switchMainTab('cards')" id="tab-cards" class="main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-indigo-600 text-white shadow-md transition whitespace-nowrap">
+        <span>📚</span> بطاقات محتوى الدرس (6 بطاقات)
+      </button>
+      <button onclick="switchMainTab('games')" id="tab-games" class="main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-indigo-50 border-2 border-indigo-100 transition whitespace-nowrap">
+        <span>🎮</span> الألعاب التفاعلية (6 ألعاب)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: LESSON CONTENT CARDS (بطاقات محتوى الدرس)       -->
+    <!-- ========================================================= -->
+    <section id="section-cards" class="space-y-6">
+      <!-- Banner -->
+      <div class="bg-gradient-to-l from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="space-y-2 text-center md:text-right">
+          <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-bold">✨ استكشف وتعلّم قبل اللعب</span>
+          <h2 class="text-2xl sm:text-3xl font-black">بطاقات ملخص درس شبكات الحاسوب</h2>
+          <p class="text-indigo-100 text-sm sm:text-base max-w-2xl">
+            اضغط على أي بطاقة لقلبها واكتشاف المزايا والعيوب والأمثلة الواقعية من الكتاب المدرسي، ثم انتقل إلى الألعاب الست لاختبار مهاراتك!
+          </p>
+        </div>
+        <button onclick="switchMainTab('games')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2 shrink-0">
+          <span>انطلق إلى الألعاب</span>
+          <span>🚀</span>
+        </button>
+      </div>
+
+      <!-- 6 Interactive Flip Cards Grid -->
+      <div id="lesson-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS for clean, structured content -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: 6 INTERACTIVE GAMES (الألعاب التفاعلية الست)    -->
+    <!-- ========================================================= -->
+    <section id="section-games" class="hidden space-y-6">
+      
+      <!-- Game Selector Bar -->
+      <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-purple-100">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg sm:text-xl font-black text-purple-800 flex items-center gap-2">
+            <span>🕹️</span> اختر لعبة من الألعاب الست التفاعلية:
+          </h2>
+          <span id="completed-games-counter" class="text-xs sm:text-sm font-bold bg-purple-100 text-purple-700 px-3 py-1 rounded-full">
+            أنجزت 0 من 6 ألعاب
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="game-selector-buttons">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Active Game Arena Container -->
+      <div id="game-arena" class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-indigo-100 min-h-[460px] relative overflow-hidden">
+        <!-- Active game content renders here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- WHEEL OF FORTUNE MODAL (عجلة الحظ الذكية بحذف الاسم)      -->
+  <!-- ========================================================= -->
+  <div id="wheel-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border-4 border-pink-400 relative my-auto">
+      
+      <!-- Close Button -->
+      <button onclick="closeWheelModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xl flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full">اختيار عشوائي عادل للطلاب</span>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-800 mt-1">🎡 عجلة الحظ الذكية</h3>
+        <p class="text-xs sm:text-sm text-slate-500">يتم <strong class="text-rose-600">حذف اسم الطالب تلقائيًا</strong> فور ظهوره لضمان مشاركة الجميع!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <!-- Wheel Canvas Area -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-center relative">
+          <!-- Pointer Arrow -->
+          <div class="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-t-[28px] border-t-rose-600 drop-shadow-md z-10 -mb-3"></div>
+          
+          <div class="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px]">
+            <canvas id="wheel-canvas" class="w-full h-full rounded-full shadow-2xl border-8 border-amber-400"></canvas>
+            <!-- Center Spin Button -->
+            <button id="spin-btn" onclick="spinWheel()" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-white text-slate-900 font-black text-lg shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+              أدِر!
+            </button>
+          </div>
+
+          <!-- Selected Winner Banner -->
+          <div id="wheel-winner-banner" class="mt-4 hidden w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white p-3.5 rounded-2xl text-center shadow-lg animate-bounce">
+            <div class="text-xs font-bold opacity-90">🎉 الطالب المختار للإجابة هو:</div>
+            <div id="wheel-winner-name" class="text-2xl font-black mt-0.5">---</div>
+            <div class="text-xs mt-1 bg-black/20 inline-block px-2.5 py-0.5 rounded-full">تم حذفه من العجلة تلقائيًا ✓</div>
+          </div>
+        </div>
+
+        <!-- Names Management Panel -->
+        <div class="lg:col-span-5 bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold text-sm text-slate-700">قائمة الأسماء المتبقية (<span id="remaining-names-count">10</span>):</label>
+            <button onclick="resetWheelNames()" class="text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold px-2.5 py-1 rounded-lg transition">
+              🔄 استعادة جميع الأسماء
+            </button>
+          </div>
+          
+          <textarea id="wheel-names-input" rows="6" onchange="updateNamesFromTextarea()" placeholder="اكتب كل اسم في سطر..." class="w-full rounded-xl border-2 border-slate-300 focus:border-pink-500 focus:outline-none p-2.5 text-sm font-bold text-slate-700 leading-relaxed"></textarea>
+          
+          <div class="flex gap-2">
+            <button onclick="updateNamesFromTextarea()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-xl text-xs sm:text-sm transition">
+              💾 تحديث العجلة
+            </button>
+            <button onclick="spinWheel()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-bold py-2 rounded-xl text-xs sm:text-sm transition">
+              🎯 سحب اسم الآن
+            </button>
+          </div>
+
+          <!-- Removed Names Log -->
+          <div class="pt-2 border-t border-slate-200">
+            <div class="text-xs font-bold text-slate-500 mb-1.5">الطلاب الذين تمت مشاركتهم (محذوفون من العجلة):</div>
+            <div id="removed-names-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+              <span class="text-xs text-slate-400 italic">لم يتم اختيار أي طالب بعد</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOM MESSAGE MODAL (بديل احترافي لـ alert)              -->
+  <!-- ========================================================= -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-amber-400 space-y-4 transform transition-all">
+      <div id="modal-icon" class="text-6xl mx-auto">⏰</div>
+      <h3 id="modal-title" class="text-2xl font-black text-slate-800">انتهى الوقت!</h3>
+      <p id="modal-body" class="text-slate-600 font-semibold leading-relaxed">لقد مرت 10 دقائق على بدء النشاط.</p>
+      <button onclick="closeCustomModal()" class="btn-3d w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black py-3 rounded-2xl text-lg">
+        حسناً، متابعة! 👍
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & GAME ENGINES                          -->
+  <!-- ========================================================= -->
+  <script>
+    // ==========================================
+    // 1. AUDIO SYNTHESIZER (Web Audio API - No External URLs)
+    // ==========================================
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', duration = 0.15, volume = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.12, 0.2);
+      setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.2), 90);
+      setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.2), 180);
+    }
+
+    function playErrorSound() {
+      playTone(220, 'sawtooth', 0.18, 0.15);
+      setTimeout(() => playTone(180, 'sawtooth', 0.25, 0.15), 130);
+    }
+
+    function playClickSound() {
+      playTone(600, 'sine', 0.06, 0.08);
+    }
+
+    function playTickSound() {
+      playTone(850, 'triangle', 0.03, 0.07);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // Confetti Celebration
+    function launchConfetti() {
+      const colors = ['#f43f5e', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#ec4899'];
+      for (let i = 0; i < 45; i++) {
+        const div = document.createElement('div');
+        div.className = 'confetti rounded-sm';
+        div.style.left = Math.random() * 100 + 'vw';
+        div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        div.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        div.style.width = (Math.random() * 8 + 6) + 'px';
+        div.style.height = (Math.random() * 8 + 6) + 'px';
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3500);
+      }
+    }
+
+    // ==========================================
+    // 2. GLOBAL SCORE & CUSTOM MODAL
+    // ==========================================
+    let globalScore = 0;
+    const completedGames = new Set();
+
+    function addScore(points) {
+      globalScore += points;
+      const el = document.getElementById('global-score');
+      el.textContent = globalScore;
+      el.parentElement.classList.add('scale-110');
+      setTimeout(() => el.parentElement.classList.remove('scale-110'), 200);
+    }
+
+    function markGameCompleted(gameId) {
+      completedGames.add(gameId);
+      document.getElementById('completed-games-counter').textContent = `أنجزت ${completedGames.size} من 6 ألعاب`;
+      renderGameSelectorButtons();
+    }
+
+    function showCustomModal(icon, title, body) {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeCustomModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 3. 10-MINUTE COUNTDOWN TIMER (600 SECONDS)
+    // ==========================================
+    let timeLeft = 600; // 10 minutes
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const secs = (timeLeft % 60).toString().padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      const box = document.getElementById('timer-box');
+      display.textContent = `${mins}:${secs}`;
+
+      if (timeLeft <= 60 && timeLeft > 0) {
+        box.classList.remove('from-amber-100', 'to-orange-100', 'border-amber-400');
+        box.classList.add('from-rose-100', 'to-red-200', 'border-rose-500', 'animate-pulse');
+        display.classList.replace('text-orange-700', 'text-rose-700');
+      } else {
+        box.classList.add('from-amber-100', 'to-orange-100', 'border-amber-400');
+        box.classList.remove('from-rose-100', 'to-red-200', 'border-rose-500', 'animate-pulse');
+        display.classList.replace('text-rose-700', 'text-orange-700');
+      }
+    }
+
+    function toggleTimer() {
+      playClickSound();
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = '▶';
+        btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+      } else {
+        if (timeLeft <= 0) timeLeft = 600;
+        isTimerRunning = true;
+        btn.textContent = '⏸';
+        btn.classList.replace('bg-emerald-500', 'bg-amber-500');
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerDisplay();
+          if (timeLeft <= 10 && timeLeft > 0) playTickSound();
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = '▶';
+            btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+            playSuccessSound();
+            showCustomModal('⏰', 'انتهت الدقائق العشر!', 'أحسنت! انتهى الوقت المخصص للنشاط (10 دقائق). يمكنك إعادة ضبط المؤقت لجولة جديدة.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      playClickSound();
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timeLeft = 600;
+      const btn = document.getElementById('timer-toggle-btn');
+      btn.textContent = '▶';
+      btn.classList.replace('bg-amber-500', 'bg-emerald-500');
+      updateTimerDisplay();
+    }
+
+    // ==========================================
+    // 4. WHEEL OF FORTUNE (AUTO-REMOVING WINNER)
+    // ==========================================
+    const initialStudentNames = [
+      'أحمد المقبالي',
+      'سارة البلوشي',
+      'محمد الحارثي',
+      'مريم السيابي',
+      'عمر الكندي',
+      'فاطمة الزدجالي',
+      'خالد الهنائي',
+      'نور الرواحي',
+      'يوسف العامري',
+      'ريم الشكيلي'
+    ];
+    let wheelNames = [...initialStudentNames];
+    let removedNames = [];
+    let currentAngle = 0;
+    let isSpinning = false;
+
+    const wheelColors = [
+      '#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93',
+      '#FF924C', '#00BBF9', '#F15BB5', '#00F5D4', '#9B5DE5'
+    ];
+
+    function initWheel() {
+      document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+      syncWheelCounts();
+      drawWheel();
+    }
+
+    function syncWheelCounts() {
+      document.getElementById('wheel-count-badge').textContent = wheelNames.length;
+      document.getElementById('remaining-names-count').textContent = wheelNames.length;
+      
+      const removedContainer = document.getElementById('removed-names-list');
+      if (removedNames.length === 0) {
+        removedContainer.innerHTML = '<span class="text-xs text-slate-400 italic">لم يتم اختيار أي طالب بعد</span>';
+      } else {
+        removedContainer.innerHTML = removedNames.map(name => 
+          `<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full line-through">${name}</span>`
+        ).join('');
+      }
+    }
+
+    function updateNamesFromTextarea() {
+      const raw = document.getElementById('wheel-names-input').value;
+      wheelNames = raw.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+      syncWheelCounts();
+      drawWheel();
+    }
+
+    function resetWheelNames() {
+      playClickSound();
+      wheelNames = [...initialStudentNames];
+      removedNames = [];
+      document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+      document.getElementById('wheel-winner-banner').classList.add('hidden');
+      syncWheelCounts();
+      drawWheel();
+    }
+
+    function openWheelModal() {
+      playClickSound();
+      document.getElementById('wheel-modal').classList.remove('hidden');
+      drawWheel();
+    }
+
+    function closeWheelModal() {
+      playClickSound();
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const size = 340;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 4;
+
+      ctx.clearRect(0, 0, size, size);
+
+      if (wheelNames.length === 0) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 18px Cairo';
+        ctx.textAlign = 'center';
+        ctx.fillText('انتهت جميع الأسماء!', cx, cy - 10);
+        ctx.font = '14px Cairo';
+        ctx.fillText('اضغط استعادة الأسماء', cx, cy + 18);
+        return;
+      }
+
+      const arc = (Math.PI * 2) / wheelNames.length;
+
+      wheelNames.forEach((name, i) => {
+        const angle = currentAngle + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + arc);
+        ctx.closePath();
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Draw Student Name
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 14px Cairo';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 4;
+        const displayName = name.length > 14 ? name.slice(0, 13) + '..' : name;
+        ctx.fillText(displayName, radius - 18, 5);
+        ctx.restore();
+      });
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      if (wheelNames.length === 0) {
+        showCustomModal('🎡', 'العجلة فارغة!', 'تم اختيار جميع الطلاب! اضغط على زر "استعادة جميع الأسماء" للبدء من جديد.');
+        return;
+      }
+
+      isSpinning = true;
+      document.getElementById('wheel-winner-banner').classList.add('hidden');
+      
+      const spinDuration = 3800;
+      const extraSpins = (Math.floor(Math.random() * 5) + 6) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const startAngle = currentAngle;
+      const targetAngle = startAngle + extraSpins + randomOffset;
+      const startTime = performance.now();
+      let lastSector = -1;
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / spinDuration, 1);
+        // Cubic ease-out
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+
+        drawWheel();
+
+        // Tick sound on sector change
+        const arc = (Math.PI * 2) / wheelNames.length;
+        const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const currentSector = Math.floor(pointerAngle / arc) % wheelNames.length;
+        if (currentSector !== lastSector) {
+          playTickSound();
+          lastSector = currentSector;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          // Determine Winner at top pointer (270 deg = 1.5 * PI)
+          const finalPointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const winnerIndex = Math.floor(finalPointerAngle / arc) % wheelNames.length;
+          const winnerName = wheelNames[winnerIndex];
+
+          // Announce winner
+          playSuccessSound();
+          launchConfetti();
+          document.getElementById('wheel-winner-name').textContent = winnerName;
+          document.getElementById('wheel-winner-banner').classList.remove('hidden');
+
+          // Auto-remove winner from list!
+          removedNames.push(winnerName);
+          wheelNames.splice(winnerIndex, 1);
+          document.getElementById('wheel-names-input').value = wheelNames.join('\n');
+          syncWheelCounts();
+          
+          // Redraw wheel after a brief pause so student sees where it landed before slice disappears
+          setTimeout(() => {
+            drawWheel();
+          }, 900);
+        }
+      }
+
+      requestAnimationFrame(animateSpin);
+    }
+
+    // ==========================================
+    // 5. LESSON CONTENT CARDS (6 FLIP CARDS)
+    // ==========================================
+    const lessonCardsData = [
+      {
+        id: 1,
+        badge: 'المفهوم الأساسي',
+        title: 'شبكة الحاسوب (Computer Network)',
+        color: 'from-blue-500 to-cyan-500',
+        border: 'border-blue-300',
+        icon: '🌐',
+        frontSummary: 'ربط جهازين أو أكثر سلكيًا أو لاسلكيًا للتواصل وتبادل البيانات ومشاركة الموارد.',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <circle cx="110" cy="45" r="18" fill="#0284c7"/>
+            <text x="110" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">الشبكة</text>
+            <line x1="50" y1="25" x2="94" y2="38" stroke="#0284c7" stroke-width="2.5" class="animated-wire"/>
+            <line x1="170" y1="25" x2="126" y2="38" stroke="#0284c7" stroke-width="2.5" class="animated-wire"/>
+            <line x1="50" y1="70" x2="94" y2="52" stroke="#0284c7" stroke-width="2.5" class="animated-wire"/>
+            <line x1="170" y1="70" x2="126" y2="52" stroke="#0284c7" stroke-width="2.5" class="animated-wire"/>
+            <rect x="20" y="12" width="32" height="22" rx="4" fill="#38bdf8"/><text x="36" y="27" text-anchor="middle" font-size="12">💻</text>
+            <rect x="168" y="12" width="32" height="22" rx="4" fill="#38bdf8"/><text x="184" y="27" text-anchor="middle" font-size="12">🖨️</text>
+            <rect x="20" y="58" width="32" height="22" rx="4" fill="#38bdf8"/><text x="36" y="73" text-anchor="middle" font-size="12">📱</text>
+            <rect x="168" y="58" width="32" height="22" rx="4" fill="#38bdf8"/><text x="184" y="73" text-anchor="middle" font-size="12">🖥️</text>
+          </svg>
+        `,
+        backTitle: 'أهداف شبكة الحاسوب ومواردها:',
+        backPoints: [
+          '✅ التواصل وتبادل البيانات والمعلومات بين الأجهزة.',
+          '📁 مشاركة الملفات بسهولة وسرعة.',
+          '🖨️ مشاركة الأجهزة مثل الطابعات.',
+          '🌍 مشاركة الاتصال بشبكة الإنترنت.'
+        ]
+      },
+      {
+        id: 2,
+        badge: 'الهيكلية الأولى',
+        title: 'هيكلية نقطة إلى نقطة (Point-to-Point)',
+        color: 'from-emerald-500 to-teal-600',
+        border: 'border-emerald-300',
+        icon: '🔗',
+        frontSummary: 'أبسط أنواع هيكليات الشبكة؛ تتكون من اتصال مباشر بين جهازين فقط بسلك لنقل البيانات.',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <line x1="65" y1="45" x2="155" y2="45" stroke="#059669" stroke-width="4" class="animated-wire"/>
+            <rect x="25" y="25" width="42" height="38" rx="8" fill="#10b981"/>
+            <text x="46" y="49" text-anchor="middle" font-size="18">💻</text>
+            <rect x="153" y="25" width="42" height="38" rx="8" fill="#10b981"/>
+            <text x="174" y="49" text-anchor="middle" font-size="18">💻</text>
+          </svg>
+        `,
+        backTitle: 'المزايا والعيوب:',
+        backPoints: [
+          '👍 سهلة الإعداد وتوفر اتصالاً سريعًا.',
+          '🔒 أكثر أمانًا لأنها تربط جهازين فقط.',
+          '👎 العيب: لا تربط سوى جهازين في وقت واحد.'
+        ]
+      },
+      {
+        id: 3,
+        badge: 'الهيكلية الثانية',
+        title: 'الهيكلية الخطية (Bus Topology)',
+        color: 'from-amber-500 to-orange-500',
+        border: 'border-amber-300',
+        icon: '🚌',
+        frontSummary: 'تتصل مجموعة أجهزة بسلك مركزي واحد مشترك يُسمى (الناقل)؛ يستقبل الإشارة الجهاز المستهدف فقط.',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <line x1="20" y1="45" x2="200" y2="45" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="22" x2="50" y2="45" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="110" y1="68" x2="110" y2="45" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="170" y1="22" x2="170" y2="45" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="50" cy="18" r="12" fill="#f59e0b"/><text x="50" y="22" text-anchor="middle" font-size="11">💻</text>
+            <circle cx="110" cy="72" r="12" fill="#f59e0b"/><text x="110" y="76" text-anchor="middle" font-size="11">🖥️</text>
+            <circle cx="170" cy="18" r="12" fill="#f59e0b"/><text x="170" y="22" text-anchor="middle" font-size="11">💻</text>
+          </svg>
+        `,
+        backTitle: 'المزايا والعيوب:',
+        backPoints: [
+          '👍 سهلة الإعداد والتوسع ومناسبة للشبكات الصغيرة، وتعطل جهاز لا يوقف الشبكة.',
+          '👎 تتوقف الشبكة بأكملها إذا تعطل السلك الناقل.',
+          '👎 ينخفض الأداء عند إرسال البيانات من عدة أجهزة معًا.'
+        ]
+      },
+      {
+        id: 4,
+        badge: 'الهيكلية الثالثة',
+        title: 'الهيكلية النجمية (Star Topology)',
+        color: 'from-purple-600 to-indigo-600',
+        border: 'border-purple-300',
+        icon: '⭐',
+        frontSummary: 'تتصل جميع الأجهزة بجهاز مركزي (المبدل أو المحوّل) يدير تدفق البيانات بينها.',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <line x1="110" y1="45" x2="55" y2="18" stroke="#7c3aed" stroke-width="2.5"/>
+            <line x1="110" y1="45" x2="165" y2="18" stroke="#7c3aed" stroke-width="2.5"/>
+            <line x1="110" y1="45" x2="55" y2="74" stroke="#7c3aed" stroke-width="2.5"/>
+            <line x1="110" y1="45" x2="165" y2="74" stroke="#7c3aed" stroke-width="2.5"/>
+            <rect x="92" y="33" width="36" height="24" rx="5" fill="#6d28d9"/>
+            <text x="110" y="48" text-anchor="middle" fill="white" font-size="9" font-weight="bold">المحوّل</text>
+            <circle cx="55" cy="18" r="11" fill="#a78bfa"/><text x="55" y="22" text-anchor="middle" font-size="11">💻</text>
+            <circle cx="165" cy="18" r="11" fill="#a78bfa"/><text x="165" y="22" text-anchor="middle" font-size="11">💻</text>
+            <circle cx="55" cy="74" r="11" fill="#a78bfa"/><text x="55" y="78" text-anchor="middle" font-size="11">🖨️</text>
+            <circle cx="165" cy="74" r="11" fill="#a78bfa"/><text x="165" y="78" text-anchor="middle" font-size="11">🖥️</text>
+          </svg>
+        `,
+        backTitle: 'المزايا والعيوب:',
+        backPoints: [
+          '👍 سهلة الإدارة، وتعطل جهاز أو إضافته لا يؤثر على الشبكة.',
+          '👎 تعطل الجهاز المركزي (المبدل/المحوّل) يوقف الشبكة بأكملها.',
+          '👎 تتطلب أسلاكًا أكثر وتكلفتها أعلى بسبب الجهاز المركزي.'
+        ]
+      },
+      {
+        id: 5,
+        badge: 'نماذج الشبكات',
+        title: 'النظير للنظير (P2P) والعميل والمزود',
+        color: 'from-pink-500 to-rose-600',
+        border: 'border-pink-300',
+        icon: '🤝',
+        frontSummary: 'طريقتان لتنظيم العمل: تساوي الأجهزة (P2P) أو توزيع الأدوار بين خادم وطالب خدمة (Client-Server).',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <rect x="20" y="25" width="48" height="40" rx="6" fill="#ec4899"/>
+            <text x="44" y="48" text-anchor="middle" fill="white" font-size="10" font-weight="bold">العميل</text>
+            <rect x="152" y="25" width="48" height="40" rx="6" fill="#be185d"/>
+            <text x="176" y="48" text-anchor="middle" fill="white" font-size="10" font-weight="bold">المزوّد</text>
+            <line x1="72" y1="36" x2="148" y2="36" stroke="#db2777" stroke-width="2.5"/>
+            <text x="110" y="31" text-anchor="middle" fill="#9d174d" font-size="9" font-weight="bold">طلب ←</text>
+            <line x1="148" y1="54" x2="72" y2="54" stroke="#059669" stroke-width="2.5"/>
+            <text x="110" y="67" text-anchor="middle" fill="#065f46" font-size="9" font-weight="bold">→ استجابة</text>
+          </svg>
+        `,
+        backTitle: 'الفرق الجوهري بين النموذجين:',
+        backPoints: [
+          '🔹 النظير للنظير (P2P): تتساوى جميع الأجهزة ولا يوجد جهاز رئيس (مثل مشاركة الملفات في الصف).',
+          '🔹 العميل والمزوّد (Client-Server): المزوّد يقدم الخدمات ويلبي الطلبات، والعميل يطلبها (مثل تصفح الإنترنت والبريد).'
+        ]
+      },
+      {
+        id: 6,
+        badge: 'نقل البيانات',
+        title: 'البروتوكولات وبنية حزمة البيانات',
+        color: 'from-cyan-600 to-blue-700',
+        border: 'border-cyan-300',
+        icon: '📦',
+        frontSummary: 'تُنظَّم الرسائل بقواعد تُسمى بروتوكولات الاتصال، وتُقسّم البيانات إلى حزم صغيرة لتنتقل بأمان.',
+        svgDiagram: `
+          <svg viewBox="0 0 220 90" class="w-full h-24 mx-auto">
+            <rect x="15" y="28" width="55" height="34" rx="6" fill="#f59e0b"/>
+            <text x="42" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">الرأس</text>
+            <rect x="75" y="28" width="70" height="34" rx="6" fill="#0284c7"/>
+            <text x="110" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">الحمولة</text>
+            <rect x="150" y="28" width="55" height="34" rx="6" fill="#10b981"/>
+            <text x="177" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">الذيل</text>
+          </svg>
+        `,
+        backTitle: 'مكونات حزمة البيانات (Packet):',
+        backPoints: [
+          '1️⃣ الرأس (Header): عنوان المرسل والمستلم، نوع البروتوكول، ورقم الحزمة.',
+          '2️⃣ الحمولة (Payload): البيانات الفعلية المراد نقلها (جزء من صورة أو نص).',
+          '3️⃣ الذيل (Trailer): إشارات رقمية تُعلم المستلم بنهاية الحزمة.'
+        ]
+      }
+    ];
+
+    function renderLessonCards() {
+      const grid = document.getElementById('lesson-cards-grid');
+      grid.innerHTML = lessonCardsData.map(card => `
+        <div onclick="flipLessonCard(this)" class="group cursor-pointer perspective-1000 h-[350px]">
+          <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+            
+            <!-- FRONT SIDE -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-5 shadow-lg border-4 ${card.border} flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="bg-gradient-to-r ${card.color} text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">${card.badge}</span>
+                  <span class="text-2xl">${card.icon}</span>
+                </div>
+                <h3 class="text-lg font-black text-slate-800 mb-2">${card.title}</h3>
+                <p class="text-sm text-slate-600 font-semibold leading-relaxed">${card.frontSummary}</p>
+              </div>
+              
+              <div class="bg-slate-50 rounded-2xl p-2 border border-slate-100">
+                ${card.svgDiagram}
+              </div>
+
+              <div class="text-center text-xs font-extrabold text-indigo-600 flex items-center justify-center gap-1">
+                <span>🔄 اضغط لقلب البطاقة والتفاصيل</span>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br ${card.color} text-white rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-white/25 pb-2 mb-3">
+                  <span class="font-black text-base">${card.backTitle}</span>
+                  <span class="text-2xl">${card.icon}</span>
+                </div>
+                <ul class="space-y-2.5 text-sm font-bold leading-relaxed">
+                  ${card.backPoints.map(pt => `<li class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl">${pt}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="text-center text-xs font-extrabold bg-black/20 py-1.5 rounded-xl">
+                ↩ اضغط للعودة للواجهة
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipLessonCard(wrapper) {
+      playClickSound();
+      const inner = wrapper.querySelector('.card-inner');
+      inner.classList.toggle('rotate-y-180');
+    }
+
+    // ==========================================
+    // 6. MAIN NAVIGATION TABS
+    // ==========================================
+    function switchMainTab(tab) {
+      playClickSound();
+      document.getElementById('section-cards').classList.toggle('hidden', tab !== 'cards');
+      document.getElementById('section-games').classList.toggle('hidden', tab !== 'games');
+
+      const btnCards = document.getElementById('tab-cards');
+      const btnGames = document.getElementById('tab-games');
+
+      if (tab === 'cards') {
+        btnCards.className = 'main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-indigo-600 text-white shadow-md transition whitespace-nowrap';
+        btnGames.className = 'main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-indigo-50 border-2 border-indigo-100 transition whitespace-nowrap';
+      } else {
+        btnGames.className = 'main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-purple-600 text-white shadow-md transition whitespace-nowrap';
+        btnCards.className = 'main-tab-btn px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2 bg-white text-slate-700 hover:bg-indigo-50 border-2 border-indigo-100 transition whitespace-nowrap';
+        loadGame(currentGameIndex);
+      }
+    }
+
+    // ==========================================
+    // 7. SIX INTERACTIVE GAMES ENGINE
+    // ==========================================
+    const gamesMeta = [
+      { id: 1, title: 'مختبر الهيكليات', icon: '🔌', color: 'from-blue-500 to-indigo-600' },
+      { id: 2, title: 'فرز المزايا والعيوب', icon: '⚖️', color: 'from-emerald-500 to-teal-600' },
+      { id: 3, title: 'مصنع حزم البيانات', icon: '📦', color: 'from-amber-500 to-orange-600' },
+      { id: 4, title: 'العميل أم النظير؟', icon: '🖥️', color: 'from-pink-500 to-rose-600' },
+      { id: 5, title: 'تحدي الذاكرة', icon: '🧠', color: 'from-purple-500 to-violet-600' },
+      { id: 6, title: 'سباق الأبطال السريع', icon: '🚀', color: 'from-cyan-500 to-blue-600' }
+    ];
+
+    let currentGameIndex = 1;
+
+    function renderGameSelectorButtons() {
+      const container = document.getElementById('game-selector-buttons');
+      container.innerHTML = gamesMeta.map(g => {
+        const isActive = g.id === currentGameIndex;
+        const isDone = completedGames.has(g.id);
+        return `
+          <button onclick="loadGame(${g.id})" class="p-3 rounded-2xl border-2 text-right transition flex flex-col justify-between relative ${
+            isActive 
+              ? `bg-gradient-to-br ${g.color} text-white border-transparent shadow-lg scale-[1.02]` 
+              : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200'
+          }">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-2xl">${g.icon}</span>
+              ${isDone ? '<span class="bg-emerald-400 text-emerald-950 text-[10px] font-black px-1.5 py-0.5 rounded-full">✓ مكتملة</span>' : `<span class="text-xs font-black opacity-75">#${g.id}</span>`}
+            </div>
+            <div class="font-extrabold text-xs sm:text-sm leading-tight">${g.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadGame(gameId) {
+      playClickSound();
+      currentGameIndex = gameId;
+      renderGameSelectorButtons();
+      const arena = document.getElementById('game-arena');
+
+      switch (gameId) {
+        case 1: initGame1_TopologyLab(arena); break;
+        case 2: initGame2_ProsConsSorter(arena); break;
+        case 3: initGame3_PacketBuilder(arena); break;
+        case 4: initGame4_ModelsArena(arena); break;
+        case 5: initGame5_MemoryMatch(arena); break;
+        case 6: initGame6_SpeedQuiz(arena); break;
+      }
+    }
+
+    // ------------------------------------------
+    // GAME 1: مختبر الهيكليات التفاعلي (Interactive Topology Lab)
+    // ------------------------------------------
+    function initGame1_TopologyLab(arena) {
+      const scenarios = [
+        {
+          prompt: 'يريد المعلم ربط 4 حواسيب في المختبر بجهاز مركزي (المحوّل Switch) بحيث إذا تعطل سلك أحد الأجهزة لا تتأثر بقية الأجهزة.',
+          target: 'star',
+          hint: 'تتصل جميع الأجهزة بنقطة مركزية تدير تدفق البيانات.'
+        },
+        {
+          prompt: 'تريد سارة نقل ملف كبير مباشرة بين حاسوبها المحمول وحاسوب أختها بأعلى سرعة وأمان دون الحاجة لأجهزة إضافية.',
+          target: 'p2p_topo',
+          hint: 'أبسط هيكلية وتربط جهازين فقط بسلك مباشر.'
+        },
+        {
+          prompt: 'شبكة صغيرة تتصل فيها جميع الأجهزة بسلك مركزي واحد مشترك (الناقل)، وإذا انقطع هذا السلك تتوقف الشبكة بالكامل.',
+          target: 'bus',
+          hint: 'تُرسل الإشارة لجميع الأجهزة عبر الناقل ويستقبلها الجهاز المستهدف.'
+        },
+        {
+          prompt: 'في إحدى الشركات، تعطل الجهاز المركزي (المبدل) فتوقفت الشبكة بأكملها عن العمل فجأة! ما نوع هيكلية هذه الشبكة؟',
+          target: 'star',
+          hint: 'هيكلية تعتمد كليًا على سلامة المحوّل المركزي.'
+        }
+      ];
+      let step = 0;
+
+      function renderStep() {
+        if (step >= scenarios.length) {
+          markGameCompleted(1);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🏆</div>
+              <h3 class="text-3xl font-black text-indigo-700">رائع يا مهندس الشبكات!</h3>
+              <p class="text-slate-600 font-bold">لقد أتقنت التمييز بين هيكليات الشبكة الثلاث بنجاح!</p>
+              <button onclick="loadGame(2)" class="btn-3d bg-emerald-500 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 2 ⬅️</button>
+            </div>
+          `;
+          return;
+        }
+
+        const sc = scenarios[step];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-blue-100 text-blue-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 1 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🔌 مختبر هيكليات الشبكة</h3>
+              </div>
+              <div class="bg-indigo-50 text-indigo-700 font-black px-4 py-1.5 rounded-xl text-sm">
+                المهمة ${step + 1} من ${scenarios.length}
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 p-5 rounded-2xl">
+              <p class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">📋 السيناريو: ${sc.prompt}</p>
+              <p class="text-xs sm:text-sm text-indigo-600 font-bold mt-2">💡 تلميح: ${sc.hint}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Option 1: Point-to-Point -->
+              <button onclick="checkGame1('p2p_topo')" class="group bg-white hover:bg-emerald-50 border-4 border-slate-200 hover:border-emerald-400 rounded-3xl p-4 text-center transition shadow-sm">
+                <svg viewBox="0 0 180 80" class="w-full h-24 mx-auto mb-2">
+                  <line x1="45" y1="40" x2="135" y2="40" stroke="#10b981" stroke-width="4" class="animated-wire"/>
+                  <circle cx="40" cy="40" r="18" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+                  <text x="40" y="46" text-anchor="middle" font-size="16">💻</text>
+                  <circle cx="140" cy="40" r="18" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+                  <text x="140" y="46" text-anchor="middle" font-size="16">💻</text>
+                </svg>
+                <div class="font-black text-base text-slate-800">هيكلية نقطة إلى نقطة</div>
+                <div class="text-xs text-slate-500 font-bold">Point-to-Point</div>
+              </button>
+
+              <!-- Option 2: Bus -->
+              <button onclick="checkGame1('bus')" class="group bg-white hover:bg-amber-50 border-4 border-slate-200 hover:border-amber-400 rounded-3xl p-4 text-center transition shadow-sm">
+                <svg viewBox="0 0 180 80" class="w-full h-24 mx-auto mb-2">
+                  <line x1="15" y1="40" x2="165" y2="40" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="40" y1="18" x2="40" y2="40" stroke="#f59e0b" stroke-width="2"/>
+                  <line x1="90" y1="62" x2="90" y2="40" stroke="#f59e0b" stroke-width="2"/>
+                  <line x1="140" y1="18" x2="140" y2="40" stroke="#f59e0b" stroke-width="2"/>
+                  <circle cx="40" cy="15" r="11" fill="#fef3c7" stroke="#f59e0b"/><text x="40" y="19" text-anchor="middle" font-size="10">💻</text>
+                  <circle cx="90" cy="65" r="11" fill="#fef3c7" stroke="#f59e0b"/><text x="90" y="69" text-anchor="middle" font-size="10">🖥️</text>
+                  <circle cx="140" cy="15" r="11" fill="#fef3c7" stroke="#f59e0b"/><text x="140" y="19" text-anchor="middle" font-size="10">💻</text>
+                </svg>
+                <div class="font-black text-base text-slate-800">الهيكلية الخطية</div>
+                <div class="text-xs text-slate-500 font-bold">Bus Topology</div>
+              </button>
+
+              <!-- Option 3: Star -->
+              <button onclick="checkGame1('star')" class="group bg-white hover:bg-purple-50 border-4 border-slate-200 hover:border-purple-400 rounded-3xl p-4 text-center transition shadow-sm">
+                <svg viewBox="0 0 180 80" class="w-full h-24 mx-auto mb-2">
+                  <line x1="90" y1="40" x2="40" y2="16" stroke="#8b5cf6" stroke-width="2"/>
+                  <line x1="90" y1="40" x2="140" y2="16" stroke="#8b5cf6" stroke-width="2"/>
+                  <line x1="90" y1="40" x2="40" y2="64" stroke="#8b5cf6" stroke-width="2"/>
+                  <line x1="90" y1="40" x2="140" y2="64" stroke="#8b5cf6" stroke-width="2"/>
+                  <rect x="74" y="30" width="32" height="20" rx="4" fill="#7c3aed"/>
+                  <text x="90" y="43" text-anchor="middle" fill="white" font-size="8" font-weight="bold">المحوّل</text>
+                  <circle cx="40" cy="16" r="10" fill="#ede9fe" stroke="#8b5cf6"/><text x="40" y="20" text-anchor="middle" font-size="10">💻</text>
+                  <circle cx="140" cy="16" r="10" fill="#ede9fe" stroke="#8b5cf6"/><text x="140" y="20" text-anchor="middle" font-size="10">💻</text>
+                  <circle cx="40" cy="64" r="10" fill="#ede9fe" stroke="#8b5cf6"/><text x="40" y="68" text-anchor="middle" font-size="10">🖨️</text>
+                  <circle cx="140" cy="64" r="10" fill="#ede9fe" stroke="#8b5cf6"/><text x="140" y="68" text-anchor="middle" font-size="10">🖥️</text>
+                </svg>
+                <div class="font-black text-base text-slate-800">الهيكلية النجمية</div>
+                <div class="text-xs text-slate-500 font-bold">Star Topology</div>
+              </button>
+            </div>
+            <div id="g1-feedback" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>
+        `;
+      }
+
+      window.checkGame1 = function(choice) {
+        const fb = document.getElementById('g1-feedback');
+        if (choice === scenarios[step].target) {
+          playSuccessSound();
+          addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">🌟 إجابة ممتازة! +15 نقطة</span>';
+          step++;
+          setTimeout(renderStep, 850);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ ليست هذه الهيكلية، اقرأ التلميح وحاول مجددًا!</span>';
+        }
+      };
+
+      renderStep();
+    }
+
+    // ------------------------------------------
+    // GAME 2: فرز المزايا والعيوب (Pros & Cons Sorter)
+    // ------------------------------------------
+    function initGame2_ProsConsSorter(arena) {
+      const items = [
+        { text: 'أكثر أمانًا عند نقل البيانات لأنه يتم توصيل جهازين فقط', cat: 'p2p' },
+        { text: 'تتوقف الشبكة بأكملها عن العمل في حال تعطل السلك الناقل', cat: 'bus' },
+        { text: 'تتوقف الشبكة بأكملها في حال تعطل الجهاز المركزي (المبدل)', cat: 'star' },
+        { text: 'لا تربط سوى جهازين في وقت واحد', cat: 'p2p' },
+        { text: 'ينخفض أداء الشبكة إذا أُرسلت البيانات من عدة أجهزة في الوقت نفسه', cat: 'bus' },
+        { text: 'يمكن إضافة أو إزالة الأجهزة دون التأثير في الشبكة وتحتاج أسلاكًا أكثر', cat: 'star' }
+      ];
+      let idx = 0;
+
+      function renderCard() {
+        if (idx >= items.length) {
+          markGameCompleted(2);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">⚖️</div>
+              <h3 class="text-3xl font-black text-emerald-700">مُصنِّف خبير!</h3>
+              <p class="text-slate-600 font-bold">نجحت في تصنيف جميع مزايا وعيوب هيكليات الشبكة بدقة!</p>
+              <button onclick="loadGame(3)" class="btn-3d bg-amber-500 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 3 ⬅️</button>
+            </div>
+          `;
+          return;
+        }
+
+        const current = items[idx];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-emerald-100 text-emerald-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 2 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">⚖️ فرز المزايا والعيوب</h3>
+              </div>
+              <span class="bg-emerald-50 text-emerald-700 font-black px-4 py-1.5 rounded-xl text-sm">البطاقة ${idx + 1} / ${items.length}</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 sm:p-8 rounded-3xl text-center shadow-lg max-w-2xl mx-auto">
+              <div class="text-xs font-bold opacity-80 mb-2">إلى أي هيكلية تنتمي هذه الميزة أو العيب؟</div>
+              <div class="text-lg sm:text-2xl font-black leading-relaxed">"${current.text}"</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+              <button onclick="sortItem('p2p')" class="btn-3d bg-teal-100 hover:bg-teal-200 border-2 border-teal-400 text-teal-900 font-black py-4 px-4 rounded-2xl text-base">
+                🔗 نقطة إلى نقطة
+              </button>
+              <button onclick="sortItem('bus')" class="btn-3d bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-900 font-black py-4 px-4 rounded-2xl text-base">
+                🚌 الهيكلية الخطية
+              </button>
+              <button onclick="sortItem('star')" class="btn-3d bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-purple-900 font-black py-4 px-4 rounded-2xl text-base">
+                ⭐ الهيكلية النجمية
+              </button>
+            </div>
+            <div id="g2-feedback" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>
+        `;
+      }
+
+      window.sortItem = function(cat) {
+        const fb = document.getElementById('g2-feedback');
+        if (cat === items[idx].cat) {
+          playSuccessSound();
+          addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">✅ تصنيف صحيح! +15 نقطة</span>';
+          idx++;
+          setTimeout(renderCard, 750);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ ليست هذه الهيكلية، فكّر في مكوناتها وحاول مجددًا!</span>';
+        }
+      };
+
+      renderCard();
+    }
+
+    // ------------------------------------------
+    // GAME 3: مصنع حزم البيانات (Data Packet Assembler)
+    // ------------------------------------------
+    function initGame3_PacketBuilder(arena) {
+      const partsPool = [
+        { id: 'header', label: 'عنوان المرسل والمستلم + نوع البروتوكول + رقم الحزمة', targetSlot: 'header' },
+        { id: 'payload', label: 'البيانات الفعلية المراد نقلها (جزء من صورة أو نص)', targetSlot: 'payload' },
+        { id: 'trailer', label: 'إشارات رقمية تخبر المستلم بالوصول لنهاية الحزمة', targetSlot: 'trailer' }
+      ];
+      // Shuffle pool
+      const shuffled = [...partsPool].sort(() => Math.random() - 0.5);
+      let selectedPartId = null;
+      const filled = { header: false, payload: false, trailer: false };
+
+      function render() {
+        const allDone = filled.header && filled.payload && filled.trailer;
+        if (allDone) {
+          markGameCompleted(3);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">📦🚀</div>
+              <h3 class="text-3xl font-black text-amber-600">حزمة البيانات جاهزة للإرسال!</h3>
+              <p class="text-slate-600 font-bold">لقد ركّبت الرأس (Header) والحمولة (Payload) والذيل (Trailer) بنجاح!</p>
+              <button onclick="loadGame(4)" class="btn-3d bg-pink-500 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 4 ⬅️</button>
+            </div>
+          `;
+          return;
+        }
+
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-amber-100 text-amber-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 3 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">📦 مصنع حزم البيانات (Data Packet)</h3>
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-slate-500">اختر المحتوى ثم اضغط على القسم المناسب في الحزمة</span>
+            </div>
+
+            <!-- Packet Visual Slots -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-100 p-4 rounded-3xl border-2 border-dashed border-slate-300">
+              
+              <!-- Header Slot -->
+              <div onclick="placeInSlot('header')" class="cursor-pointer rounded-2xl p-4 border-4 transition min-h-[140px] flex flex-col justify-between ${
+                filled.header ? 'bg-amber-500 text-white border-amber-600' : 'bg-white hover:bg-amber-50 border-amber-300'
+              }">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-lg">1. الرأس (Header)</span>
+                  <span>🏷️</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold mt-2">
+                  ${filled.header ? '✅ عنوان المرسل والمستلم + البروتوكول + رقم الحزمة' : 'اضغط هنا لوضع محتوى الرأس'}
+                </p>
+              </div>
+
+              <!-- Payload Slot -->
+              <div onclick="placeInSlot('payload')" class="cursor-pointer rounded-2xl p-4 border-4 transition min-h-[140px] flex flex-col justify-between ${
+                filled.payload ? 'bg-blue-600 text-white border-blue-700' : 'bg-white hover:bg-blue-50 border-blue-300'
+              }">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-lg">2. الحمولة (Payload)</span>
+                  <span>📄</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold mt-2">
+                  ${filled.payload ? '✅ البيانات الفعلية المراد نقلها (صورة أو نص)' : 'اضغط هنا لوضع محتوى الحمولة'}
+                </p>
+              </div>
+
+              <!-- Trailer Slot -->
+              <div onclick="placeInSlot('trailer')" class="cursor-pointer rounded-2xl p-4 border-4 transition min-h-[140px] flex flex-col justify-between ${
+                filled.trailer ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white hover:bg-emerald-50 border-emerald-300'
+              }">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-lg">3. الذيل (Trailer)</span>
+                  <span>🏁</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold mt-2">
+                  ${filled.trailer ? '✅ إشارات رقمية لنهاية الحزمة' : 'اضغط هنا لوضع محتوى الذيل'}
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Draggable/Selectable Pieces -->
+            <div class="space-y-2">
+              <div class="text-sm font-black text-slate-700">1️⃣ أولاً: اضغط لاختيار بطاقة المحتوى:</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${shuffled.filter(p => !filled[p.targetSlot]).map(p => `
+                  <button onclick="selectPacketPart('${p.id}')" class="p-4 rounded-2xl border-2 text-right font-extrabold text-sm transition ${
+                    selectedPartId === p.id 
+                      ? 'bg-indigo-600 text-white border-indigo-700 scale-[1.02] shadow-md' 
+                      : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border-indigo-200'
+                  }">
+                    🧩 ${p.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div id="g3-feedback" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>
+        `;
+      }
+
+      window.selectPacketPart = function(id) {
+        playClickSound();
+        selectedPartId = id;
+        render();
+        document.getElementById('g3-feedback').innerHTML = '<span class="text-indigo-600">2️⃣ الآن اضغط على المربع المناسب في الحزمة بالأعلى!</span>';
+      };
+
+      window.placeInSlot = function(slot) {
+        const fb = document.getElementById('g3-feedback');
+        if (!selectedPartId) {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-amber-600">⚠️ اختر بطاقة محتوى من الأسفل أولاً!</span>';
+          return;
+        }
+        if (selectedPartId === slot) {
+          playSuccessSound();
+          addScore(20);
+          filled[slot] = true;
+          selectedPartId = null;
+          render();
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ هذا المحتوى لا يناسب هذا الجزء من الحزمة!</span>';
+        }
+      };
+
+      render();
+    }
+
+    // ------------------------------------------
+    // GAME 4: تحدي نماذج الشبكات (Client-Server vs P2P)
+    // ------------------------------------------
+    function initGame4_ModelsArena(arena) {
+      const questions = [
+        { q: 'مشاركة الطلبة للملفات مباشرةً بين أجهزتهم في الصف دون وجود جهاز رئيس يتحكم.', ans: 'p2p' },
+        { q: 'تصفح مواقع الإنترنت وإرسال البريد الإلكتروني حيث يرسل المتصفح طلبًا ويستجيب له المزوّد.', ans: 'cs' },
+        { q: 'نموذج تتساوى فيه جميع أجهزة الحاسوب في الأداء، ويمكن لكل جهاز الإرسال والاستقبال.', ans: 'p2p' },
+        { q: 'نموذج يشبه المتجر الذي يوجد فيه مساعدون يلبون طلبات العملاء.', ans: 'cs' },
+        { q: 'نموذج بسيط وسهل الإعداد لكنه قد لا يكون آمنًا أو منظمًا بشكل كافٍ للشبكات الكبيرة.', ans: 'p2p' }
+      ];
+      let qIdx = 0;
+
+      function renderQ() {
+        if (qIdx >= questions.length) {
+          markGameCompleted(4);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🏅</div>
+              <h3 class="text-3xl font-black text-pink-600">بطل نماذج الشبكات!</h3>
+              <p class="text-slate-600 font-bold">أنت تفرّق بمهارة فائقة بين نموذج النظير للنظير ونموذج العميل والمزود!</p>
+              <button onclick="loadGame(5)" class="btn-3d bg-purple-600 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة 5 ⬅️</button>
+            </div>
+          `;
+          return;
+        }
+
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 4 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🖥️ تحدي نماذج الشبكات</h3>
+              </div>
+              <span class="bg-pink-50 text-pink-700 font-black px-4 py-1.5 rounded-xl text-sm">السؤال ${qIdx + 1} / ${questions.length}</span>
+            </div>
+
+            <div class="bg-gradient-to-r from-pink-500 to-rose-600 text-white p-6 sm:p-8 rounded-3xl text-center shadow-lg max-w-2xl mx-auto">
+              <p class="text-lg sm:text-2xl font-black leading-relaxed">${questions[qIdx].q}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+              <button onclick="answerModel('p2p')" class="btn-3d bg-cyan-500 hover:bg-cyan-600 text-white p-6 rounded-3xl text-center space-y-2">
+                <div class="text-4xl">🤝</div>
+                <div class="text-xl font-black">نموذج النظير للنظير</div>
+                <div class="text-xs font-bold opacity-90">Peer-to-Peer (P2P)</div>
+              </button>
+
+              <button onclick="answerModel('cs')" class="btn-3d bg-indigo-600 hover:bg-indigo-700 text-white p-6 rounded-3xl text-center space-y-2">
+                <div class="text-4xl">🏢</div>
+                <div class="text-xl font-black">نموذج العميل والمزوّد</div>
+                <div class="text-xs font-bold opacity-90">Client-Server</div>
+              </button>
+            </div>
+            <div id="g4-feedback" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>
+        `;
+      }
+
+      window.answerModel = function(ans) {
+        const fb = document.getElementById('g4-feedback');
+        if (ans === questions[qIdx].ans) {
+          playSuccessSound();
+          addScore(15);
+          fb.innerHTML = '<span class="text-emerald-600">🎉 رائع! إجابة صحيحة +15 نقطة</span>';
+          qIdx++;
+          setTimeout(renderQ, 750);
+        } else {
+          playErrorSound();
+          fb.innerHTML = '<span class="text-rose-600">❌ حاول مرة أخرى! تذكر من يطلب الخدمة ومن يقدمها.</span>';
+        }
+      };
+
+      renderQ();
+    }
+
+    // ------------------------------------------
+    // GAME 5: بطاقات الذاكرة الذكية (Memory Match)
+    // ------------------------------------------
+    function initGame5_MemoryMatch(arena) {
+      const pairs = [
+        { pairId: 1, text: 'بروتوكولات الاتصال' },
+        { pairId: 1, text: 'قواعد وأنظمة لتنسيق وتبادل الرسائل' },
+        { pairId: 2, text: 'الناقل (Bus)' },
+        { pairId: 2, text: 'سلك مركزي مشترك في الهيكلية الخطية' },
+        { pairId: 3, text: 'المبدل / المحوّل' },
+        { pairId: 3, text: 'جهاز مركزي يدير البيانات في النجمية' },
+        { pairId: 4, text: 'الرأس (Header)' },
+        { pairId: 4, text: 'يحمل عنوان المرسل والمستلم ورقم الحزمة' },
+        { pairId: 5, text: 'الحمولة (Payload)' },
+        { pairId: 5, text: 'المساحة التي تحتوي البيانات المراد نقلها' },
+        { pairId: 6, text: 'إشعار الاستلام' },
+        { pairId: 6, text: 'رسالة تؤكد وصول الحزمة بنجاح' }
+      ];
+
+      const cards = pairs.map((item, idx) => ({ ...item, uid: idx })).sort(() => Math.random() - 0.5);
+      let flipped = [];
+      let matchedPairs = new Set();
+      let lockBoard = false;
+
+      function renderGrid() {
+        if (matchedPairs.size === 6) {
+          markGameCompleted(5);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🧠✨</div>
+              <h3 class="text-3xl font-black text-purple-700">ذاكرة فولاذية!</h3>
+              <p class="text-slate-600 font-bold">لقد طابقت جميع المصطلحات التقنية بتعريفاتها بنجاح!</p>
+              <button onclick="loadGame(6)" class="btn-3d bg-cyan-600 text-white font-black px-6 py-3 rounded-2xl text-lg">الانتقال للعبة الأخيرة ⬅️</button>
+            </div>
+          `;
+          return;
+        }
+
+        arena.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-purple-100 text-purple-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 5 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🧠 تحدي الذاكرة: طابق المصطلح بمفهومه</h3>
+              </div>
+              <span class="bg-purple-50 text-purple-700 font-black px-4 py-1.5 rounded-xl text-sm">الأزواج: ${matchedPairs.size} / 6</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              ${cards.map(c => {
+                const isMatched = matchedPairs.has(c.pairId);
+                const isOpen = flipped.includes(c.uid) || isMatched;
+                return `
+                  <button onclick="flipMemoryCard(${c.uid})" class="h-28 sm:h-32 rounded-2xl p-3 font-extrabold text-xs sm:text-sm flex items-center justify-center text-center transition transform ${
+                    isMatched 
+                      ? 'bg-emerald-500 text-white border-4 border-emerald-600 scale-95' 
+                      : isOpen 
+                        ? 'bg-white text-purple-900 border-4 border-purple-500 shadow-md' 
+                        : 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white hover:scale-[1.03] shadow'
+                  }">
+                    ${isOpen ? c.text : '<span class="text-3xl">❓</span>'}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      window.flipMemoryCard = function(uid) {
+        if (lockBoard || flipped.includes(uid)) return;
+        const card = cards.find(c => c.uid === uid);
+        if (matchedPairs.has(card.pairId)) return;
+
+        playClickSound();
+        flipped.push(uid);
+        renderGrid();
+
+        if (flipped.length === 2) {
+          lockBoard = true;
+          const c1 = cards.find(c => c.uid === flipped[0]);
+          const c2 = cards.find(c => c.uid === flipped[1]);
+
+          if (c1.pairId === c2.pairId) {
+            playSuccessSound();
+            addScore(15);
+            matchedPairs.add(c1.pairId);
+            flipped = [];
+            lockBoard = false;
+            setTimeout(renderGrid, 400);
+          } else {
+            playErrorSound();
+            setTimeout(() => {
+              flipped = [];
+              lockBoard = false;
+              renderGrid();
+            }, 950);
+          }
+        }
+      };
+
+      renderGrid();
+    }
+
+    // ------------------------------------------
+    // GAME 6: سباق الأبطال السريع (Fast Quiz Showdown)
+    // ------------------------------------------
+    function initGame6_SpeedQuiz(arena) {
+      const quizBank = [
+        {
+          q: 'ما الخطوة الأولى التي تقوم بها أجهزة الحاسوب عند إرسال ملف عبر الإنترنت؟',
+          options: ['إرسال إشعار الاستلام', 'تقسيم البيانات إلى حزم صغيرة', 'حذف عنوان المرسل', 'إيقاف البروتوكول'],
+          correct: 1
+        },
+        {
+          q: 'ماذا يحدث إذا فُقدت إحدى حزم البيانات أثناء انتقالها عبر الشبكة؟',
+          options: ['تتوقف الشبكة نهائيًا', 'يُعاد إرسال الحزمة المفقودة', 'تُحذف بقية الحزم', 'يتحول النموذج إلى خطي'],
+          correct: 1
+        },
+        {
+          q: 'أي جزء من حزمة البيانات يخبر جهاز المستلم بأنه قد وصل إلى نهاية الحزمة؟',
+          options: ['الرأس (Header)', 'الحمولة (Payload)', 'الذيل (Trailer)', 'المبدل (Switch)'],
+          correct: 2
+        },
+        {
+          q: 'في الهيكلية الخطية، من يستقبل الإشارة المرسلة عبر السلك الناقل ويعالجها؟',
+          options: ['جميع الأجهزة في وقت واحد', 'الجهاز المستهدف فقط', 'الجهاز الأقرب للسلك', 'لا أحد'],
+          correct: 1
+        },
+        {
+          q: 'تُشبه بروتوكولات الاتصال في شبكات الحاسوب بـ:',
+          options: ['قواعد المرور التي تنظم حركة السيارات', 'حجم شاشة الحاسوب', 'لون أسلاك الشبكة', 'عدد الطابعات'],
+          correct: 0
+        }
+      ];
+
+      let index = 0;
+      let streak = 0;
+
+      function renderQuiz() {
+        if (index >= quizBank.length) {
+          markGameCompleted(6);
+          launchConfetti();
+          arena.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="text-6xl">🚀👑</div>
+              <h3 class="text-3xl font-black text-cyan-700">تهانينا! لقد أتممت السباق الفضائي!</h3>
+              <p class="text-slate-600 font-bold">مجموع نقاطك الكلي الآن: <span class="text-emerald-600 text-2xl font-black">${globalScore}</span> نقطة!</p>
+              <button onclick="loadGame(1)" class="btn-3d bg-indigo-600 text-white font-black px-6 py-3 rounded-2xl text-lg">إعادة اللعب من البداية 🔄</button>
+            </div>
+          `;
+          return;
+        }
+
+        const item = quizBank[index];
+        arena.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">
+              <div>
+                <span class="bg-cyan-100 text-cyan-700 text-xs font-extrabold px-3 py-1 rounded-full">اللعبة 6 من 6</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-1">🚀 سباق الأبطال السريع</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-orange-100 text-orange-700 font-black px-3 py-1 rounded-xl text-sm">🔥 تتابع: ${streak}</span>
+                <span class="bg-cyan-50 text-cyan-700 font-black px-3 py-1 rounded-xl text-sm">${index + 1} / ${quizBank.length}</span>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-cyan-600 to-blue-700 text-white p-6 rounded-3xl shadow-lg">
+              <h4 class="text-lg sm:text-2xl font-black leading-relaxed">${item.q}</h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${item.options.map((opt, i) => `
+                <button onclick="submitQuizAnswer(${i})" class="btn-3d bg-white hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-400 p-4 rounded-2xl text-right font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-cyan-100 text-cyan-800 font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="g6-feedback" class="text-center font-extrabold text-base min-h-[28px]"></div>
+          </div>
+        `;
+      }
+
+      window.submitQuizAnswer = function(choiceIdx) {
+        const fb = document.getElementById('g6-feedback');
+        if (choiceIdx === quizBank[index].correct) {
+          playSuccessSound();
+          streak++;
+          const bonus = 15 + (streak * 5);
+          addScore(bonus);
+          fb.innerHTML = `<span class="text-emerald-600">🚀 إجابة صاروخية! +${bonus} نقطة</span>`;
+          index++;
+          setTimeout(renderQuiz, 750);
+        } else {
+          playErrorSound();
+          streak = 0;
+          fb.innerHTML = '<span class="text-rose-600">❌ إجابة غير صحيحة، حاول مجددًا!</span>';
+        }
+      };
+
+      renderQuiz();
+    }
+
+    // ==========================================
+    // 8. INITIALIZATION ON WINDOW LOAD
+    // ==========================================
+    window.onload = function() {
+      renderLessonCards();
+      renderGameSelectorButtons();
+      initWheel();
+      updateTimerDisplay();
+    };
+  </script>
+</body>
+</html>
