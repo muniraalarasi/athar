@@ -28,7 +28,7 @@
 <script>
 /* طبقة الربط مع Firebase: توفّر للمنصة الواجهة نفسها (db / user / downloads) */
 (function(){
-  var CFG={"apiKey": "AIzaSyA6zX_eOM1TuCjo_ulZXuBgzey02g8iWsI", "authDomain": "athar-platform-141dd.firebaseapp.com", "projectId": "athar-platform-141dd", "storageBucket": "athar-platform-141dd.firebasestorage.app", "messagingSenderId": "586459079779", "appId": "1:586459079779:web:f14786ad53b95042b38456"}, OWNERS=["muniraalharasi567@gmail.com", "maksyslb@gmail.com", "ainajlahamdan@gmail.com"];
+  var CFG={"apiKey": "AIzaSyA6zX_eOM1TuCjo_ulZXuBgzey02g8iWsI", "authDomain": "athar-platform-141dd.firebaseapp.com", "projectId": "athar-platform-141dd", "storageBucket": "athar-platform-141dd.firebasestorage.app", "messagingSenderId": "586459079779", "appId": "1:586459079779:web:f14786ad53b95042b38456"};
   var ok=typeof firebase!=="undefined";
   if(ok){try{firebase.initializeApp(CFG);}catch(e){ok=false;}}
   var auth=ok?firebase.auth():null, fs=ok?firebase.firestore():null;
@@ -36,10 +36,15 @@
   var provider=ok?new firebase.auth.GoogleAuthProvider():null;
   if(provider)provider.setCustomParameters({prompt:"select_account"});
   window.__fbOK=ok;
+  var INAPP=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|; wv\)|GSA\//i.test(navigator.userAgent||"");
+  window.__inApp=INAPP;
   window.__signIn=function(){
     if(!ok){alert("تعذر الاتصال بخدمة تسجيل الدخول. تحقق/ي من الاتصال بالإنترنت.");return;}
+    if(INAPP){alert("تسجيل الدخول بحساب Google لا يعمل داخل متصفح التطبيقات (إنستغرام/فيسبوك وغيرها).\n\nافتح/ي رابط المنصة في متصفح Chrome أو Safari:\nاضغط/ي ⋮ أو ••• في الأعلى ثم «فتح في المتصفح»، ثم سجّل/ي الدخول.");return;}
     auth.signInWithPopup(provider).then(function(){location.reload();}).catch(function(e){
-      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"||e.code==="auth/cancelled-popup-request")){auth.signInWithRedirect(provider);return;}
+      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/cancelled-popup-request")){alert("المتصفح منع نافذة تسجيل الدخول. اسمح/ي بالنوافذ المنبثقة لهذا الموقع ثم اضغط/ي زر الدخول مرة أخرى، أو افتح/ي المنصة في Chrome أو Safari.");return;}
+      if(e&&(e.code==="auth/operation-not-supported-in-this-environment"||e.code==="auth/web-storage-unsupported")){alert("هذا المتصفح لا يدعم تسجيل الدخول. افتح/ي رابط المنصة في Chrome أو Safari.");return;}
+      if(e&&e.code==="auth/unauthorized-domain"){alert("نطاق المنصة غير مُصرَّح به في Firebase. أبلغ/ي إدارة المنصة.");return;}
       if(e&&e.code==="auth/popup-closed-by-user")return;
       alert("تعذر تسجيل الدخول: "+(e&&e.message||""));
     });
@@ -63,7 +68,8 @@
   var DB=ok?{doc:docRef,collection:colRef}:null;
   var USER={
     id:function(){return Promise.resolve(auth&&auth.currentUser?auth.currentUser.uid:null);},
-    isOwner:function(){var u=auth&&auth.currentUser;return Promise.resolve(!!(u&&u.emailVerified&&u.email&&OWNERS.indexOf(u.email.toLowerCase())>=0));},
+    /* صاحبات المنصة تحددهن قواعد قاعدة البيانات: من يستطيع قراءة ownercheck/me فهو مالك */
+    isOwner:function(){var u=auth&&auth.currentUser;if(!u)return Promise.resolve(false);return fs.doc("ownercheck/me").get().then(function(){return true;}).catch(function(){return false;});},
     email:function(){var u=auth&&auth.currentUser;return u?u.email:null;},
     displayName:function(){var u=auth&&auth.currentUser;return u?u.displayName:null;}
   };
@@ -1287,7 +1293,7 @@ body.no-en .en{display:none!important}
       <iframe class="stage-frame" id="toolStage" title="معاينة الأداة"></iframe>
     </div>
     <div class="sec">
-      <div class="sec-h"><div><h2>ورش وأدلة للمعلم والمعلمة</h2><p>ورش تدريبية وأدلة مرئية من إعداد الزملاء والزميلات، مجمّعة في مكان واحد</p></div><button class="btn s owner-only" type="button" data-act="new-show">+ إضافة</button></div>
+      <div class="sec-h"><div><h2>ورش وأدلة للمعلم والمعلمة</h2><p>ورش تدريبية وأدلة مرئية من إعداد الزملاء والزميلات، مجمّعة في مكان واحد</p></div><button class="btn s pri" type="button" data-act="new-show">+ أضف/أضيفي ورشة أو دليلًا</button></div>
       <div class="inits" id="workshopsGrid"></div>
     </div>
     <div class="sec">
@@ -2039,7 +2045,7 @@ function renderInspire(){const G=$("#inGrades"),L=$("#inList");if(!G||!L)return;
       el("h3",{text:s(x.title)}),el("div",{class:"by",text:teacher?(profName(x.uid)+(profSchool(x.uid)?" · "+profSchool(x.uid):"")):s(x.by)}),x.desc?el("p",{class:"sm",text:s(x.desc)}):null,
       el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},file?(game?"فتح اللعبة 🎮":"فتح الكتاب 📖"):"زيارة ↗"):null,file&&typeof downloads!=="undefined"&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,
         teacher&&(x.uid===myId||isOwner)?el("button",{class:"btn s",type:"button",onclick:()=>openInitT(x)},"تعديل"):null,teacher&&(x.uid===myId||isOwner)?delBtn(()=>delPractice(x)):null,
-        !teacher&&isOwner?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null));};
+        !teacher&&(isOwner||x.uid&&x.uid===myId)?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null));};
   const gl=st.inG?[st.inG]:[1,2,3,4,5,6,7,8,9,10,11,12];let any=false;
   gl.forEach(g=>{const a=sc.filter(x=>gradesOf(x).includes(g)),b=ins.filter(x=>gradesOf(x).includes(g));if(!st.inG&&!a.length&&!b.length)return;any=true;
     const box=el("div",{class:"card in-box",style:"--band:"+band(g).c},el("div",{class:"in-h"},el("span",{class:"n num",text:String(g)}),el("h3",{text:"الصف "+GN[g]}),el("button",{class:"btn s",type:"button",onclick:()=>openInitT(null,g)},"+ أضف/أضيفي مبادرتك")));
@@ -2754,7 +2760,7 @@ $("#msgFiles").addEventListener("change",async e=>{const files=[...e.target.file
 $("#sendMsg").addEventListener("click",async()=>{const meta=roomMeta(st.room);const extra={lesson:meta.lesson,grade:meta.g};if(msgAtts.length)extra.atts=msgAtts.slice();const ok=await postMsg(st.room,$("#msgText").value||(msgAtts.length?"📎 مرفق":""),st.kind,extra);if(ok){$("#msgText").value="";msgAtts=[];renderMsgUpl();}});
 
 async function ensureProfile(then){
-  if(!db||!myId){toast("سجّل/ي الدخول بحساب Google للمشاركة.");setTimeout(()=>window.__signIn&&__signIn(),600);return false;}
+  if(!db||!myId){toast("سجّل/ي الدخول بحساب Google للمشاركة.");if(typeof showGate==="function")showGate(true);return false;}
   if(readOnly){toast("حسابك بصلاحية مشاهدة فقط. اطلب/ي من المشرفة دعوتك بصلاحية تتيح الإضافة.");return false;}
   if(profiles[myId]&&profiles[myId].name)return true;
   pendingAfterProfile=then||null;openProfile();return false;
@@ -2951,7 +2957,7 @@ function showCard(x){
   const kt=x.kind==="workshop"?"ورشة ودليل":x.kind==="tool"?"أداة صفية":"إبداع من الميدان";
   return el("div",{class:"card init show"},el("div",{class:"cover"},el("b",{text:s(x.title)}),host?el("span",{text:host}):null),
     el("div",{class:"bd"},el("div",{class:"tagrow"},el("span",{class:"tag g",text:kt}),gl?el("span",{class:"tag v",text:gl}):null),el("div",{class:"by",text:s(x.by)}),el("p",{class:"sm",style:"white-space:pre-wrap",text:s(x.desc)}),anonNote(x.by)),
-    el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer",text:file?(game?"فتح اللعبة 🎮":"فتح الكتاب"):x.kind==="workshop"?"فتح الورشة":x.kind==="tool"?"فتح الأداة":"فتح المنصة"}):null,file&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,isOwner?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null,isOwner?delBtn(()=>delShow(x)):null));
+    el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer",text:file?(game?"فتح اللعبة 🎮":"فتح الكتاب"):x.kind==="workshop"?"فتح الورشة":x.kind==="tool"?"فتح الأداة":"فتح المنصة"}):null,file&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,(isOwner||x.uid&&x.uid===myId)?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null,(isOwner||x.uid&&x.uid===myId)?delBtn(()=>delShow(x)):null));
 }
 function renderShowcase(){
   const H=$("#homeShow");H.replaceChildren();const gr=showcase.filter(x=>!x.kind);if(!gr.length)H.append(emptyBox(loaded.showcase?"لا توجد موارد بعد":"جارٍ التحميل…",""));gr.forEach(x=>H.append(showCard(x)));
@@ -2962,7 +2968,7 @@ let editingShow=null;
 function openShow(x){editingShow=x||null;$("#shTitle").textContent=x?"تعديل منصة أو مورد":"منصة أو مورد مميز";const v=x||{};$("#sh_title").value=s(v.title);$("#sh_by").value=s(v.by);$("#sh_desc").value=s(v.desc);$("#sh_link").value=s(v.link);$("#sh_order").value=v.order!=null?v.order:10;$("#sh_kind").value=v.kind||"";document.querySelectorAll("#shGrades input").forEach(i=>i.checked=Array.isArray(v.grades)&&v.grades.map(Number).includes(Number(i.value)));$("#shErr").textContent="";$("#dShow").showModal();}
 $("#showForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("#sh_title").value.trim(),link=$("#sh_link").value.trim();if(!title){$("#shErr").textContent="اكتب/ي الاسم.";return;}if(link&&!safeUrl(link)){$("#shErr").textContent="الرابط يبدأ بـ https://";return;}
   const grades=[...document.querySelectorAll("#shGrades input:checked")].map(i=>Number(i.value));
-  const body={kind:$("#sh_kind").value,...(editingShow&&editingShow.file?{file:editingShow.file,dlname:editingShow.dlname||""}:{}),title,by:$("#sh_by").value.trim(),desc:$("#sh_desc").value.trim(),link,grades,order:Number($("#sh_order").value)||10};
+  const body={kind:$("#sh_kind").value,...(editingShow&&editingShow.file?{file:editingShow.file,dlname:editingShow.dlname||""}:{}),title,by:$("#sh_by").value.trim(),desc:$("#sh_desc").value.trim(),link,grades,order:isOwner?(Number($("#sh_order").value)||10):(editingShow&&n(editingShow.order))||50,uid:(editingShow&&editingShow.uid)||myId};
   try{const ref=editingShow?db.doc("showcase/"+editingShow.id):db.collection("showcase").doc();await ref.set(body);$("#dShow").close();toast("حُفظ المورد");}catch(err){$("#shErr").textContent=writeErr(err);}});
 async function delShow(x){try{await db.doc("showcase/"+x.id).delete();toast("حُذف المورد");}catch(err){toast(writeErr(err));}}
 
@@ -2992,7 +2998,7 @@ function buildStatic(){
     {href:"assessment-doc.pdf",t:"وثيقة تقويم تعلم الطلبة",d:"أدوات التقويم المستمر ومواصفاتها الفنية واستمارات الرصد للصفوف 1–12.",c:"#b33a3a",k:"PDF"},
     {href:"#grade-1",t:"الخطط الفصلية للصفوف 1–12",d:"الفصل الدراسي الأول 2026/2027 معروضة في صفحة كل صف، مع مدارس الفترة الواحدة والفترتين.",c:"#1f7a45",k:"خطة",self:true}
   ].forEach(r=>R.append(el("a",{class:"card",href:r.href,target:r.self?null:"_blank",rel:r.self?null:"noopener"},el("span",{class:"ico",style:"background:"+r.c,text:r.k}),el("span",null,el("b",{text:r.t}),el("br"),el("span",{class:"sm muted",text:r.d})))));
-  document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&b.dataset.act==="new-practice")openPForm(null,{});if(b&&b.dataset.act==="new-show")openShow(null);const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close();});
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&b.dataset.act==="new-practice")openPForm(null,{});if(b&&b.dataset.act==="new-show")ensureProfile(()=>openShow(null)).then(ok=>{if(ok)openShow(null);});const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close();});
   document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 }
 
