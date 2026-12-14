@@ -1101,6 +1101,13 @@ a.card.lk{text-decoration:none;color:var(--ink);transition:.2s}a.card.lk:hover{t
 #mainNav a{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3}#mainNav a .en,.bbar a .en{display:block;font-size:9.5px;margin:1px 0 0}html,body{overflow-x:clip}.hm-t b .en{font-size:12px;margin-top:3px}.view h2 .en,.sec-h h2 .en{font-size:.5em;opacity:.6}
 .en{text-align:right}.hm-t .en,.bs-tile .en,.bs-mode .en,#mainNav .en,.bbar .en,.sup-lock .en{text-align:center}
 body.no-en .en{display:none!important}
+.mh-card{padding:20px 22px;margin-bottom:16px;border-top:5px solid #c9962e;display:flex;flex-direction:column;gap:8px}.mh-h{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mh-h h2{margin:2px 0}.mh-h p{margin:0}.mh-h .yt{margin-inline-start:auto;background:#d93025;color:#fff;border-color:#d93025}
+.mh-av{width:64px;height:64px;border-radius:50%;background:#fff6dd;border:2px solid #f0d49a;display:grid;place-items:center;font-size:30px;flex:none}.mh-av.sm{width:46px;height:46px;font-size:22px}
+.mh-t{display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-size:17px;color:var(--teal)}
+#supBul{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.card.mb{display:flex;flex-direction:column;gap:6px;padding:10px;text-decoration:none;color:var(--ink)}.card.mb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--soft)}.card.mb b{font-size:14px;line-height:1.6}
+.sw-g{padding:16px 18px;margin-bottom:12px}.sw-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}.sw-h div{display:flex;flex-direction:column}.sw-h .tag{margin-inline-start:auto}.sw-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.sw-i{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.sw-i h4{margin:2px 0}.sw-i p{margin:0;line-height:1.8;font-size:14px}.sw-i .atts{display:flex;gap:6px;flex-wrap:wrap}.sw-i .atts img,.sw-i .atts .file{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.sup-space{padding:20px 22px;margin-top:16px;border:2px dashed #c9962e;display:flex;flex-direction:column;gap:10px}.ss-h{display:flex;gap:12px;align-items:center}.ss-h h2{margin:0}.ss-h p{margin:2px 0 0}#supLock[hidden],#supIn[hidden]{display:none!important}.wa-req{background:#25d366;color:#fff;border-color:#25d366;align-self:flex-start}
+.sup-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.sup-rooms .room{text-decoration:none;color:var(--ink)}#supGovF{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1347,26 +1354,40 @@ body.no-en .en{display:none!important}
 
   <!-- SUPERVISOR -->
   <section class="view" id="v-supervisor">
-    <div class="card sup-lock" id="supLock" hidden>
-      <div class="sl-ic">🔐</div><h2>ركن الإشراف <small class="en" lang="en" dir="ltr">Supervision Corner</small></h2>
-      <p class="muted">هذا الركن خاص بالمشرفين والمشرفات. أدخل/ي كلمة المرور التي زوّدتك بها مشرفة المادة.</p>
-      <form id="supForm" class="sl-f" novalidate><input id="supPass" type="password" autocomplete="off" placeholder="كلمة المرور" aria-label="كلمة مرور ركن الإشراف"><button class="btn pri" type="submit">دخول</button></form>
-      <p class="err" id="supErr"></p>
-    </div>
-    <div id="supBody">
-    <div class="card sup-owner owner-only" id="supOwner"><b>🔐 كلمة مرور ركن الإشراف</b><span class="sm muted" id="supState"></span><form id="supSetForm" class="sl-f" novalidate><input id="supNew" type="text" autocomplete="off" placeholder="كلمة مرور جديدة سهلة"><button class="btn s pri" type="submit">حفظ</button><button class="btn s" type="button" id="supOff">إلغاء القفل</button></form><small class="muted">تُحفظ مشفّرة (hash)، ولا تظهر لأحد. أخبري بها المشرفين فقط، وغيّريها متى شئتِ؛ فيُطلب منهم إدخالها من جديد.</small></div>
     <div class="card ghead">
       <div>
         <span class="eyebrow">ركن الإشراف</span>
-        <h2>أ. منيرة الحراصي · مشرفة تقنية المعلومات</h2>
-        <p class="muted" style="max-width:70ch">ومضات إشرافية ونماذج تطبيقية لممارسات تدريسية داخل مختبر الحاسوب، مرتبطة بدروس من خطة الفصل الدراسي الأول. افتح/ي أي نموذج لعرض خطوات التنفيذ والممارسات الصحيحة وغير المناسبة.</p>
+        <h2>مساحة المشرفين والمشرفات</h2>
+        <p class="muted" style="max-width:72ch">تجارب المشرفين ونشراتهم التربوية وأعمالهم بأسمائهم ومحافظاتهم، متاحة للاستفادة العامة. ويدخل المشرفون «مساحة المشرفين» برمز مرور لإضافة أعمالهم والنقاش في غرفهم الخاصة.</p>
       </div>
-      <a class="btn" href="https://youtube.com/@mm_53" target="_blank" rel="noopener noreferrer">قناة معين على يوتيوب</a>
     </div>
-    <div class="sec"><div class="sec-h"><div><h2>مبادرات مشرفات تقنية المعلومات</h2><p>مبادرات وقنوات وورش تدريبية تخدم المعلم والمعلمة في الموقف الصفي</p></div><button class="btn pri owner-only" type="button" id="addInit">+ إضافة مبادرة</button></div><div class="inits" id="inits"></div></div>
-    <div class="sec"><div class="sec-h"><div><h2>نماذج تطبيقية من تجارب المشرفة</h2><p>افتح/ي أي نموذج لعرض خطوات التنفيذ</p></div><button class="btn owner-only" type="button" id="addModel">+ نموذج جديد</button></div><div class="grid" id="models"></div></div>
-    <div class="sec"><div class="sec-h"><div><h2>مساهمات المشرفين والمشرفات</h2><p>مبادرات ونماذج وورش يشاركها المشرفون من مختلف المحافظات</p></div><button class="btn" type="button" id="supAdd">+ شارك/ي مساهمتك</button></div><div class="grid" id="supContrib"></div></div>
-    <div class="sec"><div class="actions" style="margin:0"><a class="btn" href="#bulletins">📰 النشرات التربوية والومضات الإشرافية ←</a></div></div>
+    <div class="card sup-owner owner-only" id="supOwner"><b>🔐 إعدادات مساحة المشرفين</b><span class="sm muted" id="supState"></span>
+      <form id="supSetForm" class="sl-f" novalidate><input id="supNew" type="text" autocomplete="off" placeholder="رمز مرور جديد"><button class="btn s pri" type="submit">حفظ الرمز</button></form>
+      <form id="supWaForm" class="sl-f" novalidate><input id="supWa" type="tel" inputmode="numeric" placeholder="رقم واتساب لطلبات الانضمام، مثل 96899999999"><button class="btn s" type="submit">حفظ الرقم</button></form>
+      <small class="muted">الرمز الحالي الافتراضي هو الذي اخترتِه؛ يُحفظ مشفّرًا ويمكنك تغييره متى شئتِ، فيُطلب من المشرفين إدخاله من جديد.</small></div>
+
+    <div class="card mh-card">
+      <div class="mh-h"><span class="mh-av">⭐</span><div><span class="eyebrow">أعمال المشرفة</span><h2>أ. منيرة الحراصي</h2><p class="muted">مشرفة تقنية المعلومات · محافظة جنوب الباطنة</p></div><a class="btn yt" href="https://youtube.com/@mm_53" target="_blank" rel="noopener noreferrer">▶ قناة مُعين على يوتيوب</a></div>
+      <h3 class="mh-t">📰 النشرات التوجيهية</h3><div class="bul-grid" id="supBul"></div>
+      <h3 class="mh-t">⚡ الومضات الإشرافية</h3><div class="flashes" id="supFlash"></div>
+      <h3 class="mh-t">🧭 نماذج تطبيقية من تجارب المشرفة <button class="btn s owner-only" type="button" id="addModel">+ نموذج جديد</button></h3><div class="grid" id="models"></div>
+      <h3 class="mh-t">🌟 مبادرات <button class="btn s pri owner-only" type="button" id="addInit">+ إضافة مبادرة</button></h3><div class="inits" id="inits"></div>
+    </div>
+
+    <div class="sec"><div class="sec-h"><div><h2>أعمال المشرفين والمشرفات</h2><p>تجارب إشرافية ونشرات تربوية ومبادرات، كلٌّ باسم صاحبه ومحافظته</p></div><select id="supGovF" aria-label="تصفية حسب المحافظة"><option value="">كل المحافظات</option></select></div><div id="supContrib"></div></div>
+
+    <div class="card sup-space" id="supSpace">
+      <div class="ss-h"><span class="sl-ic">🔐</span><div><h2>مساحة المشرفين</h2><p class="muted">لإضافة أعمالك ونشراتك، والنقاش مع الزملاء المشرفين في غرف خاصة.</p></div></div>
+      <div id="supLock">
+        <form id="supForm" class="sl-f" novalidate><input id="supPass" type="password" autocomplete="off" placeholder="رمز المرور" aria-label="رمز مرور مساحة المشرفين"><button class="btn pri" type="submit">دخول</button></form>
+        <p class="err" id="supErr"></p>
+        <p class="sm muted">ليس لديك رمز؟ أرسل/ي طلب انضمام إلى صاحبة المنصة عبر واتساب، وستصلك رمز المرور.</p>
+        <a class="btn wa-req" id="supReq" target="_blank" rel="noopener noreferrer">💬 طلب الانضمام عبر واتساب</a>
+      </div>
+      <div id="supIn" hidden>
+        <div class="actions" style="margin:0"><button class="btn pri" type="button" id="supAdd">+ أضف/أضيفي عملًا أو نشرة</button><button class="btn s ghost" type="button" id="supOut">خروج من المساحة</button></div>
+        <h3 class="mh-t">💬 غرف نقاش المشرفين</h3><div class="sup-rooms" id="supRooms"></div>
+      </div>
     </div>
   </section>
 
@@ -1658,16 +1679,18 @@ body.no-en .en{display:none!important}
 </dialog>
 
 <!-- Initiative form -->
-<dialog id="dSupC" aria-labelledby="scTitle" style="max-width:600px">
-  <div class="dh"><h2 id="scTitle">⭐ شارك/ي مساهمة إشرافية</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+<dialog id="dSupC" aria-labelledby="scTitle" style="max-width:620px">
+  <div class="dh"><h2 id="scTitle">⭐ أضف/أضيفي عملًا إشرافيًا</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
   <div class="db">
     <form id="supCForm" novalidate>
       <div class="f">
-        <label class="full" for="sc_who">الاسم والصفة<input id="sc_who" placeholder="مثال: أ. ... · مشرفة تقنية المعلومات · محافظة ..."></label>
-        <label for="sc_kind">النوع<select id="sc_kind"><option>مبادرة</option><option>نموذج تطبيقي</option><option>ورشة تدريبية</option><option>نشرة أو ومضة</option><option>أداة أو دليل</option></select></label>
+        <label for="sc_who">الاسم كما يظهر<input id="sc_who" placeholder="مثال: أ. سالم ..."></label>
+        <label for="sc_gov">المحافظة<select id="sc_gov"></select></label>
+        <label for="sc_kind">النوع<select id="sc_kind"><option>تجربة إشرافية</option><option>نشرة تربوية</option><option>ومضة إشرافية</option><option>مبادرة</option><option>ورشة تدريبية</option><option>أداة أو دليل</option></select></label>
         <label class="full" for="sc_title">العنوان<input id="sc_title"></label>
-        <label class="full" for="sc_desc">نبذة<textarea id="sc_desc" placeholder="ماذا تقدّم للمعلمين والطلبة؟"></textarea></label>
-        <label class="full" for="sc_link">الرابط (اختياري)<input id="sc_link" type="url" placeholder="https://"></label>
+        <label class="full" for="sc_desc">نبذة<textarea id="sc_desc" placeholder="ماذا تقدّم للمعلمين والطلبة؟ وكيف طُبّقت؟"></textarea></label>
+        <label class="full" for="sc_link">رابط (اختياري)<input id="sc_link" type="url" placeholder="https://"></label>
+        <div class="full"><label class="btn s" style="cursor:pointer">📎 إرفاق صورة أو PDF<input id="sc_files" type="file" accept="image/*,application/pdf,video/mp4" multiple hidden></label><div class="upl" id="scUpl"></div></div>
       </div>
       <div class="rights"><p><b>© حفظ الحقوق:</b> إذا كان العمل من إعداد شخص آخر، اذكر/ي <b>اسم صاحب/ة العمل ومصدره</b> في النبذة.</p><label><input type="checkbox"> ذكرتُ اسم صاحب/ة العمل وحقوقه، أو أن العمل من إعدادي</label></div>
       <p class="err" id="scErr"></p>
@@ -2227,28 +2250,47 @@ document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches(".r
   const x=card&&card.querySelector(".inst-x");if(x)x.addEventListener("click",()=>{card.hidden=true;try{localStorage.setItem("athar-inst-hide","1");}catch(e){}});
   const dl=document.getElementById("mjDl");if(dl&&web)fetch("works/almajeed.zip",{method:"HEAD"}).then(r=>{if(r.ok)dl.hidden=false;}).catch(()=>{});
 })();
-/* ===== قفل ركن الإشراف ===== */
-let SUP={h:"",loaded:false};
-async function supHash(t){t="athar-sup|"+s(t).trim();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))|0;return "x"+(h>>>0).toString(16);}}
+/* ===== ركن الإشراف: مساحة المشرفين ===== */
+const SUP_DEF="7f8f43dd1c2333c14c7d5c372d6c36c598f496a00c1603553ef4224cabd81bb8";
+const GOVS=["مسقط","ظفار","مسندم","البريمي","الداخلية","شمال الباطنة","جنوب الباطنة","جنوب الشرقية","شمال الشرقية","الظاهرة","الوسطى"];
+const SUP_ROOMS=[["sup-general","💬 النقاش العام بين المشرفين"],["sup-bulletins","📰 تبادل النشرات والومضات"],["sup-assess","📝 التقويم ووثيقة التقويم"],["sup-visits","🏫 الزيارات الصفية والتخطيط"]];
+let SUP={h:SUP_DEF,wa:"",loaded:false};let scAtts=[];
+async function supHash(t){t="athar-sup|"+s(t).trim().toUpperCase();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))|0;return "x"+(h>>>0).toString(16);}}
 function supOk(){if(isOwner)return true;if(!SUP.h)return true;try{return localStorage.getItem("athar-sup")===SUP.h;}catch(e){return false;}}
-function renderSupLock(){const L=$("#supLock"),B=$("#supBody");if(!L||!B)return;const ok=supOk();L.hidden=ok;B.hidden=!ok;
-  const stt=$("#supState");if(stt)stt.textContent=SUP.h?"· القفل مفعّل":"· القفل غير مفعّل: الركن مفتوح للجميع";
-  if(ok)renderSupContrib();}
+function renderSupLock(){const ok=supOk();const L=$("#supLock"),I=$("#supIn");if(L)L.hidden=ok;if(I)I.hidden=!ok;
+  const stt=$("#supState");if(stt)stt.textContent=SUP.h===SUP_DEF?"· الرمز: الافتراضي الذي اخترتِه":SUP.h?"· رمز مخصّص مفعّل":"· المساحة مفتوحة بلا رمز";
+  const msg="السلام عليكم، أنا (الاسم) مشرف/ة تقنية المعلومات بمحافظة (...)، أرغب في الانضمام إلى مساحة المشرفين في منصة أثر وأطلب رمز المرور.";
+  const R=$("#supReq");if(R)R.href="https://wa.me/"+(SUP.wa||"")+"?text="+encodeURIComponent(msg);
+  if(ok)renderSupRooms();}
+function renderSupRooms(){const R=$("#supRooms");if(!R)return;R.replaceChildren();const ms=allMsgs();
+  SUP_ROOMS.forEach(([k,t])=>{const g=ms.filter(m=>m.room===k);const last=g.at(-1);R.append(el("a",{class:"card room",href:"#room-"+k},el("h3",{text:t}),el("span",{class:"tag",text:g.length+" مشاركة"}),last?el("p",{class:"last",text:profName(last.uid)+": "+s(last.text)}):el("p",{class:"sm muted",text:"لا مشاركات بعد"})));});}
+function renderSupMine(){const B=$("#supBul");if(B){B.replaceChildren(...BULLETINS.map(b=>el("a",{class:"card mb",href:b.f,target:"_blank",rel:"noopener"},el("img",{src:b.img,alt:"",loading:"lazy"}),el("b",{text:"النشرة "+b.n+": "+b.t}),el("small",{class:"muted",text:b.kind}))));}
+  const F=$("#supFlash");if(F){F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));}}
+function renderSupContrib(){const G=$("#supContrib");if(!G)return;G.replaceChildren();const gf=$("#supGovF").value;
+  const xs=allPractices().filter(p=>p.type==="supinit"&&(!gf||p.gov===gf)).sort((a,b)=>s(b.createdAt).localeCompare(s(a.createdAt)));
+  if(!xs.length){G.append(emptyBox(gf?"لا توجد أعمال لهذه المحافظة بعد":"لا توجد أعمال بعد","يضيف المشرفون أعمالهم من «مساحة المشرفين» أدناه."));return;}
+  const groups={};xs.forEach(x=>{const k=s(x.who)+"|"+s(x.gov);(groups[k]=groups[k]||[]).push(x);});
+  Object.entries(groups).forEach(([k,list])=>{const [who,gov]=k.split("|");
+    G.append(el("div",{class:"card sw-g"},el("div",{class:"sw-h"},el("span",{class:"mh-av sm",text:"👤"}),el("div",null,el("b",{text:who}),el("small",{class:"muted",text:"مشرف/ة تقنية المعلومات"+(gov?" · محافظة "+gov:"")})),el("span",{class:"tag",text:list.length+" عمل"})),
+      el("div",{class:"sw-l"},...list.map(x=>{const link=safeUrl(x.link);return el("div",{class:"sw-i"},el("span",{class:"tag w",text:s(x.kind)||"عمل"}),el("h4",{text:s(x.title)}),x.desc?el("p",{text:s(x.desc)}):null,
+        Array.isArray(x.atts)&&x.atts.length?el("div",{class:"atts"},...x.atts.map(a=>el("a",{href:blob(a.id),target:"_blank",rel:"noopener",title:s(a.name)},attThumb(a)))):null,
+        el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذف العمل");}catch(e){toast("تعذّر الحذف");}}):null));}))));});}
+(function(){const F=$("#supGovF"),S=$("#sc_gov");GOVS.forEach(g=>{F.append(el("option",{value:g,text:g}));S.append(el("option",{value:g,text:g}));});S.value="جنوب الباطنة";F.addEventListener("change",renderSupContrib);})();
 $("#supForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("#supPass").value;$("#supErr").textContent="";if(!v)return;
-  if(!SUP.loaded){$("#supErr").textContent="سجّل/ي الدخول إلى المنصة أولًا ثم أعد/أعيدي المحاولة.";return;}
-  const h=await supHash(v);if(h===SUP.h){try{localStorage.setItem("athar-sup",h);}catch(_){}$("#supPass").value="";toast("مرحبًا بك في ركن الإشراف ⭐");renderSupLock();}else $("#supErr").textContent="كلمة المرور غير صحيحة.";});
-$("#supSetForm").addEventListener("submit",async e=>{e.preventDefault();if(!isOwner||!db)return;const v=$("#supNew").value.trim();if(v.length<4){toast("اختاري كلمة مرور من 4 أحرف أو أكثر");return;}
-  try{const h=await supHash(v);await db.doc("site/sup").set({h,updatedAt:new Date().toISOString()});$("#supNew").value="";toast("حُفظت كلمة المرور 🔐");}catch(err){toast("تعذّر الحفظ");}});
-$("#supOff").addEventListener("click",async()=>{if(!isOwner||!db)return;if(!confirm("إلغاء القفل وفتح ركن الإشراف للجميع؟"))return;try{await db.doc("site/sup").set({h:"",updatedAt:new Date().toISOString()});toast("أُلغي القفل");}catch(err){toast("تعذّر الحفظ");}});
-function renderSupContrib(){const G=$("#supContrib");if(!G)return;G.replaceChildren();const xs=allPractices().filter(p=>p.type==="supinit").sort((a,b)=>s(b.createdAt).localeCompare(s(a.createdAt)));
-  if(!xs.length){G.append(emptyBox("لا توجد مساهمات بعد","كن/كوني أول من يشارك مبادرة أو نموذجًا إشرافيًا."));return;}
-  xs.forEach(x=>{const link=safeUrl(x.link);G.append(el("div",{class:"card in-card"},el("div",{class:"in-h"},el("span",{class:"tag w",text:s(x.kind)||"مساهمة"})),el("h3",{text:s(x.title)}),el("small",{class:"muted",text:s(x.who)}),x.desc?el("p",{text:s(x.desc)}):null,
-    el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذفت المساهمة");}catch(e){toast("تعذّر الحذف");}}):null)));});}
-$("#supAdd").addEventListener("click",()=>{if(!myId||readOnly){toast("سجّل/ي الدخول لإضافة مساهمتك");return;}["sc_who","sc_title","sc_desc","sc_link"].forEach(i=>$("#"+i).value="");$("#scErr").textContent="";$("#dSupC").showModal();});
+  const h=await supHash(v);if(h===SUP.h){try{localStorage.setItem("athar-sup",h);}catch(_){}$("#supPass").value="";toast("مرحبًا بك في مساحة المشرفين ⭐");renderSupLock();}else $("#supErr").textContent="رمز المرور غير صحيح.";});
+$("#supOut").addEventListener("click",()=>{try{localStorage.removeItem("athar-sup");}catch(_){}renderSupLock();});
+$("#supSetForm").addEventListener("submit",async e=>{e.preventDefault();if(!isOwner||!db)return;const v=$("#supNew").value.trim();if(v.length<4){toast("اختاري رمزًا من 4 أحرف أو أكثر");return;}
+  try{const h=await supHash(v);await db.doc("site/sup").set({h,wa:SUP.wa,updatedAt:new Date().toISOString()});$("#supNew").value="";toast("حُفظ رمز المرور 🔐");}catch(err){toast("تعذّر الحفظ");}});
+$("#supWaForm").addEventListener("submit",async e=>{e.preventDefault();if(!isOwner||!db)return;const v=$("#supWa").value.replace(/\D/g,"");if(v.length<8){toast("اكتبي الرقم مع مفتاح الدولة، مثل 968...");return;}
+  try{await db.doc("site/sup").set({h:SUP.h,wa:v,updatedAt:new Date().toISOString()});toast("حُفظ رقم واتساب");}catch(err){toast("تعذّر الحفظ");}});
+function renderScUpl(){const L=$("#scUpl");L.replaceChildren();scAtts.forEach((a,i)=>L.append(el("figure",null,attThumb(a),el("figcaption",{text:s(a.name)}),el("button",{type:"button","aria-label":"إزالة المرفق",onclick:()=>{scAtts.splice(i,1);renderScUpl();}},"×"))));}
+$("#sc_files").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";await uploadInto(files,scAtts,renderScUpl);});
+$("#supAdd").addEventListener("click",()=>{if(!myId||readOnly){toast("سجّل/ي الدخول لإضافة عملك");return;}if(!supOk()){toast("أدخل/ي رمز المرور أولًا");return;}
+  ["sc_title","sc_desc","sc_link"].forEach(i=>$("#"+i).value="");$("#sc_who").value=(profiles[myId]&&profiles[myId].name)||"";scAtts=[];renderScUpl();$("#scErr").textContent="";$("#dSupC").showModal();});
 $("#supCForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("#sc_title").value.trim(),who=$("#sc_who").value.trim(),link=$("#sc_link").value.trim();
-  if(!who||!title){$("#scErr").textContent="اكتب/ي الاسم والصفة والعنوان.";return;}if(link&&!safeUrl(link)){$("#scErr").textContent="الرابط يبدأ بـ https://";return;}
-  const now=new Date().toISOString();const item={type:"supinit",kind:$("#sc_kind").value,who,title,desc:$("#sc_desc").value.trim(),link,grade:0,lesson:"",createdAt:now,updatedAt:now};const btn=$("#scSave");btn.disabled=true;
-  try{const ref=db.doc("practices/"+myId);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});items[rid()]=item;await ref.set(Object.assign(d,{items,updatedAt:now}));$("#dSupC").close();toast("نُشرت مساهمتك ⭐");}catch(err){$("#scErr").textContent="تعذّر النشر، حاول/ي مرة أخرى.";}btn.disabled=false;});
+  if(!who||!title){$("#scErr").textContent="اكتب/ي الاسم والعنوان.";return;}if(link&&!safeUrl(link)){$("#scErr").textContent="الرابط يبدأ بـ https://";return;}
+  const now=new Date().toISOString();const item={type:"supinit",kind:$("#sc_kind").value,who,gov:$("#sc_gov").value,title,desc:$("#sc_desc").value.trim(),link,atts:scAtts.slice(),grade:0,lesson:"",createdAt:now,updatedAt:now};const btn=$("#scSave");btn.disabled=true;
+  try{const ref=db.doc("practices/"+myId);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});items[rid()]=item;await ref.set(Object.assign(d,{items,updatedAt:now}));$("#dSupC").close();toast("نُشر عملك باسمك ⭐");}catch(err){$("#scErr").textContent="تعذّر النشر، حاول/ي مرة أخرى.";}btn.disabled=false;});
 /* ===== المصطلحات بالعربية والإنجليزية ===== */
 const EN_T={"الرئيسية": "Home", "الصفوف": "Grades", "بصمة أثر": "Athar Footprint", "تجارب تلهم الميدان": "Inspiring Field Experiences", "غرفة النقاش": "Discussion Room", "النقاش": "Discussion", "الاحتياجات التعليمية": "Educational Needs", "ركن الإشراف": "Supervision Corner", "الممارسات التدريسية": "Teaching Practices", "النشرة التوجيهية ووثيقة التقويم": "Guidance Bulletin & Assessment Document", "ومضات إشرافية": "Supervisory Tips", "مُعين التقويم": "Assessment Assistant", "أدوات وورش": "Tools & Workshops", "مقترحات تطوير المنصة": "Platform Suggestions", "الاحتياجات التدريبية": "Training Needs", "روابط مهمة": "Important Links", "النقاط والشارات": "Points & Badges", "مجموعة واتساب": "WhatsApp Group", "أقسام المنصة": "Platform Sections", "قنوات تعليمية": "Educational Channels", "أدوات الموقف الصفي": "Classroom Tools", "ورش وأدلة للمعلم والمعلمة": "Workshops & Teacher Guides", "كتب تفاعلية": "Interactive Books", "نشرات تربوية": "Educational Bulletins", "مرجعيات المعلم والمعلمة": "Teacher References", "توزيع درجات أدوات التقويم المستمر": "Continuous Assessment Marks", "مبادرات مشرفات تقنية المعلومات": "IT Supervisors' Initiatives", "نماذج تطبيقية من تجارب المشرفة": "Supervisor's Model Practices", "مساهمات المشرفين والمشرفات": "Supervisors' Contributions", "دروس الفصل الدراسي الأول": "Semester 1 Lessons", "تجارب الصف": "Grade Practices", "تجارب تلهم الميدان لهذا الصف": "Inspiring Experiences for this Grade", "مبادرات وأعمال المعلمين والمعلمات": "Teachers' Initiatives & Work", "الاحتياجات التعليمية في مادة تقنية المعلومات": "Educational Needs in IT", "تمهيد": "Warm-up", "تعلم قبلي": "Prior Learning", "نشاط تمايز": "Differentiated Activity", "نشاط علاجي": "Remedial Activity", "نشاط إثرائي": "Enrichment Activity", "نشاط ختامي": "Closing Activity", "دعم الاحتياجات التعليمية": "Educational Needs Support", "ممارسة أخرى": "Other Practice", "الكل": "All", "مبادرة": "Initiative", "الدرس التفاعلي": "Interactive Lesson", "العرض التفاعلي": "Interactive Presentation", "بطاقة الدرس": "Lesson Card", "موارد": "Resources", "إضافة تجربة": "Add Practice", "ابدأ الدرس التفاعلي": "Start Interactive Lesson", "ابدأ العرض": "Start Presentation", "فتح البطاقة": "Open Card", "مستويات أثر": "Athar Levels", "لوحة المعلم": "Teacher Board", "لوحة الصف": "Class Board", "أدوات الحصة": "Lesson Tools", "صفوفي": "My Classes", "طلابي": "My Students", "حاضرون": "Attendance", "نجوم أثر": "Athar Stars", "سُلّم الإنجاز": "Achievement Ladder", "جدولي": "My Timetable", "سهم الحظ": "Random Picker", "فِرَق أثر": "Athar Teams", "ساعة الحصة": "Class Timer", "نزوى": "Nizwa · Support", "صور": "Sur · Core", "عبري": "Ibri · Enrichment", "الأسئلة القصيرة": "Short Questions", "الأنشطة العملية": "Practical Activities", "الاختبار القصير": "Short Test", "الاختبار العملي": "Practical Test", "المشروع": "Project", "الامتحان النهائي": "Final Exam", "الحوار": "Dialogue", "تذكر وفهم": "Knowledge & Understanding", "تطبيق": "Application", "استدلال": "Reasoning", "راجِع/ي أداة تقويم": "Review an Assessment Tool", "اقترح/ي أسئلة أو مهام": "Suggest Questions or Tasks", "اسأل/ي عن الوثيقة": "Ask about the Document", "هذا الأسبوع": "This Week", "عمل مميز": "Featured Work", "مثال توضيحي": "Example", "نموذج المشرفة": "Supervisor Model"};
 const EN_SEL="#mainNav a,.bbar a,.hm-t b,.view h2,.view .eyebrow,.sec-h h2,.chip,.tag,#glessons .btn,.bs-tile b,.bs-mode b,.bs-gh,.ai-tab,.lc-x .btn,.lv-h b,.bs-lv b";
@@ -2427,7 +2469,7 @@ $("#q").addEventListener("input",e=>{st.q=e.target.value.trim();renderPractices(
 $("#fGrade").addEventListener("change",e=>{st.grade=e.target.value;renderPractices();});
 $("#fSource").addEventListener("change",e=>{st.source=e.target.value;renderPractices();});
 
-function renderSupervisor(){renderSupLock();
+function renderSupervisor(){renderSupLock();renderSupMine();renderSupContrib();
   const M=$("#models");M.replaceChildren();
   const ms=allPractices().filter(p=>p.src==="model");
   if(!ms.length)M.append(emptyBox(loaded.models?"لا توجد نماذج بعد":"جارٍ التحميل…",""));
@@ -2530,11 +2572,11 @@ $("#dGrade").addEventListener("change",e=>{st.dGrade=e.target.value;renderRooms(
 $("#dq").addEventListener("input",e=>{st.dq=e.target.value.trim();renderRooms();});
 
 function renderRoom(){
-  const key=st.room;const meta=roomMeta(key);
+  const key=st.room;if(/^sup-/.test(key)&&!supOk()){toast("غرف المشرفين تتطلب رمز المرور");location.hash="supervisor";return;}const meta=roomMeta(key);const supT=(SUP_ROOMS.find(r=>r[0]===key)||[])[1];if(supT){meta.lesson=supT.replace(/^\S+\s/,"");meta.g=null;}
   const I=$("#roomInfo");I.replaceChildren();
   const info=meta.info;
   I.append(el("div",{class:"tagrow"},meta.g?el("a",{class:"tag v",href:"#grade-"+meta.g,style:"text-decoration:none",text:gname(meta.g)}):null,info?el("span",{class:"tag",text:"الوحدة: "+s(info.unit)}):null,info?el("span",{class:"tag",text:"الأسبوع "+s(info.week)+" · "+s(info.periods)+" حصة"}):null,info&&info.notes?el("span",{class:"tag w",text:s(info.notes)}):null),
-    el("h2",{style:"margin-top:6px",text:meta.lesson?("نقاش درس: "+meta.lesson):"نقاش"}),
+    el("h2",{style:"margin-top:6px",text:supT?supT:(meta.lesson?("نقاش درس: "+meta.lesson):"نقاش")}),supT?el("p",{class:"tag w",style:"display:inline-block",text:"🔐 غرفة خاصة بالمشرفين"}):null,
     el("p",{class:"sm muted",text:"شارك/ي كيف تسير الحصة عندك: التمهيد، والنشاط العملي، والتقويم الختامي، والصعوبات المتوقعة. كل مشاركة تظهر باسم صاحبها ومدرسته."}));
   if(meta.g&&meta.lesson){const rel=viewPractices().filter(p=>n(p.grade)===meta.g&&normL(p.lesson)===normL(meta.lesson));if(rel.length)I.append(el("div",{class:"actions"},el("span",{class:"sm",style:"align-self:center;font-weight:600",text:"تجارب مرتبطة:"}),...rel.map(p=>el("button",{class:"btn s",type:"button",onclick:()=>openDetail(p.pid)},s(p.title)))));}
   const T=$("#thread");T.replaceChildren();
@@ -3630,7 +3672,7 @@ buildStatic();route();renderAll();
   sub("talk","talk",snap=>{talkDocs={};snap.docs.forEach(d=>talkDocs[d.id]=d.data());});
   sub("models","models",snap=>{models=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(n(a.order)||99)-(n(b.order)||99));});
   sub("showcase","showcase",snap=>{showcase=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(n(a.order)||99)-(n(b.order)||99));});
-  db.doc("site/sup").onSnapshot(d=>{SUP.h=d&&d.exists?s((d.data()||{}).h):"";SUP.loaded=true;if(location.hash==="#supervisor")renderSupLock();},()=>{SUP.loaded=true;});
+  db.doc("site/sup").onSnapshot(d=>{const x=d&&d.exists?(d.data()||{}):{};SUP.h=typeof x.h==="string"&&x.h?x.h:SUP_DEF;SUP.wa=s(x.wa);SUP.loaded=true;const w=$("#supWa");if(w&&!w.value)w.value=SUP.wa;if(location.hash==="#supervisor")renderSupLock();},()=>{SUP.loaded=true;});
   db.doc("site/team").onSnapshot(d=>{team=d&&d.exists&&Array.isArray((d.data()||{}).ids)?d.data().ids.map(String):[];const was=isOwner;isOwner=realOwner||(!!myId&&team.includes(myId));document.body.classList.toggle("is-owner",isOwner);if(!was&&isOwner&&!realOwner)toast("أهلًا بك في فريق إدارة المنصة");renderAll();},()=>{});
   setTimeout(markVisit,4000);
   sub("polls","polls",snap=>{polls=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>s(b.at).localeCompare(s(a.at)));});
