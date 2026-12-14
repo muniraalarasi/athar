@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملف مرفق · منصة أثر</title>
+<style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f3f7f8;color:#163f52;display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #d9e4e7;flex-wrap:wrap}header b{flex:1;font-size:15px;word-break:break-all}
+a.b{background:#0e7c78;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px}a.g{background:#e6f6f4;color:#0e7c78}
+main{flex:1;display:grid;place-items:center;overflow:auto}iframe,embed{width:100%;height:100%;border:0}img,video{max-width:100%;max-height:100%}p{padding:20px;text-align:center;line-height:1.9}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body><header><b id="nm">ملف مرفق</b><a class="b" id="dl" hidden>⬇️ تنزيل</a><a class="b g" href="./">↩ منصة أثر</a></header><main id="m"><p>⏳ جارٍ فتح الملف…</p></main>
+<script>
+(function(){var M=document.getElementById("m");function msg(t){M.innerHTML="";var p=document.createElement("p");p.textContent=t;M.appendChild(p);}
+var id=(new URLSearchParams(location.search).get("id")||"").replace(/^fs_/,"");if(!id){msg("الرابط غير صحيح.");return;}
+try{firebase.initializeApp({"apiKey": "AIzaSyA6zX_eOM1TuCjo_ulZXuBgzey02g8iWsI", "authDomain": "athar-platform-141dd.firebaseapp.com", "projectId": "athar-platform-141dd", "storageBucket": "athar-platform-141dd.firebasestorage.app", "messagingSenderId": "586459079779", "appId": "1:586459079779:web:f14786ad53b95042b38456"});}catch(e){msg("تعذّر الاتصال. تحقق/ي من الإنترنت.");return;}
+var fs=firebase.firestore();var un=firebase.auth().onAuthStateChanged(function(u){un();
+  if(!u){msg("لعرض الملف سجّل/ي الدخول في منصة أثر بحساب Google أولًا، ثم افتح/ي الرابط مرة أخرى.");return;}
+  var ref=fs.collection("files").doc(id);ref.get().then(function(m){if(!m.exists){msg("الملف غير موجود أو حُذف.");return;}var d=m.data();document.getElementById("nm").textContent=d.name||"ملف";document.title=(d.name||"ملف")+" · منصة أثر";
+    var ps=[];for(var i=0;i<d.n;i++)ps.push(ref.collection("c").doc(String(i)).get());
+    return Promise.all(ps).then(function(cs){var bin=atob(cs.map(function(c){return c.data().d;}).join(""));var a=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)a[j]=bin.charCodeAt(j);
+      var t=d.type||"application/octet-stream";var url=URL.createObjectURL(new Blob([a],{type:t}));var dl=document.getElementById("dl");dl.href=url;dl.download=d.name||"file";dl.hidden=false;M.innerHTML="";
+      var e;if(t.indexOf("image/")===0){e=document.createElement("img");e.src=url;}else if(t.indexOf("video/")===0){e=document.createElement("video");e.src=url;e.controls=true;}else{e=document.createElement("iframe");e.src=url;e.title=d.name||"PDF";}
+      M.appendChild(e);if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&t==="application/pdf"){var p=document.createElement("p");p.textContent="إن لم يظهر الملف على الهاتف اضغط/ي «⬇️ تنزيل».";M.appendChild(p);}});
+  }).catch(function(e){msg(e&&e.code==="permission-denied"?"ليست لديك صلاحية لعرض هذا الملف.":"تعذّر فتح الملف. حاول/ي مرة أخرى.");});
+});})();
+</script></body></html>

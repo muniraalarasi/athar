@@ -38,6 +38,18 @@ service cloud.firestore {
     match /data/users/{uid}/assist/{id} { allow read, write: if isSelf(uid); }
     match /assistkb/{uid}   { allow read: if signedIn(); allow write: if isSelf(uid); allow delete: if isSelf(uid) || isOwner(); }
 
+    // ملفات مرفقة (PDF وصور وفيديو قصير) تُحفظ أجزاءً في قاعدة البيانات: يقرؤها المسجّلون، ويرفعها صاحبها فقط
+    match /files/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isManager());
+      match /c/{part} {
+        allow read: if signedIn();
+        allow create: if signedIn() && get(/databases/$(database)/documents/files/$(id)).data.uid == request.auth.uid;
+        allow delete: if signedIn() && (get(/databases/$(database)/documents/files/$(id)).data.uid == request.auth.uid || isManager());
+      }
+    }
+
     // الاحتياجات التدريبية: يراها صاحبها والمالكات فقط
     match /needs/{uid} {
       allow read: if isSelf(uid) || isOwner();

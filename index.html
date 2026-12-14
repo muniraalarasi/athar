@@ -68,11 +68,32 @@
     displayName:function(){var u=auth&&auth.currentUser;return u?u.displayName:null;}
   };
   var DOWNLOADS={save:function(o){var a=document.createElement("a");a.href=URL.createObjectURL(o.data);a.download=o.filename||"file";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);return Promise.resolve({status:"saved"});}};
+  /* رفع الملفات: تُحفظ أجزاءً في Firestore (files/{id} + files/{id}/c/{i}) */
+  var CH=900000;
+  var ASSETS={upload:function(f){
+    if(f.size>10*1024*1024){var e=new Error("big");e.code="too_large";return Promise.reject(e);}
+    var u=auth&&auth.currentUser;if(!u){var e2=new Error("auth");e2.code="permission_denied";return Promise.reject(e2);}
+    return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"");};r.onerror=rej;r.readAsDataURL(f);})
+    .then(function(b64){var n=Math.max(1,Math.ceil(b64.length/CH));var ref=fs.collection("files").doc();
+      return ref.set({uid:u.uid,name:f.name,type:f.type,size:f.size,n:n,at:new Date().toISOString()})
+      .then(function(){var ps=[];for(var i=0;i<n;i++)ps.push(ref.collection("c").doc(String(i)).set({d:b64.slice(i*CH,(i+1)*CH)}));return Promise.all(ps);})
+      .then(function(){return {id:"fs_"+ref.id,contentType:f.type};});})
+    .catch(function(e){if(e&&(e.code==="too_large"||e.code==="permission_denied"))throw e;mapErr(e);});
+  }};
+  var FSC={};
+  window.__fsURL=function(id){id=String(id).replace(/^fs_/,"");if(FSC[id])return FSC[id];
+    FSC[id]=ready.then(function(){var ref=fs.collection("files").doc(id);return ref.get().then(function(m){if(!m.exists)throw new Error("missing");var d=m.data();var ps=[];for(var i=0;i<d.n;i++)ps.push(ref.collection("c").doc(String(i)).get());
+      return Promise.all(ps).then(function(cs){var b64=cs.map(function(c){return c.data().d;}).join("");var bin=atob(b64);var a=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)a[j]=bin.charCodeAt(j);return URL.createObjectURL(new Blob([a],{type:d.type||"application/octet-stream"}));});});});
+    return FSC[id];};
+  /* صور وفيديو مرفقة داخل الصفحة: تُحمَّل من قاعدة البيانات */
+  if(ok&&window.MutationObserver){var fix=function(e){var v=e.getAttribute&&e.getAttribute("src");if(v&&v.indexOf("file.html?id=")===0&&!e.__fs){e.__fs=1;var id=decodeURIComponent(v.split("id=")[1]||"");e.removeAttribute("src");window.__fsURL(id).then(function(u){e.src=u;}).catch(function(){});}};
+    new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(nd){if(nd.nodeType!==1)return;fix(nd);if(nd.querySelectorAll)nd.querySelectorAll("img,video,source").forEach(fix);});});}).observe(document.documentElement,{childList:true,subtree:true});}
   window.claude={use:function(n){return ready.then(function(){
     if(n==="db")return DB;
     if(n==="user")return ok?USER:null;
     if(n==="downloads")return DOWNLOADS;
-    return null; /* رفع الملفات غير مفعّل: تُشارك الملفات بروابط */
+    if(n==="assets")return ok?ASSETS:null;
+    return null;
   });}};
 })();
 </script>
@@ -1118,6 +1139,7 @@ body.no-en .en{display:none!important}
 .sp-me{margin-bottom:12px}.sp-mebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:2px solid #c9962e;background:linear-gradient(135deg,#fff8e6,var(--paper) 70%)}.sp-mebar.warn{border-color:#0e7c78;background:linear-gradient(135deg,#e6f6f4,var(--paper) 70%)}.sp-mebar .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0e7c78,#163f52);color:#fff;font-weight:800;font-size:20px;flex:none}.sp-mebar .av.star{background:linear-gradient(135deg,#f6d78b,#c9962e);font-size:26px}.sp-mebar .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px}.sp-mebar .tx b{font-size:17px}.sp-mebar .tx small{color:var(--muted)}[data-mode="dark"] .sp-mebar{background:var(--paper)}
 .sp-link{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:12px;text-decoration:none;color:inherit;border:2px solid #0e7c78;background:linear-gradient(135deg,#e6f6f4,var(--paper) 70%);transition:transform .15s}.sp-link:hover{transform:translateY(-2px)}.sp-link .ic{font-size:30px}.sp-link .tx{display:flex;flex-direction:column;flex:1}.sp-link .tx b{font-size:17px;color:#0e7c78}.sp-link .tx small{color:var(--muted)}.sp-link .go{font-size:22px;color:#0e7c78}[data-mode="dark"] .sp-link{background:var(--paper)}
 .sp-bi{font-size:16px;gap:2px;flex-wrap:wrap;justify-content:center}.sp-mybdg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#a8711a!important;font-weight:700}.sp-bdg{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}.sp-board{display:flex;flex-direction:column;gap:6px;padding:10px}.sp-board .bdg-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;text-align:start;width:100%}.sp-board .bdg-row:hover{border-color:#0e7c78}.sp-board .bdg-row.me{border-color:#c9962e;background:#fffaf0}.sp-board .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6f6f4;color:#0e7c78;font-weight:800;flex:none}.sp-board .nm{display:flex;flex-direction:column;flex:1;min-width:140px}.sp-board .nm small{color:var(--muted)}.sp-board .pt{color:#a8711a;font-weight:800}.sp-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp-legd{margin-top:10px}.sp-legd summary{cursor:pointer;color:#0e7c78;font-weight:700}[data-mode="dark"] .sp-board .bdg-row.me{background:var(--paper)}
+.ai-ext{padding:16px 18px;border:2px solid #0e7c78;margin-top:12px}.ai-ext h3{margin:0 0 6px;color:#0e7c78}.ai-ext ol{margin:0 0 10px;padding-inline-start:20px}.ai-ext details{margin-top:10px}.ai-ext summary{cursor:pointer;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1655,7 +1677,7 @@ body.no-en .en{display:none!important}
         </div></fieldset>
         <fieldset><legend>الشواهد والمرفقات</legend><div class="f">
           <div class="full" id="uplBlock">
-            <label for="p_files">ارفع/ي عرضًا تقديميًا أو صورًا أو فيديو قصيرًا <small>(PDF، صور، MP4؛ حتى 20 ميجابايت للملف، دون إظهار وجوه الطلبة)</small><input id="p_files" type="file" accept="image/*,application/pdf,video/mp4,video/webm,.pptx,.ppt" multiple></label>
+            <label for="p_files">ارفع/ي عرضًا تقديميًا أو صورًا أو فيديو قصيرًا <small>(PDF، صور، MP4؛ حتى 10 ميجابايت للملف، دون إظهار وجوه الطلبة)</small><input id="p_files" type="file" accept="image/*,application/pdf,video/mp4,video/webm,.pptx,.ppt" multiple></label>
             <p class="hint">لإرفاق عرض PowerPoint: احفظه بصيغة PDF (ملف ← حفظ باسم ← PDF) ثم ارفعه هنا فيُفتح مباشرة في المتصفح، أو الصق رابط مشاركة العرض (OneDrive أو Google Slides أو Canva) في خانة الروابط.</p>
             <div class="upl" id="uplList"></div>
           </div>
@@ -1848,11 +1870,12 @@ let editing=null,uploads=[],pendingAfterProfile=null;
 
 /* ---------- Utils ---------- */
 const $=s=>document.querySelector(s);
+(function(){const P=Element.prototype;["replaceChildren","append","prepend"].forEach(m=>{const o=P[m];if(o&&!o.__safe){P[m]=function(...a){return o.apply(this,a.filter(x=>x!=null&&x!==false));};P[m].__safe=1;}});})();
 function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}for(const c of kids){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
 const s=v=>typeof v==="string"?v:(v==null?"":String(v));
 const n=v=>{if(v===""||v==null)return null;const x=Number(v);return isFinite(x)?x:null;};
 const safeUrl=u=>/^https?:\/\//i.test(s(u).trim())?s(u).trim():null;
-const blob=id=>"/_blob/"+encodeURIComponent(id);
+const blob=id=>/^fs_/.test(String(id))?"file.html?id="+encodeURIComponent(id):"/_blob/"+encodeURIComponent(id);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),3000);}
 function note(m){const x=$("#dbNote");x.textContent=m||"";x.classList.toggle("show",!!m);}
 function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -2118,15 +2141,15 @@ function aiInputText(){return [aiSt.text.trim(),...aiSt.files.filter(f=>f.text).
 function aiImages(){const out=[];aiSt.files.forEach(f=>{if(f.blob)out.push(f.blob);(f.imgs||[]).forEach(b=>out.push(b));});return out.slice(0,6);}
 /* ---- التشغيل ---- */
 async function aiRun(){
-  if(aiSt.busy)return;const S=await aiGetSample();if(!S){aiSt.err="المساعد الذكي غير متاح في هذه النسخة.";renderAssist();return;}
+  if(aiSt.busy)return;const S=await aiGetSample();const ext=!S;
   if(!aiSt.g||!aiSt.tool){toast("اختر/ي الصف والأداة أولًا");return;}
   const inp=aiInputText(),imgs=aiImages();
   if(aiSt.mode==="review"&&!inp&&!imgs.length){toast("الصق/ي الأسئلة أو ارفع/ي الملف أولًا");return;}
-  aiSt.busy=true;aiSt.err="";aiSt.res=null;renderAssist();
+  aiSt.busy=true;aiSt.err="";aiSt.res=null;aiSt.ext=null;if(!ext)renderAssist();
   await aiKnow();
-  let lim={};try{lim=await S.limits();}catch(e){}
+  let lim={};if(!ext){try{lim=await S.limits();}catch(e){}}
   const useImgs=imgs.length&&lim&&lim.images?imgs:[];
-  if(imgs.length&&!useImgs.length&&!inp){aiSt.busy=false;aiSt.err="قراءة الصور غير متاحة الآن. الصق/ي نص الأسئلة أو ارفع/ي ملف Word.";renderAssist();return;}
+  if(!ext&&imgs.length&&!useImgs.length&&!inp){aiSt.busy=false;aiSt.err="قراءة الصور غير متاحة الآن. الصق/ي نص الأسئلة أو ارفع/ي ملف Word.";renderAssist();return;}
   let task="";
   if(aiSt.mode==="review"){
     task="### المطلوب: مراجعة أداة تقويم أعدّها المعلم/ة\nراجِع الأداة المرفقة (نصًّا"+(useImgs.length?" وصورًا":"")+") وفق الوثيقة والمنهج أعلاه. تحقّق من: نوع المفردات وعددها ودرجاتها مقارنة بالمواصفات، توزيع المستويات المعرفية، الزمن والضوابط الخاصة بالأداة، ارتباط كل مفردة بنواتج التعلم والدروس، وجودة الصياغة.\nأعد JSON فقط بهذا الشكل:\n{\"verdict\":\"مطابق\"|\"مطابق جزئيًا\"|\"غير مطابق\",\"score\":0-100,\"summary\":\"جملتان\",\"checks\":[{\"criterion\":\"...\",\"status\":\"ok\"|\"warn\"|\"fail\",\"note\":\"...\",\"ref\":\"الضابط من الوثيقة باختصار\"}],\"levels\":{\"knowledge\":نسبة,\"apply\":نسبة,\"reason\":نسبة},\"items\":[{\"no\":\"1\",\"text\":\"نص المفردة مختصرًا\",\"type\":\"نوع المفردة\",\"level\":\"تذكر وفهم|تطبيق|استدلال\",\"marks\":رقم أو null,\"lesson\":\"الدرس أو الناتج المرتبط أو خارج المنهج\",\"ok\":true|false,\"issue\":\"المشكلة إن وجدت\",\"improved\":\"صياغة مقترحة أفضل إن لزم\"}],\"fixes\":[\"تعديل عملي مرتب حسب الأولوية\"],\"lesson\":\"درس عام واحد مستفاد يفيد الزملاء، دون نسخ أي سؤال أو اسم\"}\n\n### الأداة المرفقة من المعلم/ة\n"+(inp||"(في الصور المرفقة)");
@@ -2135,6 +2158,7 @@ async function aiRun(){
     task="### المطلوب: اقتراح "+(aiSt.tool==="الأنشطة العملية"||aiSt.tool==="المشروع"||aiSt.tool==="الاختبار العملي"?"استمارة «"+aiSt.tool+"» بمهام ودرجات":"مفردات «"+aiSt.tool+"»")+" مطابقة تمامًا للمواصفات\n"+(aiSt.lessons.length?"الدروس: "+aiSt.lessons.join("، "):"اختر/ي من دروس الصف الأنسب")+"\nالتزم بعدد المفردات وأنواعها ودرجاتها كما في المواصفات المختصرة لهذا الصف؛ إن لم تحدد الوثيقة عددًا فاقترح "+aiSt.n+" مفردات. "+lv+". اكتب البدائل أربعة في الاختيار من متعدد ما لم تنص المواصفات على غير ذلك. استخدم سياقات من بيئة الطالب العُماني.\n"+(inp?"ملاحظات المعلم/ة: "+inp+"\n":"")+"أعد JSON فقط:\n{\"title\":\"...\",\"spec\":\"كيف التزمت بالمواصفات\",\"time\":\"الزمن المقترح\",\"items\":[{\"no\":\"1\",\"type\":\"...\",\"level\":\"تذكر وفهم|تطبيق|استدلال\",\"marks\":رقم,\"stem\":\"نص السؤال أو المهمة\",\"options\":[\"...\"] أو null,\"answer\":\"الإجابة النموذجية أو معيار التصحيح\",\"lesson\":\"الدرس والناتج\"}],\"total\":رقم,\"tips\":[\"نصيحة تطبيق\"],\"lesson\":\"درس عام مستفاد للزملاء\"}";
   }
   const msg=AI_ROLE+"\n\n"+aiContext()+"\n\n"+task;
+  if(ext){aiSt.busy=false;aiSt.ext={text:msg+"\n\n(اعرض النتيجة للمعلم/ة بنص عربي منظم وواضح بعناوين ونقاط، بدل صيغة JSON.)",imgs:imgs.length};renderAssist();const R=document.getElementById("aiExt");if(R)R.scrollIntoView({behavior:"smooth",block:"start"});return;}
   const ctrl=new AbortController();aiSt.ctrl=ctrl;
   try{
     const r=await S.json(msg,{modelTier:"complex",images:useImgs.length?useImgs:undefined,signal:ctrl.signal,cache:false});
@@ -2144,8 +2168,15 @@ async function aiRun(){
   aiSt.busy=false;aiSt.ctrl=null;renderAssist();
   const R=document.getElementById("aiRes");if(R)R.scrollIntoView({behavior:"smooth",block:"start"});
 }
+function aiExtEl(){const x=aiSt.ext;const ta=el("textarea",{class:"ai-ta",rows:7,readonly:""});ta.value=x.text;
+  const copy=async()=>{try{await navigator.clipboard.writeText(x.text);}catch(e){ta.select();document.execCommand("copy");}toast("نُسخ الطلب ✓ الصقه/يه في المحادثة");};
+  const go=u=>{copy();window.open(u,"_blank","noopener");};
+  return el("div",{class:"card ai-ext",id:"aiExt"},el("h3",{text:"✅ طلبك جاهز مع مرجع الوثيقة والمنهج"}),
+    el("ol",{class:"sm"},el("li",{text:"اضغط/ي أحد الأزرار: يُنسخ الطلب وتُفتح المحادثة."}),el("li",{text:"الصق/ي الطلب (لصق / Paste) وأرسله/يه."}),x.imgs?el("li",{text:"أرفق/ي هناك الصور أو صفحات PDF الممسوحة نفسها ("+x.imgs+")، لأنها لا تُنسخ نصًّا."}):null),
+    el("div",{class:"actions"},el("button",{class:"btn pri",type:"button",onclick:()=>go("https://claude.ai/new")},"📋 نسخ وفتح Claude ↗"),el("button",{class:"btn",type:"button",onclick:()=>go("https://chatgpt.com/")},"📋 نسخ وفتح ChatGPT ↗"),el("button",{class:"btn s",type:"button",onclick:copy},"📋 نسخ فقط")),
+    el("details",null,el("summary",{text:"عرض نص الطلب"}),ta));}
 async function aiAsk(q){
-  q=s(q).trim();if(!q||aiSt.busy)return;const S=await aiGetSample();if(!S){aiSt.err="المساعد الذكي غير متاح في هذه النسخة.";renderAssist();return;}
+  q=s(q).trim();if(!q||aiSt.busy)return;const S=await aiGetSample();if(!S){await aiKnow();aiSt.ext={text:AI_ROLE+"\n\n"+aiContext()+"\n\n### سؤال المعلم/ة (أجب باختصار ووضوح، واذكر الضابط من الوثيقة عند الحاجة):\n"+q,imgs:0};renderAssist();return;}
   await aiKnow();aiSt.chat.push({role:"user",content:q},{role:"assistant",content:""});aiSt.busy=true;renderAssist();
   const hist=aiSt.chat.slice(0,-1).slice(-8);const first=AI_ROLE+"\n\n"+aiContext()+"\n\n### سؤال المعلم/ة (أجب باختصار ووضوح، واذكر الضابط من الوثيقة عند الحاجة، وفي آخر سطر اكتب: «درس:» ثم جملة عامة مستفادة للزملاء):\n";
   const msgs=hist.map((m,i)=>i===0?{role:"user",content:first+m.content}:m);
@@ -2193,8 +2224,9 @@ function aiResultEl(r){
 async function renderAssist(){
   const V=$("#aiBox");if(!V)return;V.replaceChildren();
   const S=await aiGetSample();
-  if(!S){V.append(el("div",{class:"card ai-off"},el("h3",{text:"🤖 مُعين التقويم يعمل في نسخة المنصة على Claude"}),el("p",{text:"افتح/ي المنصة من رابطها على Claude لاستخدام المساعد الذكي في مراجعة الاختبارات واقتراح الأسئلة."})));return;}
-  if(!myId){V.append(emptyBox("سجّل/ي الدخول لاستخدام مُعين التقويم","المراجعات تُحفظ لك وحدك، لذا يلزم تسجيل الدخول."));return;}
+  aiSt.noAI=!S;
+  if(!S)V.append(el("div",{class:"card ai-off"},el("b",{text:"💡 كيف يعمل مُعين هنا؟"}),el("p",{class:"sm",text:"اختر/ي الصف والأداة، والصق/ي الأسئلة أو أرفق/ي ملفك (Word · PowerPoint · PDF · صورة)، ثم اضغط/ي «جهّز/ي الطلب». يقرأ مُعين ملفك ويجهّز طلب مراجعة كاملًا معه مرجع وثيقة التقويم ومواصفات الصف ونواتج الدروس، فتنسخه/ينه بضغطة وتلصقه/ينه في Claude أو ChatGPT لتحصل/ي على المراجعة."})));
+  if(!myId&&S){V.append(emptyBox("سجّل/ي الدخول لاستخدام مُعين التقويم","المراجعات تُحفظ لك وحدك، لذا يلزم تسجيل الدخول."));return;}
   if(!aiSt.g){aiSt.g=(typeof myGrades==="function"&&myGrades()[0])||7;}
   aiKnow().then(()=>{if(!V.dataset.k){V.dataset.k=1;renderAssist();}});aiLoadKB();
   const tools=aiTools(aiSt.g);if(!tools.includes(aiSt.tool))aiSt.tool=tools.find(t=>t!=="الحوار")||tools[0];
@@ -2215,15 +2247,16 @@ async function renderAssist(){
     aiSt.chat.forEach((m,i)=>C.append(el("div",{class:"ai-msg "+m.role,id:i===aiSt.chat.length-1&&m.role==="assistant"?"aiLast":null,text:m.content||(aiSt.busy?"…":"")})));
     const ta=el("textarea",{placeholder:"اكتب/ي سؤالك عن الوثيقة أو صياغة الأسئلة…",rows:2});
     C.append(el("div",{class:"ai-ask"},ta,el("button",{class:"btn pri",type:"button",disabled:aiSt.busy?"":null,onclick:()=>{aiAsk(ta.value);}},aiSt.busy?"…":"إرسال")),aiSt.chat.length?el("button",{class:"btn s ghost",type:"button",onclick:()=>{aiSt.chat=[];renderAssist();}},"محادثة جديدة"):null);
-    V.append(C);
+    V.append(C);if(aiSt.ext)V.append(aiExtEl());
   }else{
     const ta=el("textarea",{class:"ai-ta",rows:aiSt.mode==="review"?8:3,placeholder:aiSt.mode==="review"?"الصق/ي هنا نص الاختبار أو الأسئلة أو استمارة النشاط العملي مع الدرجات…":"ملاحظات إضافية (اختياري): مثل التركيز على مهارة معينة، أو سياق من بيئة الطلبة…",oninput:e=>{aiSt.text=e.target.value;}});ta.value=aiSt.text;
     const fi=el("input",{type:"file",multiple:true,accept:".docx,.pptx,.pdf,.txt,image/*",style:"display:none",onchange:async e=>{for(const f of e.target.files){if(f.size>15e6){toast("الملف كبير جدًا: "+f.name);continue;}try{aiSt.files.push(await aiReadFile(f));}catch(err){toast(err.message==="pdf"?"تعذّرت قراءة PDF هنا؛ ارفع/ي صورًا للصفحات أو ملف Word":"نوع الملف غير مدعوم: "+f.name);}}renderAssist();}});
     const files=el("div",{class:"ai-files"},...aiSt.files.map((f,i)=>el("span",{class:"chip"},(f.blob?"🖼️ ":f.kind==="pdf"?"📕 ":"📄 ")+f.name,el("button",{type:"button","aria-label":"إزالة",onclick:()=>{aiSt.files.splice(i,1);renderAssist();}},"×"))));
     const extra=aiSt.mode==="make"&&!/الأنشطة|المشروع|العملي/.test(aiSt.tool)?el("div",{class:"ai-row"},el("label",null,"التركيز",el("select",{onchange:e=>{aiSt.lv=e.target.value;}},...[["mix","وفق الوثيقة (50/30/20)"],["know","تذكر وفهم"],["apply","تطبيق"],["reason","استدلال"]].map(([k,t])=>el("option",{value:k,selected:k===aiSt.lv,text:t}))))):null;
-    const go=el("div",{class:"actions"},aiSt.busy?el("button",{class:"btn",type:"button",onclick:()=>{if(aiSt.ctrl)aiSt.ctrl.abort();}},"إيقاف"):null,el("button",{class:"btn pri ai-go",type:"button",disabled:aiSt.busy?"":null,onclick:aiRun},aiSt.busy?"⏳ يعمل مُعين على "+(aiSt.mode==="review"?"المراجعة":"الإعداد")+"… (قد يستغرق دقيقة)":aiSt.mode==="review"?"🔍 راجِع المطابقة":"✨ اقترح وفق المواصفات"));
+    const go=el("div",{class:"actions"},aiSt.busy?el("button",{class:"btn",type:"button",onclick:()=>{if(aiSt.ctrl)aiSt.ctrl.abort();}},"إيقاف"):null,el("button",{class:"btn pri ai-go",type:"button",disabled:aiSt.busy?"":null,onclick:aiRun},aiSt.noAI?(aiSt.mode==="review"?"📋 جهّز/ي طلب المراجعة مع المرجع":"📋 جهّز/ي طلب الإعداد مع المرجع"):aiSt.busy?"⏳ يعمل مُعين على "+(aiSt.mode==="review"?"المراجعة":"الإعداد")+"… (قد يستغرق دقيقة)":aiSt.mode==="review"?"🔍 راجِع المطابقة":"✨ اقترح وفق المواصفات"));
     V.append(el("div",{class:"card ai-in"},ta,el("div",{class:"ai-row"},el("button",{class:"btn s",type:"button",onclick:()=>fi.click()},"📎 إرفاق ملف (Word · PowerPoint · PDF · صورة)"),fi),files,extra,go));
     if(aiSt.err)V.append(el("p",{class:"ai-err",text:aiSt.err}));
+    if(aiSt.ext)V.append(aiExtEl());
     if(aiSt.res)V.append(aiResultEl(aiSt.res));
   }
   // السجل الخاص + ما تعلّمه مُعين
@@ -2313,10 +2346,16 @@ function renderSupStatsBar(){const B=$("#supStatsBar");if(!B)return;const ppl=su
   B.replaceChildren(k(ppl.length+1,"مشرفًا في المساحة"),k(govs.size,"محافظة ممثَّلة"),k(works,"عملًا وتجربة ونشرة"),k(supRoomKeys().length,"موضوع نقاش"),k(visits,"زيارة لركن الإشراف"));}
 function supIcon(o){return el("button",{class:"sp-ic"+(o.me?" me":""),type:"button",onclick:()=>{supSt.sel=o.key;renderSupPeople();scrollTo({top:($("#supPeopleSec").getBoundingClientRect().top+scrollY-80),behavior:"smooth"});}},
   el("span",{class:"av"+(o.star?" star":""),text:o.star?"⭐":initials(o.name)}),el("b",{text:o.name}),el("small",{text:o.gov?"محافظة "+o.gov:"مشرف/ة تقنية المعلومات"}),el("span",{class:"tag",text:o.count+" عمل"}),o.uid&&supBadgeIcons.cache?supBadgeIcons(o.uid,supBadgeIcons.cache):null);}
+async function supAddAtt(x){const fi=el("input",{type:"file",multiple:true,accept:"image/*,application/pdf,video/mp4"});
+  fi.onchange=async()=>{const arr=[];await uploadInto([...fi.files],arr,()=>{});if(!arr.length)return;
+    try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});const k=String(x.pid).split(":").pop();
+      if(!items[k]){toast("تعذّر العثور على العمل");return;}items[k]=Object.assign({},items[k],{atts:(Array.isArray(items[k].atts)?items[k].atts:[]).concat(arr),updatedAt:new Date().toISOString()});
+      await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("أُضيف المرفق إلى عملك ✓");}catch(e){toast(writeErr(e));}};
+  fi.click();}
 function workCard(x){const link=safeUrl(x.link);return el("div",{class:"sw-i"},el("span",{class:"tag w",text:s(x.kind)||"عمل"}),el("h4",{text:s(x.title)}),x.desc?el("p",{text:s(x.desc)}):null,
   Array.isArray(x.atts)&&x.atts.length?el("div",{class:"atts"},...x.atts.map(a=>el("a",{href:blob(a.id),target:"_blank",rel:"noopener",title:s(a.name)},attThumb(a)))):null,
   el("small",{class:"muted",text:fmtDate(x.createdAt)}),
-  el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذف العمل");}catch(e){toast("تعذّر الحذف");}}):null));}
+  el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,x.uid===myId?el("button",{class:"btn s",type:"button",onclick:()=>supAddAtt(x)},"📎 إرفاق ملف"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذف العمل");}catch(e){toast("تعذّر الحذف");}}):null));}
 /* ---------- شارات المشرفين ---------- */
 const SUP_BDG=[
  {k:"sj",ic:"🧭",t:"عضو/ة مساحة المشرفين",d:"انضم/ت إلى مساحة المشرفين",f:"join",goal:1,c:"#0e7c78"},
@@ -2808,13 +2847,14 @@ async function uploadInto(files,arr,render){
   for(const f of files){
     if(/\.pptx?$/i.test(f.name)){toast("ملفات PowerPoint لا تُرفع مباشرة: احفظ/ي العرض بصيغة PDF ثم ارفعه، أو شارك/ي رابطه.");continue;}
     if(!OK_TYPE.test(f.type)){toast("الملف "+f.name+" غير مدعوم؛ المدعوم: PDF والصور وفيديو MP4.");continue;}
-    if(f.size>20*1024*1024){toast("الملف "+f.name+" أكبر من 20 ميجابايت");continue;}
+    if(f.size>10*1024*1024){toast("الملف "+f.name+" أكبر من 10 ميجابايت؛ صغّر/ي حجمه أو شارك/ي رابطه");continue;}
     try{toast("جارٍ رفع "+f.name+"…");const r=await assets.upload(f);arr.push({id:r.id,name:f.name,type:r.contentType||f.type});render();toast("أُرفق "+f.name);}
     catch(err){toast(err&&err.code==="too_large"?"الملف أكبر من المسموح":err&&err.code==="quota_or_state"?"امتلأت مساحة الملفات في المنصة؛ أبلغ/ي المشرفة":"تعذر رفع "+f.name);}
   }
 }
 const ftLabel=t=>s(t).startsWith("video/")?"فيديو":s(t)==="application/pdf"?"PDF":"ملف";
-function attThumb(a){const t=s(a.type);return t.startsWith("image/")?el("img",{src:blob(a.id),alt:""}):el("div",{class:"file",text:ftLabel(t)});}
+function attThumb(a){if(window.__fsURL&&/^fs_/.test(s(a.id))&&s(a.type).startsWith("image/")){const i=el("img",{alt:""});window.__fsURL(a.id).then(u=>{i.src=u;}).catch(()=>{});return i;}
+  const t=s(a.type);return t.startsWith("image/")?el("img",{src:blob(a.id),alt:""}):el("div",{class:"file",text:ftLabel(t)});}
 function renderUploads(){const L=$("#uplList");L.replaceChildren();uploads.forEach((a,i)=>{L.append(el("figure",null,attThumb(a),el("figcaption",{text:s(a.name)}),el("button",{type:"button","aria-label":"إزالة المرفق",onclick:()=>{uploads.splice(i,1);renderUploads();}},"×")));});}
 $("#p_files").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";await uploadInto(files,uploads,renderUploads);});
 $("#pForm").addEventListener("submit",async e=>{
