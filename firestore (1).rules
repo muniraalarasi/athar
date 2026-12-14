@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'muniraalharasi567@gmail.com',
+          'maksyslb@gmail.com',
+          'ainajlahamdan@gmail.com'
+        ];
+    }
+    function isTeam() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/site/team)
+        && request.auth.uid in get(/databases/$(database)/documents/site/team).data.ids;
+    }
+    function isManager() { return isOwner() || isTeam(); }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // فحص صاحبات المنصة: تقرؤه المالكات فقط، وتستخدمه الصفحة لإظهار أدوات الإدارة
+    match /ownercheck/{id}  { allow read: if isOwner(); allow write: if false; }
+
+    // محتوى عام: يقرؤه الجميع، ويديره الفريق والمالكات
+    match /models/{id}      { allow read: if true; allow write: if isManager(); }
+    match /initiatives/{id} { allow read: if true; allow write: if isManager(); }
+    // ورش وأدلة: يضيفها أي عضو مسجّل باسمه، ويعدّلها أو يحذفها صاحبها أو فريق الإدارة
+    match /showcase/{id} {
+      allow read: if true;
+      allow create: if isManager() || (signedIn() && request.resource.data.uid == request.auth.uid);
+      allow update: if isManager() || (signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid);
+      allow delete: if isManager() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /polls/{id}       { allow read: if true; allow write: if isManager(); }
+
+    // إعدادات المنصة وفريق الإدارة: تحدده المالكات فقط
+    match /site/{id}        { allow read: if true; allow write: if isOwner(); }
+
+    // مشاركات المعلمين: يقرؤها من سجّل دخوله، ويكتب كل شخص في مستنده فقط
+    match /profiles/{uid}   { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
+    match /practices/{uid}  { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
+    match /talk/{uid}       { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
+
+    // مُعين التقويم: سجلّ خاص لكل معلم/ة لا يقرؤه غيره، وملاحظات عامة مجهولة يقرؤها المسجّلون
+    match /data/users/{uid}/assist/{id} { allow read, write: if isSelf(uid); }
+    match /assistkb/{uid}   { allow read: if signedIn(); allow write: if isSelf(uid); allow delete: if isSelf(uid) || isOwner(); }
+
+    // ملفات مرفقة (PDF وصور وفيديو قصير) تُحفظ أجزاءً في قاعدة البيانات: يقرؤها المسجّلون، ويرفعها صاحبها فقط
+    match /files/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isManager());
+      match /c/{part} {
+        allow read: if signedIn();
+        allow create: if signedIn() && get(/databases/$(database)/documents/files/$(id)).data.uid == request.auth.uid;
+        allow delete: if signedIn() && (get(/databases/$(database)/documents/files/$(id)).data.uid == request.auth.uid || isManager());
+      }
+    }
+
+    // الاحتياجات التدريبية: يراها صاحبها والمالكات فقط
+    match /needs/{uid} {
+      allow read: if isSelf(uid) || isOwner();
+      allow create, update: if isSelf(uid);
+      allow delete: if isSelf(uid) || isOwner();
+    }
+  }
+}
