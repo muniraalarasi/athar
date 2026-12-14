@@ -1117,6 +1117,7 @@ body.no-en .en{display:none!important}
 @media(max-width:700px){.sp-stats{grid-template-columns:repeat(2,1fr)}}
 .sp-me{margin-bottom:12px}.sp-mebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:2px solid #c9962e;background:linear-gradient(135deg,#fff8e6,var(--paper) 70%)}.sp-mebar.warn{border-color:#0e7c78;background:linear-gradient(135deg,#e6f6f4,var(--paper) 70%)}.sp-mebar .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0e7c78,#163f52);color:#fff;font-weight:800;font-size:20px;flex:none}.sp-mebar .av.star{background:linear-gradient(135deg,#f6d78b,#c9962e);font-size:26px}.sp-mebar .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px}.sp-mebar .tx b{font-size:17px}.sp-mebar .tx small{color:var(--muted)}[data-mode="dark"] .sp-mebar{background:var(--paper)}
 .sp-link{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:12px;text-decoration:none;color:inherit;border:2px solid #0e7c78;background:linear-gradient(135deg,#e6f6f4,var(--paper) 70%);transition:transform .15s}.sp-link:hover{transform:translateY(-2px)}.sp-link .ic{font-size:30px}.sp-link .tx{display:flex;flex-direction:column;flex:1}.sp-link .tx b{font-size:17px;color:#0e7c78}.sp-link .tx small{color:var(--muted)}.sp-link .go{font-size:22px;color:#0e7c78}[data-mode="dark"] .sp-link{background:var(--paper)}
+.sp-bi{font-size:16px;gap:2px;flex-wrap:wrap;justify-content:center}.sp-mybdg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#a8711a!important;font-weight:700}.sp-bdg{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}.sp-board{display:flex;flex-direction:column;gap:6px;padding:10px}.sp-board .bdg-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;text-align:start;width:100%}.sp-board .bdg-row:hover{border-color:#0e7c78}.sp-board .bdg-row.me{border-color:#c9962e;background:#fffaf0}.sp-board .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6f6f4;color:#0e7c78;font-weight:800;flex:none}.sp-board .nm{display:flex;flex-direction:column;flex:1;min-width:140px}.sp-board .nm small{color:var(--muted)}.sp-board .pt{color:#a8711a;font-weight:800}.sp-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp-legd{margin-top:10px}.sp-legd summary{cursor:pointer;color:#0e7c78;font-weight:700}[data-mode="dark"] .sp-board .bdg-row.me{background:var(--paper)}
 </style>
 </head>
 <body>
@@ -1395,7 +1396,7 @@ body.no-en .en{display:none!important}
     </div>
     <div id="supAll" hidden><a class="card sp-link" href="https://muniraalarasi.github.io/athar-supervisor/" target="_blank" rel="noopener"><span class="ic">🧭</span><span class="tx"><b>منصة أثر للمشرفين</b><small>Athar Supervisors Platform · فتح في نافذة جديدة</small></span><span class="go">↗</span></a>
     <div class="sp-stats" id="supStatsBar"></div>
-    <div class="sec" id="supPeopleSec"><div class="sec-h"><div><h2>👥 المشرفون</h2><p>اضغط/ي على أيقونة أي مشرف لعرض أعماله وتجاربه</p></div><select id="supGovF" aria-label="تصفية حسب المحافظة"><option value="">كل المحافظات</option></select></div><div class="sp-me" id="supMe"></div><div class="sp-people" id="supPeople"></div></div>
+    <div class="sec" id="supPeopleSec"><div class="sec-h"><div><h2>👥 المشرفون</h2><p>اضغط/ي على أيقونة أي مشرف لعرض أعماله وتجاربه</p></div><select id="supGovF" aria-label="تصفية حسب المحافظة"><option value="">كل المحافظات</option></select></div><div class="sp-me" id="supMe"></div><div class="sp-people" id="supPeople"></div></div><div class="sec" id="supBdgSec"></div>
     <div class="card mh-card" id="supMunira" hidden>
       <div class="mh-h"><button class="btn s ghost sp-back" type="button">→ كل المشرفين</button><span class="mh-av">⭐</span><div><span class="eyebrow">أعمال المشرفة</span><h2>أ. منيرة الحراصي</h2><p class="muted">مشرفة تقنية المعلومات · محافظة جنوب الباطنة</p></div><a class="btn yt" href="https://youtube.com/@mm_53" target="_blank" rel="noopener noreferrer">▶ قناة مُعين على يوتيوب</a></div>
       <h3 class="mh-t">📰 النشرات التوجيهية</h3><div class="bul-grid" id="supBul"></div>
@@ -2311,24 +2312,64 @@ function renderSupStatsBar(){const B=$("#supStatsBar");if(!B)return;const ppl=su
   const k=(v,l)=>el("div",{class:"card kpi"},el("span",{class:"v num",text:String(v)}),el("span",{class:"l",text:l}));
   B.replaceChildren(k(ppl.length+1,"مشرفًا في المساحة"),k(govs.size,"محافظة ممثَّلة"),k(works,"عملًا وتجربة ونشرة"),k(supRoomKeys().length,"موضوع نقاش"),k(visits,"زيارة لركن الإشراف"));}
 function supIcon(o){return el("button",{class:"sp-ic"+(o.me?" me":""),type:"button",onclick:()=>{supSt.sel=o.key;renderSupPeople();scrollTo({top:($("#supPeopleSec").getBoundingClientRect().top+scrollY-80),behavior:"smooth"});}},
-  el("span",{class:"av"+(o.star?" star":""),text:o.star?"⭐":initials(o.name)}),el("b",{text:o.name}),el("small",{text:o.gov?"محافظة "+o.gov:"مشرف/ة تقنية المعلومات"}),el("span",{class:"tag",text:o.count+" عمل"}));}
+  el("span",{class:"av"+(o.star?" star":""),text:o.star?"⭐":initials(o.name)}),el("b",{text:o.name}),el("small",{text:o.gov?"محافظة "+o.gov:"مشرف/ة تقنية المعلومات"}),el("span",{class:"tag",text:o.count+" عمل"}),o.uid&&supBadgeIcons.cache?supBadgeIcons(o.uid,supBadgeIcons.cache):null);}
 function workCard(x){const link=safeUrl(x.link);return el("div",{class:"sw-i"},el("span",{class:"tag w",text:s(x.kind)||"عمل"}),el("h4",{text:s(x.title)}),x.desc?el("p",{text:s(x.desc)}):null,
   Array.isArray(x.atts)&&x.atts.length?el("div",{class:"atts"},...x.atts.map(a=>el("a",{href:blob(a.id),target:"_blank",rel:"noopener",title:s(a.name)},attThumb(a)))):null,
   el("small",{class:"muted",text:fmtDate(x.createdAt)}),
   el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذف العمل");}catch(e){toast("تعذّر الحذف");}}):null));}
+/* ---------- شارات المشرفين ---------- */
+const SUP_BDG=[
+ {k:"sj",ic:"🧭",t:"عضو/ة مساحة المشرفين",d:"انضم/ت إلى مساحة المشرفين",f:"join",goal:1,c:"#0e7c78"},
+ {k:"sw1",ic:"✨",t:"أول أثر إشرافي",d:"نشر/ت أول عمل أو تجربة إشرافية",f:"w",goal:1,c:"#c9962e"},
+ {k:"sw5",ic:"📚",t:"عطاء إشرافي",d:"نشر/ت خمسة أعمال وتجارب إشرافية",f:"w",goal:5,c:"#2a6fb0"},
+ {k:"sw10",ic:"🏅",t:"رائد/ة الإشراف",d:"نشر/ت عشرة أعمال وتجارب إشرافية",f:"w",goal:10,c:"#a8711a"},
+ {k:"sk",ic:"🎨",t:"تنوّع العطاء",d:"نشر/ت أعمالًا من ثلاثة أنواع مختلفة",f:"k",goal:3,c:"#8a4fb0"},
+ {k:"sa",ic:"📎",t:"موثِّق/ة الأثر",d:"أرفق/ت ملفات أو روابط في ثلاثة أعمال",f:"a",goal:3,c:"#3d7a5a"},
+ {k:"st",ic:"🗂️",t:"مبادر/ة بالحوار",d:"فتح/ت موضوع نقاش في مساحة المشرفين",f:"t",goal:1,c:"#d08a00"},
+ {k:"sm",ic:"💬",t:"محاور/ة فاعل/ة",d:"شارك/ت بخمس مداخلات في غرف نقاش المشرفين",f:"m",goal:5,c:"#1f8a8a"},
+ {k:"sr",ic:"🤝",t:"مُلهِم/ة للحوار",d:"تلقّت مواضيعه/ا ثلاث مشاركات من الزملاء",f:"r",goal:3,c:"#b04f6a"},
+ {k:"sv",ic:"📅",t:"حضور إشرافي دائم",d:"زار/ت مساحة المشرفين عشر مرات",f:"v",goal:10,c:"#55606e"},
+ {k:"saw",ic:"🌟",t:"وسام مساحة المشرفين",d:"تقدير من إدارة المنصة لعطاء إشرافي مميز",f:"aw",goal:1,c:"#c9962e",manual:true}].map(b=>Object.assign(b,{sup:true}));
+function supBadgeStats(){const S={};const g=u=>S[u]=S[u]||{join:0,w:0,k:0,a:0,t:0,m:0,r:0,v:0,aw:0,_k:new Set()};
+  Object.entries(profiles).forEach(([u,p])=>{if(p&&isSupRole(p.role)&&!p.sup){g(u).join=1;g(u).v=n(p.supVisits)||0;if(p.supAward)g(u).aw=1;}});
+  allPractices().filter(x=>x.type==="supinit").forEach(x=>{const o=g(x.uid);o.join=1;o.w++;o._k.add(s(x.kind)||"عمل");if(safeUrl(x.link)||(Array.isArray(x.atts)&&x.atts.length))o.a++;});
+  const starter={};allMsgs().filter(m=>/^sup-/.test(m.room)).forEach(m=>{g(m.uid).m++;if(/^sup-t-/.test(m.room)){if(!starter[m.room]){starter[m.room]=m.uid;g(m.uid).t++;}else if(starter[m.room]!==m.uid)g(starter[m.room]).r++;}});
+  Object.values(S).forEach(o=>{o.k=o._k.size;});return S;}
+function supEarned(st){return SUP_BDG.filter(b=>st&&(st[b.f]||0)>=b.goal);}
+function supBadgeIcons(u,S){const e=supEarned(S[u]).filter(b=>b.k!=="sj");return e.length?el("span",{class:"bdg-ics sp-bi",title:e.map(b=>b.t).join("، ")},...e.map(b=>el("span",{text:b.ic}))):null;}
+function supBadgeGrid(u,S){const st=S[u]||{};const mine=u===myId;
+  return el("div",{class:"bdg-grid"},...SUP_BDG.map(b=>{const v=Math.min(st[b.f]||0,b.goal);const ok=v>=b.goal;
+    return el("div",{class:"bdg"+(ok?" on":""),style:"--bc:"+b.c},el("span",{class:"bdg-ic",text:b.ic}),el("b",{text:b.t}),el("small",{text:b.d}),
+      ok?(mine||isOwner?el("button",{class:"btn s",type:"button",onclick:()=>printCert(u,b)},"🖨️ الشهادة"):el("span",{class:"tag g",text:"✓"}))
+        :b.manual?el("span",{class:"sm muted",text:"تمنحها إدارة المنصة"}):el("div",{class:"bdg-pr",title:v+" من "+b.goal},el("i",{style:"width:"+Math.round(v/b.goal*100)+"%"}),el("span",{text:v+" من "+b.goal})));}));}
+async function toggleSupAward(u){if(!db||!isOwner)return;const p=Object.assign({},profiles[u]||{});p.supAward=!p.supAward;p.updatedAt=s(p.updatedAt)||new Date().toISOString();
+  try{await db.doc("profiles/"+u).set(p);profiles[u]=p;toast(p.supAward?"مُنح «وسام مساحة المشرفين» 🌟":"أُلغي الوسام");renderSupPeople();}catch(e){toast(writeErr(e));}}
+function supBadgeSection(u,S){const st=S[u]||{};const got=supEarned(st).length;
+  return el("div",{class:"sp-bdg"},el("div",{class:"sec-h"},el("div",null,el("h3",{class:"mh-t",text:"🏅 الشارات الإشرافية"}),el("p",{class:"sm muted",text:"تُمنح تلقائيًا مع كل عمل ومشاركة · "+got+" من "+SUP_BDG.length})),
+    isOwner&&profiles[u]?el("button",{class:"btn s"+(st.aw?" pri":""),type:"button",onclick:()=>toggleSupAward(u)},st.aw?"🌟 إلغاء الوسام":"🌟 منح وسام المساحة"):null),supBadgeGrid(u,S));}
+function renderSupBadgeBoard(S){const B=$("#supBdgSec");if(!B)return;B.replaceChildren();
+  const ppl=supPeople().map(o=>({o,e:supEarned(S[o.uid])})).sort((a,b)=>b.e.length-a.e.length||a.o.name.localeCompare(b.o.name,"ar"));
+  B.append(el("div",{class:"sec-h"},el("div",null,el("h2",{text:"🏅 لوحة شارات المشرفين"}),el("p",{text:"شارات تقدير تُمنح تلقائيًا لكل من ينشر أعماله ويثري النقاش في المساحة · Supervisors' Badges"}))));
+  const legend=el("div",{class:"sp-leg"},...SUP_BDG.map(b=>el("span",{class:"chip",title:b.d},b.ic+" "+b.t)));
+  if(!ppl.length){B.append(el("div",{class:"card",style:"padding:16px 18px"},el("p",{class:"sm muted",style:"margin:0 0 6px",text:"لم ينضم مشرفون بعد؛ أول من يضيف عملًا يحصد أول شارة ✨"}),legend));return;}
+  const L=el("div",{class:"card sp-board"});
+  ppl.forEach(({o,e},i)=>L.append(el("button",{class:"bdg-row"+(o.uid===myId?" me":""),type:"button",onclick:()=>{supSt.sel=o.uid;renderSupPeople();scrollTo({top:($("#supAll").getBoundingClientRect().top+scrollY-80),behavior:"smooth"});}},
+    el("span",{class:"num rk",text:String(i+1)}),el("div",{class:"nm"},el("b",{text:o.name}),el("small",{text:o.gov?"محافظة "+o.gov:"مشرف/ة تقنية المعلومات"})),
+    el("div",{class:"bdg-ics big"},...e.map(b=>el("span",{title:b.t,text:b.ic}))),el("span",{class:"num pt",text:e.length+" شارة"}))));
+  B.append(L,el("details",{class:"sp-legd"},el("summary",{text:"ما الشارات وكيف أحصل عليها؟"}),legend));}
 function renderSupPeople(){const G=$("#supPeople");if(!G)return;const gf=$("#supGovF").value;const M=$("#supMunira"),P=$("#supPerson");
   const mineIsSup=myId&&profiles[myId]&&isSupRole(profiles[myId].role)&&!profiles[myId].sup;
   if(supSt.sel){$("#supPeopleSec").hidden=true;$("#supStatsBar").hidden=true;
-    if(supSt.sel==="munira"){M.hidden=false;renderSupMuniraLists();const ow=ownerUids();const extra=[].concat(...ow.map(supWorks));P.hidden=!(extra.length||realOwner);P.replaceChildren(el("h3",{class:"mh-t",text:"🌟 أعمال وتجارب مضافة"}),realOwner?el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضيفي عملًا أو تجربة"):null,el("div",{class:"sw-l"},...extra.map(workCard)));return;}
+    if(supSt.sel==="munira"){$("#supBdgSec").hidden=true;M.hidden=false;renderSupMuniraLists();const ow=ownerUids();const extra=[].concat(...ow.map(supWorks));P.hidden=!(extra.length||realOwner);P.replaceChildren(el("h3",{class:"mh-t",text:"🌟 أعمال وتجارب مضافة"}),realOwner?el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضيفي عملًا أو تجربة"):null,el("div",{class:"sw-l"},...extra.map(workCard)));return;}
     M.hidden=true;P.hidden=false;const u=supSt.sel;const pr=profiles[u]||{};const ws=supWorks(u);const name=s(pr.name)||(ws[0]&&s(ws[0].who))||"مشرف/ة";const gov=s(pr.gov)||(ws[0]&&s(ws[0].gov));
     P.replaceChildren(el("div",{class:"mh-h"},el("button",{class:"btn s ghost",type:"button",onclick:()=>{supSt.sel=null;renderSupPeople();}},"→ كل المشرفين"),el("span",{class:"mh-av",text:initials(name)}),el("div",null,el("span",{class:"eyebrow",text:"أعمال وتجارب"}),el("h2",{text:name}),el("p",{class:"muted",text:"مشرف/ة تقنية المعلومات"+(gov?" · محافظة "+gov:"")}))),
       u===myId?el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضف/أضيفي عملًا أو تجربة"):null,
-      ws.length?el("div",{class:"sw-l"},...ws.map(workCard)):emptyBox("لا توجد أعمال بعد",u===myId?"ابدأ/ئي بإضافة أول عمل أو تجربة لتظهر في أيقونتك.":""));return;}
-  M.hidden=true;P.hidden=true;$("#supPeopleSec").hidden=false;$("#supStatsBar").hidden=false;G.replaceChildren();
+      ws.length?el("div",{class:"sw-l"},...ws.map(workCard)):emptyBox("لا توجد أعمال بعد",u===myId?"ابدأ/ئي بإضافة أول عمل أو تجربة لتظهر في أيقونتك.":""),supBadgeSection(u,supBadgeStats()));$("#supBdgSec").hidden=true;return;}
+  M.hidden=true;P.hidden=true;$("#supPeopleSec").hidden=false;$("#supStatsBar").hidden=false;G.replaceChildren();const BS=supBadgeStats();supBadgeIcons.cache=BS;$("#supBdgSec").hidden=false;renderSupBadgeBoard(BS);
   /* بطاقة «أيقونتي» للمشرف الداخل */
   const ME=$("#supMe");ME.replaceChildren();
   if(realOwner){ME.append(el("div",{class:"card sp-mebar"},el("span",{class:"av star",text:"⭐"}),el("div",{class:"tx"},el("b",{text:"أيقونتك: أ. منيرة الحراصي"}),el("small",{text:"أضيفي تجاربك وأعمالك لتظهر في أيقونتك"})),el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضيفي تجربة أو عملًا"),el("button",{class:"btn s",type:"button",onclick:()=>{supSt.sel="munira";renderSupPeople();}},"فتح أيقونتي")));}
-  else if(mineIsSup){const me=profiles[myId];const c=supWorks(myId).length;ME.append(el("div",{class:"card sp-mebar"},el("span",{class:"av",text:initials(me.name)}),el("div",{class:"tx"},el("b",{text:"مرحبًا "+s(me.name)+" · هذه أيقونتك"}),el("small",{text:(me.gov?"محافظة "+me.gov+" · ":"")+(c?c+" عمل منشور باسمك":"لم تُضف أعمالًا بعد؛ ابدأ/ئي بأول تجربة")})),el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضف/أضيفي تجربة أو عملًا"),c?el("button",{class:"btn s",type:"button",onclick:()=>{supSt.sel=myId;renderSupPeople();}},"عرض أعمالي"):null));}
+  else if(mineIsSup){const me=profiles[myId];const c=supWorks(myId).length;ME.append(el("div",{class:"card sp-mebar"},el("span",{class:"av",text:initials(me.name)}),el("div",{class:"tx"},el("b",{text:"مرحبًا "+s(me.name)+" · هذه أيقونتك"}),el("small",{text:(me.gov?"محافظة "+me.gov+" · ":"")+(c?c+" عمل منشور باسمك":"لم تُضف أعمالًا بعد؛ ابدأ/ئي بأول تجربة")}),el("small",{class:"sp-mybdg"},"🏅 شاراتك: "+supEarned(BS[myId]).length+" من "+SUP_BDG.length+" ",supBadgeIcons(myId,BS))),el("button",{class:"btn pri",type:"button",onclick:openSupAdd},"+ أضف/أضيفي تجربة أو عملًا"),c?el("button",{class:"btn s",type:"button",onclick:()=>{supSt.sel=myId;renderSupPeople();}},"عرض أعمالي"):null));}
   else if(myId){ME.append(el("div",{class:"card sp-mebar warn"},el("span",{class:"av",text:"👤"}),el("div",{class:"tx"},el("b",{text:"لتظهر لك أيقونة خاصة باسمك"}),el("small",{text:"حدِّد/ي صفتك «مشرف/ة» ومحافظتك في بياناتك."})),el("button",{class:"btn pri",type:"button",onclick:()=>{pendingAfterProfile=()=>renderSupPeople();openProfile();}},"تحديث بياناتي")));}
   else{ME.append(el("div",{class:"card sp-mebar warn"},el("span",{class:"av",text:"👤"}),el("div",{class:"tx"},el("b",{text:"سجّل/ي الدخول لتظهر لك أيقونة خاصة باسمك"}),el("small",{text:"بعد التسجيل بصفة «مشرف/ة» تضيف تجاربك وأعمالك بضغطة واحدة."}))));}
   /* الأيقونات: أيقونتي أولًا، ثم المشرفة، ثم البقية أبجديًا */
@@ -2336,9 +2377,9 @@ function renderSupPeople(){const G=$("#supPeople");if(!G)return;const gf=$("#sup
   const list=supPeople();if(mineIsSup&&!list.some(o=>o.uid===myId))list.push({uid:myId,name:s(profiles[myId].name),gov:s(profiles[myId].gov)});
   list.sort((a,b)=>(b.uid===myId)-(a.uid===myId)||a.name.localeCompare(b.name,"ar"));
   const mine=list.filter(o=>o.uid===myId),others=list.filter(o=>o.uid!==myId);
-  mine.filter(o=>!gf||o.gov===gf).forEach(o=>G.append(supIcon({key:o.uid,name:o.name,gov:o.gov,count:supWorks(o.uid).length,me:true})));
+  mine.filter(o=>!gf||o.gov===gf).forEach(o=>G.append(supIcon({key:o.uid,uid:o.uid,name:o.name,gov:o.gov,count:supWorks(o.uid).length,me:true})));
   if(!gf||gf==="جنوب الباطنة")G.append(supIcon({key:"munira",name:"أ. منيرة الحراصي",gov:"جنوب الباطنة",count:munCount,star:true,me:realOwner}));
-  others.filter(o=>!gf||o.gov===gf).forEach(o=>G.append(supIcon({key:o.uid,name:o.name,gov:o.gov,count:supWorks(o.uid).length})));
+  others.filter(o=>!gf||o.gov===gf).forEach(o=>G.append(supIcon({key:o.uid,uid:o.uid,name:o.name,gov:o.gov,count:supWorks(o.uid).length})));
   renderSupStatsBar();}
 function renderSupMuniraLists(){const B=$("#supBul");if(B){B.replaceChildren(...BULLETINS.map(b=>el("a",{class:"card mb",href:b.f,target:"_blank",rel:"noopener"},el("img",{src:b.img,alt:"",loading:"lazy"}),el("b",{text:"النشرة "+b.n+": "+b.t}),el("small",{class:"muted",text:b.kind}))));}
   const F=$("#supFlash");if(F){F.replaceChildren();FLASHES.forEach(f=>F.append(flashCard(f)));}}
@@ -3601,14 +3642,14 @@ function printCert(u,b){
   A.append(el("div",{class:"cert",style:"--bc:"+b.c},
     el("div",{class:"cert-in"},
       el("img",{src:"img/logo-512.png",alt:"",class:"cert-logo"}),
-      el("div",{class:"cert-org",text:"«منصة أثر» · مجتمع ممارسة مهني لمعلمي ومعلمات تقنية المعلومات"}),
+      el("div",{class:"cert-org",text:b.sup?"«منصة أثر» · مساحة المشرفين · Supervisors' Space":"«منصة أثر» · مجتمع ممارسة مهني لمعلمي ومعلمات تقنية المعلومات"}),
       el("h1",{text:"شهادة شكر وتقدير"}),
       el("p",{class:"cert-l",text:"تتقدّم «منصة أثر» بخالص الشكر والتقدير إلى"}),
       el("div",{class:"cert-name",text:profName(u)}),
       profSchool(u)?el("div",{class:"cert-sch",text:profSchool(u)}):null,
       el("p",{class:"cert-l",text:"تقديرًا لعطائه/ا وحصوله/ا على شارة"}),
       el("div",{class:"cert-b"},el("span",{text:b.ic}),el("b",{text:b.t})),
-      el("p",{class:"cert-d",text:b.d+"، إسهامًا في نشر الممارسات المتميزة وصناعة الأثر في تعلّم الطلبة."}),
+      el("p",{class:"cert-d",text:b.d+(b.sup?"، إسهامًا في تبادل الخبرات الإشرافية ودعم مجتمع الممارسة.":"، إسهامًا في نشر الممارسات المتميزة وصناعة الأثر في تعلّم الطلبة.")}),
       el("div",{class:"cert-slogan",text:"معًا نُلهم... لنصنع أثرًا"}),
       el("div",{class:"cert-sign"},
         el("div",null,el("b",{text:"أ. منيرة الحراصي"}),el("small",{text:"مشرفة تقنية المعلومات"})),
