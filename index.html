@@ -1108,6 +1108,7 @@ body.no-en .en{display:none!important}
 .sw-g{padding:16px 18px;margin-bottom:12px}.sw-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}.sw-h div{display:flex;flex-direction:column}.sw-h .tag{margin-inline-start:auto}.sw-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.sw-i{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.sw-i h4{margin:2px 0}.sw-i p{margin:0;line-height:1.8;font-size:14px}.sw-i .atts{display:flex;gap:6px;flex-wrap:wrap}.sw-i .atts img,.sw-i .atts .file{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .sup-space{padding:20px 22px;margin-top:16px;border:2px dashed #c9962e;display:flex;flex-direction:column;gap:10px}.ss-h{display:flex;gap:12px;align-items:center}.ss-h h2{margin:0}.ss-h p{margin:2px 0 0}#supLock[hidden],#supIn[hidden]{display:none!important}.wa-req{background:#25d366;color:#fff;border-color:#25d366;align-self:flex-start}
 .sup-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.sup-rooms .room{text-decoration:none;color:var(--ink)}#supGovF{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+#adminBody[hidden],#adminDeny[hidden],#supAll[hidden],#supLockCard[hidden]{display:none!important}.g-note{font-size:13px;color:#6b5a2e;background:#fff8e6;border:1px solid #f0d49a;border-radius:10px;padding:6px 10px;margin:2px 0}[hidden].g-tch,[hidden].pr-tch{display:none!important}
 </style>
 </head>
 <body>
@@ -1130,6 +1131,7 @@ body.no-en .en{display:none!important}
       <a href="#discuss" data-v="discuss">💬 غرفة النقاش</a>
       <a href="#ld" data-v="ld">🤝 الاحتياجات التعليمية</a>
       <a href="#supervisor" data-v="supervisor" class="star">⭐ ركن الإشراف</a>
+      <a href="#admin" data-v="admin" class="star owner-only">⚙️ إدارة المنصة</a>
     </nav>
   </div>
 </header>
@@ -1353,19 +1355,36 @@ body.no-en .en{display:none!important}
   </section>
 
   <!-- SUPERVISOR -->
+  <section class="view" id="v-admin">
+    <div class="card ghead"><div><span class="eyebrow">⚙️ إدارة المنصة</span><h2>إدارة المنصة</h2><p class="muted">خاصة بفريق إدارة المنصة: أ. منيرة الحراصي · أ. عبير اليحمدي · أ. نجلاء الزدجالي.</p></div></div>
+    <div class="card empty" id="adminDeny" hidden><h3>🔒 هذه الصفحة خاصة بفريق إدارة المنصة</h3><p>إن كنتِ من الفريق فسجّلي الدخول، أو اطلبي من صاحبة المنصة إضافتك إلى فريق الإدارة.</p></div>
+    <div id="adminBody">
+    <div class="card sup-owner owner-only" id="supOwner"><b>🔐 رمز مرور ركن الإشراف ورقم طلبات الانضمام</b><span class="sm muted" id="supState"></span>
+      <form id="supSetForm" class="sl-f" novalidate><input id="supNew" type="text" autocomplete="off" placeholder="رمز مرور جديد"><button class="btn s pri" type="submit">حفظ الرمز</button></form>
+      <form id="supWaForm" class="sl-f" novalidate><input id="supWa" type="tel" inputmode="numeric" placeholder="رقم واتساب لطلبات الانضمام، مثل 96899999999"><button class="btn s" type="submit">حفظ الرقم</button></form>
+      <small class="muted">الرمز الحالي الافتراضي هو الذي اخترتِه؛ يُحفظ مشفّرًا ويمكنك تغييره متى شئتِ، فيُطلب من المشرفين إدخاله من جديد.</small></div>
+      <div class="actions"><a class="btn" href="#needs">🎯 الاحتياجات التدريبية والمقترحات ←</a><a class="btn" href="#supervisor">⭐ ركن الإشراف ←</a></div>
+      <div class="sec" id="supStats"></div>
+    </div>
+  </section>
   <section class="view" id="v-supervisor">
     <div class="card ghead">
       <div>
         <span class="eyebrow">ركن الإشراف</span>
         <h2>مساحة المشرفين والمشرفات</h2>
-        <p class="muted" style="max-width:72ch">تجارب المشرفين ونشراتهم التربوية وأعمالهم بأسمائهم ومحافظاتهم، متاحة للاستفادة العامة. ويدخل المشرفون «مساحة المشرفين» برمز مرور لإضافة أعمالهم والنقاش في غرفهم الخاصة.</p>
+        <p class="muted" style="max-width:72ch">ركن خاص بمشرفي ومشرفات تقنية المعلومات: تجاربهم ونشراتهم التربوية وأعمالهم بأسمائهم ومحافظاتهم، وغرف نقاش خاصة بهم.</p>
       </div>
     </div>
-    <div class="card sup-owner owner-only" id="supOwner"><b>🔐 إعدادات مساحة المشرفين</b><span class="sm muted" id="supState"></span>
-      <form id="supSetForm" class="sl-f" novalidate><input id="supNew" type="text" autocomplete="off" placeholder="رمز مرور جديد"><button class="btn s pri" type="submit">حفظ الرمز</button></form>
-      <form id="supWaForm" class="sl-f" novalidate><input id="supWa" type="tel" inputmode="numeric" placeholder="رقم واتساب لطلبات الانضمام، مثل 96899999999"><button class="btn s" type="submit">حفظ الرقم</button></form>
-      <small class="muted">الرمز الحالي الافتراضي هو الذي اخترتِه؛ يُحفظ مشفّرًا ويمكنك تغييره متى شئتِ، فيُطلب من المشرفين إدخاله من جديد.</small></div>
 
+    <div class="card sup-lock" id="supLockCard">
+      <div class="sl-ic">🔐</div><h2>ركن الإشراف خاص بالمشرفين والمشرفات</h2>
+      <p class="muted">أدخل/ي رمز المرور الذي زوّدتك به صاحبة المنصة؛ لتجد تجارب المشرفين وأعمالهم وغرف نقاشهم.</p>
+      <form id="supForm" class="sl-f" novalidate><input id="supPass" type="password" autocomplete="off" placeholder="رمز المرور" aria-label="رمز مرور ركن الإشراف"><button class="btn pri" type="submit">دخول</button></form>
+      <p class="err" id="supErr"></p>
+      <p class="sm muted">ليس لديك رمز؟ أرسل/ي طلب انضمام عبر واتساب، وستصلك رمز المرور.</p>
+      <a class="btn wa-req" id="supReq" target="_blank" rel="noopener noreferrer">💬 طلب الانضمام عبر واتساب</a>
+    </div>
+    <div id="supAll" hidden>
     <div class="card mh-card">
       <div class="mh-h"><span class="mh-av">⭐</span><div><span class="eyebrow">أعمال المشرفة</span><h2>أ. منيرة الحراصي</h2><p class="muted">مشرفة تقنية المعلومات · محافظة جنوب الباطنة</p></div><a class="btn yt" href="https://youtube.com/@mm_53" target="_blank" rel="noopener noreferrer">▶ قناة مُعين على يوتيوب</a></div>
       <h3 class="mh-t">📰 النشرات التوجيهية</h3><div class="bul-grid" id="supBul"></div>
@@ -1377,17 +1396,10 @@ body.no-en .en{display:none!important}
     <div class="sec"><div class="sec-h"><div><h2>أعمال المشرفين والمشرفات</h2><p>تجارب إشرافية ونشرات تربوية ومبادرات، كلٌّ باسم صاحبه ومحافظته</p></div><select id="supGovF" aria-label="تصفية حسب المحافظة"><option value="">كل المحافظات</option></select></div><div id="supContrib"></div></div>
 
     <div class="card sup-space" id="supSpace">
-      <div class="ss-h"><span class="sl-ic">🔐</span><div><h2>مساحة المشرفين</h2><p class="muted">لإضافة أعمالك ونشراتك، والنقاش مع الزملاء المشرفين في غرف خاصة.</p></div></div>
-      <div id="supLock">
-        <form id="supForm" class="sl-f" novalidate><input id="supPass" type="password" autocomplete="off" placeholder="رمز المرور" aria-label="رمز مرور مساحة المشرفين"><button class="btn pri" type="submit">دخول</button></form>
-        <p class="err" id="supErr"></p>
-        <p class="sm muted">ليس لديك رمز؟ أرسل/ي طلب انضمام إلى صاحبة المنصة عبر واتساب، وستصلك رمز المرور.</p>
-        <a class="btn wa-req" id="supReq" target="_blank" rel="noopener noreferrer">💬 طلب الانضمام عبر واتساب</a>
-      </div>
-      <div id="supIn" hidden>
-        <div class="actions" style="margin:0"><button class="btn pri" type="button" id="supAdd">+ أضف/أضيفي عملًا أو نشرة</button><button class="btn s ghost" type="button" id="supOut">خروج من المساحة</button></div>
-        <h3 class="mh-t">💬 غرف نقاش المشرفين</h3><div class="sup-rooms" id="supRooms"></div>
-      </div>
+      <div class="ss-h"><span class="sl-ic">⭐</span><div><h2>مساحة المشرفين</h2><p class="muted">أضف/أضيفي أعمالك ونشراتك لتظهر باسمك ومحافظتك، وناقش/ي الزملاء في الغرف الخاصة.</p></div></div>
+      <div class="actions" style="margin:0"><button class="btn pri" type="button" id="supAdd">+ أضف/أضيفي عملًا أو نشرة</button><button class="btn s ghost" type="button" id="supOut">خروج من الركن</button></div>
+      <h3 class="mh-t">💬 غرف نقاش المشرفين</h3><div class="sup-rooms" id="supRooms"></div>
+    </div>
     </div>
   </section>
 
@@ -1540,10 +1552,12 @@ body.no-en .en{display:none!important}
     <div class="gtime" id="gGateTime"></div>
     <div class="gnote" id="gNoAuth" hidden>سجّل/ي الدخول بحساب Google (Gmail) لتشارك/ي تجاربك وتناقش/ي الزملاء والزميلات. ويمكنك أيضًا تصفح المنصة كزائر.<div style="text-align:center;margin-top:12px"><button type="button" class="gbtn" style="width:100%" onclick="__signIn()">🔑 الدخول بحساب Google</button></div></div>
     <form id="gForm" novalidate>
+      <label for="g_role">الصفة<select id="g_role" required><option value="" selected disabled>اختر/ي الصفة</option><option value="معلم">معلم تقنية معلومات</option><option value="معلمة">معلمة تقنية معلومات</option><option value="مشرف">مشرف تقنية معلومات</option><option value="مشرفة">مشرفة تقنية معلومات</option><option value="أخصائي">أخصائي/ة احتياجات تعليمية</option></select></label>
       <label for="g_name">الاسم الكامل<input id="g_name" autocomplete="name" placeholder="مثال: منيرة الحراصي" required></label>
-      <label for="g_school">اسم المدرسة<input id="g_school" placeholder="مثال: مدرسة ... للتعليم الأساسي" required></label>
-      <label for="g_role">الصفة<select id="g_role"><option value="" selected disabled>اختر/ي الصفة</option><option value="معلم">معلم تقنية معلومات</option><option value="معلمة">معلمة تقنية معلومات</option><option value="مشرفة">مشرفة</option><option value="مشرف">مشرف</option><option value="أخصائي">أخصائي/ة احتياجات تعليمية</option></select></label>
-      <div><div style="font-weight:700;font-size:14.5px;margin-bottom:6px">الصفوف التي تدرّسها (اختياري)</div><div class="gchecks" id="gGrades"></div></div>
+      <label for="g_school" class="g-tch">اسم المدرسة<input id="g_school" placeholder="مثال: مدرسة ... للتعليم الأساسي"></label>
+      <label for="g_gov">المحافظة<select id="g_gov" required><option value="" selected disabled>اختر/ي المحافظة</option><option>مسقط</option><option>ظفار</option><option>مسندم</option><option>البريمي</option><option>الداخلية</option><option>شمال الباطنة</option><option>جنوب الباطنة</option><option>جنوب الشرقية</option><option>شمال الشرقية</option><option>الظاهرة</option><option>الوسطى</option></select></label>
+      <p class="g-note">✍️ يظهر اسمك و<span id="gNoteX">مدرستك ومحافظتك</span> مع أعمالك ومشاركاتك حفظًا لحقوقك.</p>
+      <div class="g-tch"><div style="font-weight:700;font-size:14.5px;margin-bottom:6px">الصفوف التي تدرّسها (اختياري)</div><div class="gchecks" id="gGrades"></div></div>
       <p class="err" id="gErr"></p>
       <button class="gbtn" type="submit" id="gGo">دخول المنصة</button>
     </form>
@@ -1582,12 +1596,14 @@ body.no-en .en{display:none!important}
 <dialog id="dProfile" aria-labelledby="prTitle" style="max-width:520px">
   <div class="dh"><h2 id="prTitle">بياناتك في المنصة</h2><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
   <div class="db">
-    <p class="sm muted" style="margin-bottom:12px">يظهر اسمك ومدرستك مع تجاربك ومشاركاتك.</p>
+    <p class="sm muted" style="margin-bottom:12px">يظهر اسمك وصفتك ومدرستك (للمعلم/ة) ومحافظتك مع أعمالك ومشاركاتك حفظًا للحقوق.</p>
     <form id="prForm" novalidate>
       <div class="f">
+        <label for="pr_role">الصفة<select id="pr_role"><option value="معلم">معلم تقنية معلومات</option><option value="معلمة">معلمة تقنية معلومات</option><option value="مشرف">مشرف تقنية معلومات</option><option value="مشرفة">مشرفة تقنية معلومات</option><option value="أخصائي">أخصائي/ة احتياجات تعليمية</option></select></label>
+        <label for="pr_gov">المحافظة<select id="pr_gov"><option value="" selected disabled>اختر/ي المحافظة</option><option>مسقط</option><option>ظفار</option><option>مسندم</option><option>البريمي</option><option>الداخلية</option><option>شمال الباطنة</option><option>جنوب الباطنة</option><option>جنوب الشرقية</option><option>شمال الشرقية</option><option>الظاهرة</option><option>الوسطى</option></select></label>
         <label class="full" for="pr_name">الاسم<input id="pr_name" required autocomplete="name"></label>
-        <label class="full" for="pr_school">المدرسة<input id="pr_school" required></label>
-        <div class="full"><div style="font-size:14px;font-weight:600;margin-bottom:6px">الصفوف التي تدرّسها</div><div class="checks" id="prGrades"></div></div>
+        <label class="full pr-tch" for="pr_school">المدرسة<input id="pr_school"></label>
+        <div class="full pr-tch"><div style="font-size:14px;font-weight:600;margin-bottom:6px">الصفوف التي تدرّسها</div><div class="checks" id="prGrades"></div></div>
       </div>
       <p class="err" id="prErr"></p>
       <div class="actions"><button class="btn pri" type="submit">حفظ</button></div>
@@ -1825,7 +1841,7 @@ function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString("ar-OM",{day:"numeric",month:"long"});}catch(e){return "";}}
 function initial(name){return (s(name).trim().charAt(0))||"؟";}
 function profName(uid){const p=profiles[uid];return p&&p.name?s(p.name):"عضو المجتمع";}
-function profSchool(uid){const p=profiles[uid];return p&&p.school?s(p.school):"";}
+function profSchool(uid){const p=profiles[uid];if(!p)return "";const gov=s(p.gov);if(/^مشرف/.test(s(p.role)))return s(p.role)+" تقنية المعلومات"+(gov?" · محافظة "+gov:"");return (p.school?s(p.school):"")+(gov?(p.school?" · ":"")+gov:"");}
 function delBtn(fn,label){const b=el("button",{class:"btn s danger",type:"button",text:label||"حذف"});let armed=false,tm;b.addEventListener("click",ev=>{ev.stopPropagation();if(!armed){armed=true;b.classList.add("armed");b.textContent="اضغط/ي للتأكيد";tm=setTimeout(()=>{armed=false;b.classList.remove("armed");b.textContent=label||"حذف";},3500);}else{clearTimeout(tm);fn();}});return b;}
 function writeErr(err){const c=err&&err.code;if(c==="permission_denied")return myId?"ليست لديك صلاحية لهذا الإجراء.":"سجّل/ي الدخول بحساب Google أولًا.";if(c==="unavailable")return "لا يوجد اتصال بالإنترنت الآن؛ حاول/ي لاحقًا.";if(c==="invalid_argument"){readOnly=true;return "حسابك في المنصة بصلاحية مشاهدة فقط. اطلب/ي من المشرفة دعوتك بصلاحية تتيح الإضافة.";}if(c==="quota_exceeded")return "امتلأت مساحة المنصة؛ يرجى إبلاغ المشرفة.";if(c==="resource_exhausted")return "طلبات كثيرة في وقت قصير، حاول/ي بعد لحظات.";return "تعذر الحفظ الآن، تحقق/ي من الاتصال وحاول/ي مرة أخرى.";}
 function linkify(text){const frag=document.createDocumentFragment();s(text).split(/(https?:\/\/[^\s]+)/g).forEach(part=>{if(/^https?:\/\//.test(part))frag.append(el("a",{href:part,target:"_blank",rel:"noopener noreferrer",text:part}));else frag.append(part);});return frag;}
@@ -1857,7 +1873,7 @@ function route(){
   else if(/^room-[a-z0-9-]+$/.test(h)){v="room";st.room=h.slice(5);}
   else if(h==="ideas"){v="needs";setTimeout(()=>{const t=document.getElementById("ideasSec");if(t)t.scrollIntoView();},40);}
   else if(h==="ld-list"){v="ld";setTimeout(()=>{const t=document.getElementById("ld-list");if(t)t.scrollIntoView();},30);}
-  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges","assist"].includes(h))v=h;
+  else if(["home","tools","practices","ld","supervisor","discuss","needs","resources","basma","inspire","links","grades","badges","assist","admin"].includes(h))v=h;
   else if(h==="initiatives")v="supervisor";
   else if(h==="assess")v="assess";
   else if(h==="bulletins"){v="bulletins";renderBulletins();}
@@ -1870,6 +1886,7 @@ function route(){
   if(v==="assess")renderAssess();
   if(v==="basma")renderBasma();
   if(v==="assist")renderAssist();
+  if(v==="admin")renderAdmin();
   if(v==="inspire")renderInspire();
   if(v==="links")renderLinks();
 }
@@ -1933,13 +1950,14 @@ const HM_TILES=[
   {ic:"🎯",t:"الاحتياجات التدريبية",h:"#needs",c:"#b5487a"},
   {ic:"🔗",t:"روابط مهمة",d:"نور · إجادة · مورد…",h:"#links",c:"#2a7f7a"},
   {ic:"🏅",t:"النقاط والشارات",d:"الأكثر تفاعلًا وشاراتي",h:"#badges",c:"#c9962e"},
-  {ic:"⭐",t:"ركن الإشراف",h:"#supervisor",c:"#9a6b12"},
+  {ic:"⭐",t:"ركن الإشراف",d:"خاص بالمشرفين والمشرفات",h:"#supervisor",c:"#9a6b12"},
+  {ic:"⚙️",t:"إدارة المنصة",d:"لفريق الإدارة فقط",h:"#admin",c:"#4a5568",own:true},
   {ic:"🟢",t:"مجموعة واتساب",d:"انضم/ي إلى مجتمعنا",wa:true,c:"#25a35a"}
 ];
 function renderHomeTiles(){const T=$("#hmTiles");if(!T)return;T.replaceChildren();const ps=tPractices();
   const cnt={"#ld":ps.filter(p=>p.type==="ld").length,"#practices":ps.length,"#inspire":tInits().length+showcase.filter(x=>!x.kind).length,"#discuss":new Set(allMsgs().map(m=>m.room).filter(r=>/^g\d/.test(r))).size,"#bulletins":BULLETINS.length+FLASHES.length};
   try{cnt["#ideas"]=allIdeas().filter(x=>s(x.text).trim()).length;}catch(e){}
-  HM_TILES.forEach(t=>{const kids=[el("span",{class:"ic",text:t.ic}),el("b",{text:t.t}),t.d?el("small",{text:t.d}):null,cnt[t.h]?el("span",{class:"ct num",text:String(cnt[t.h])}):null];
+  HM_TILES.forEach(t=>{if(t.own&&!isOwner)return;const kids=[el("span",{class:"ic",text:t.ic}),el("b",{text:t.t}),t.d?el("small",{text:t.d}):null,cnt[t.h]?el("span",{class:"ct num",text:String(cnt[t.h])}):null];
     if(t.wa){T.append(el("div",{class:"hm-t wa",style:"--c:"+t.c},...kids,el("span",{class:"wa-a"},el("a",{class:"btn s wa-btn",href:"https://chat.whatsapp.com/CZARRaJUVJ87n2joAWdo0s",target:"_blank",rel:"noopener noreferrer"},"انضمام"),el("button",{class:"btn s",type:"button",id:"waQrBtn",onclick:()=>{$("#imgTitle").textContent="مجموعة «منصة أثر» على واتساب";$("#imgBig").src="img/whatsapp-qr.png";$("#imgBig").style.maxHeight="70vh";$("#imgActs").replaceChildren();$("#dImg").showModal();}},"QR"))));}
     else T.append(el("a",{class:"hm-t",href:t.h,style:"--c:"+t.c},...kids));});}
 function renderHomeStats(){const S=$("#hmStats");if(!S)return;S.replaceChildren();const ps=tPractices();
@@ -2257,7 +2275,7 @@ const SUP_ROOMS=[["sup-general","💬 النقاش العام بين المشر�
 let SUP={h:SUP_DEF,wa:"",loaded:false};let scAtts=[];
 async function supHash(t){t="athar-sup|"+s(t).trim().toUpperCase();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))|0;return "x"+(h>>>0).toString(16);}}
 function supOk(){if(isOwner)return true;if(!SUP.h)return true;try{return localStorage.getItem("athar-sup")===SUP.h;}catch(e){return false;}}
-function renderSupLock(){const ok=supOk();const L=$("#supLock"),I=$("#supIn");if(L)L.hidden=ok;if(I)I.hidden=!ok;
+function renderSupLock(){const ok=supOk();const L=$("#supLockCard"),I=$("#supAll");if(L)L.hidden=ok;if(I)I.hidden=!ok;
   const stt=$("#supState");if(stt)stt.textContent=SUP.h===SUP_DEF?"· الرمز: الافتراضي الذي اخترتِه":SUP.h?"· رمز مخصّص مفعّل":"· المساحة مفتوحة بلا رمز";
   const msg="السلام عليكم، أنا (الاسم) مشرف/ة تقنية المعلومات بمحافظة (...)، أرغب في الانضمام إلى مساحة المشرفين في منصة أثر وأطلب رمز المرور.";
   const R=$("#supReq");if(R)R.href="https://wa.me/"+(SUP.wa||"")+"?text="+encodeURIComponent(msg);
@@ -2277,7 +2295,7 @@ function renderSupContrib(){const G=$("#supContrib");if(!G)return;G.replaceChild
         el("div",{class:"actions"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},"فتح ↗"):null,(x.uid===myId||isOwner)?delBtn(async()=>{try{const ref=db.doc("practices/"+x.uid);const cur=await ref.get();const d=cur.exists?Object.assign({},cur.data()):{};const items=Object.assign({},d.items||{});delete items[String(x.pid).split(":").pop()];await ref.set(Object.assign(d,{items,updatedAt:new Date().toISOString()}));toast("حُذف العمل");}catch(e){toast("تعذّر الحذف");}}):null));}))));});}
 (function(){const F=$("#supGovF"),S=$("#sc_gov");GOVS.forEach(g=>{F.append(el("option",{value:g,text:g}));S.append(el("option",{value:g,text:g}));});S.value="جنوب الباطنة";F.addEventListener("change",renderSupContrib);})();
 $("#supForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("#supPass").value;$("#supErr").textContent="";if(!v)return;
-  const h=await supHash(v);if(h===SUP.h){try{localStorage.setItem("athar-sup",h);}catch(_){}$("#supPass").value="";toast("مرحبًا بك في مساحة المشرفين ⭐");renderSupLock();}else $("#supErr").textContent="رمز المرور غير صحيح.";});
+  const h=await supHash(v);if(h===SUP.h){try{localStorage.setItem("athar-sup",h);}catch(_){}$("#supPass").value="";toast("مرحبًا بك في ركن الإشراف ⭐");renderSupMine();renderSupContrib();renderSupLock();}else $("#supErr").textContent="رمز المرور غير صحيح.";});
 $("#supOut").addEventListener("click",()=>{try{localStorage.removeItem("athar-sup");}catch(_){}renderSupLock();});
 $("#supSetForm").addEventListener("submit",async e=>{e.preventDefault();if(!isOwner||!db)return;const v=$("#supNew").value.trim();if(v.length<4){toast("اختاري رمزًا من 4 أحرف أو أكثر");return;}
   try{const h=await supHash(v);await db.doc("site/sup").set({h,wa:SUP.wa,updatedAt:new Date().toISOString()});$("#supNew").value="";toast("حُفظ رمز المرور 🔐");}catch(err){toast("تعذّر الحفظ");}});
@@ -2469,6 +2487,7 @@ $("#q").addEventListener("input",e=>{st.q=e.target.value.trim();renderPractices(
 $("#fGrade").addEventListener("change",e=>{st.grade=e.target.value;renderPractices();});
 $("#fSource").addEventListener("change",e=>{st.source=e.target.value;renderPractices();});
 
+function renderAdmin(){const ok=isOwner;$("#adminDeny").hidden=ok;$("#adminBody").hidden=!ok;if(!ok)return;renderSupLock();try{renderStats();renderTeam();}catch(e){console.error(e);}}
 function renderSupervisor(){renderSupLock();renderSupMine();renderSupContrib();
   const M=$("#models");M.replaceChildren();
   const ms=allPractices().filter(p=>p.src==="model");
@@ -2645,10 +2664,12 @@ $("#needForm").addEventListener("submit",async e=>{e.preventDefault();$("#needEr
 async function delNeed(uid,id){try{const ref=db.doc("needs/"+uid);const cur=await ref.get();if(!cur.exists)return;const doc=Object.assign({},cur.data());const items=Object.assign({},doc.items||{});delete items[id];await ref.set(Object.assign(doc,{items}));toast("حُذف الاحتياج");}catch(err){toast(writeErr(err));}}
 
 /* ---------- Profile ---------- */
-function openProfile(){const p=profiles[myId]||{};$("#pr_name").value=s(p.name);$("#pr_school").value=s(p.school);const G=$("#prGrades");G.replaceChildren();for(let g=1;g<=12;g++){const id="prg"+g;G.append(el("label",{for:id},el("input",{type:"checkbox",id,value:String(g),checked:Array.isArray(p.grades)&&p.grades.includes(g)}),String(g)));}$("#prErr").textContent="";$("#dProfile").showModal();}
-$("#prForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("#pr_name").value.trim(),school=$("#pr_school").value.trim();if(!name||!school){$("#prErr").textContent="اكتب/ي الاسم والمدرسة.";return;}
+function prRole(){const sup=isSupRole($("#pr_role").value);document.querySelectorAll("#prForm .pr-tch").forEach(e=>e.hidden=sup);}
+$("#pr_role").addEventListener("change",prRole);
+function openProfile(){const p=profiles[myId]||{};$("#pr_name").value=s(p.name);$("#pr_school").value=s(p.school);$("#pr_role").value=s(p.role)||"معلم";$("#pr_gov").value=s(p.gov)||"";setTimeout(prRole,0);const G=$("#prGrades");G.replaceChildren();for(let g=1;g<=12;g++){const id="prg"+g;G.append(el("label",{for:id},el("input",{type:"checkbox",id,value:String(g),checked:Array.isArray(p.grades)&&p.grades.includes(g)}),String(g)));}$("#prErr").textContent="";$("#dProfile").showModal();}
+$("#prForm").addEventListener("submit",async e=>{e.preventDefault();const role=$("#pr_role").value,sup=isSupRole(role),gov=$("#pr_gov").value,name=$("#pr_name").value.trim(),school=sup?"":$("#pr_school").value.trim();if(!name||!gov||(!sup&&!school)){$("#prErr").textContent=sup?"اكتب/ي الاسم واختر/ي المحافظة.":"اكتب/ي الاسم والمدرسة واختر/ي المحافظة.";return;}
   const grades=[...document.querySelectorAll("#prGrades input:checked")].map(i=>Number(i.value));
-  try{await db.doc("profiles/"+myId).set(Object.assign({name,school,grades,role:s((profiles[myId]||{}).role),updatedAt:new Date().toISOString()},realOwner?{sup:true}:{}));$("#dProfile").close();toast("حُفظت بياناتك");const f=pendingAfterProfile;pendingAfterProfile=null;if(f)f();}
+  try{await db.doc("profiles/"+myId).set(Object.assign({name,school,grades:sup?[]:grades,role,gov,updatedAt:new Date().toISOString()},realOwner?{sup:true}:{}));$("#dProfile").close();toast("حُفظت بياناتك");const f=pendingAfterProfile;pendingAfterProfile=null;if(f)f();}
   catch(err){$("#prErr").textContent=writeErr(err);}
 });
 
@@ -3620,12 +3641,15 @@ function renderTeam(){
 async function saveTeam(ids){try{await db.doc("site/team").set({ids:[...new Set(ids)],updatedAt:new Date().toISOString()});toast("حُدّث فريق الإدارة");}catch(err){toast(writeErr(err));}}
 
 /* ---------- Sign-in gate ---------- */
+function isSupRole(r){return /^مشرف/.test(s(r));}
+function gateRole(){const sup=isSupRole($("#g_role").value);document.querySelectorAll("#gForm .g-tch").forEach(e=>e.hidden=sup);$("#gNoteX").textContent=sup?"صفتك ومحافظتك":"مدرستك ومحافظتك";}
+$("#g_role").addEventListener("change",gateRole);
 let gateDecided=false,booted=false;
 function guestFlag(v){try{if(v===undefined)return sessionStorage.getItem("athar_guest")==="1";sessionStorage.setItem("athar_guest",v?"1":"0");}catch(e){return false;}}
 function showGate(force){
   const G=$("#gGrades");if(!G.childNodes.length)for(let g=1;g<=12;g++){const id="gg"+g;G.append(el("label",{for:id},el("input",{type:"checkbox",id,value:String(g)}),String(g)));}
   const p=(myId&&profiles[myId])||{};
-  $("#g_name").value=s(p.name);$("#g_school").value=s(p.school);if(p.role)$("#g_role").value=s(p.role);
+  $("#g_name").value=s(p.name);$("#g_school").value=s(p.school);if(p.role)$("#g_role").value=s(p.role);if(p.gov)$("#g_gov").value=s(p.gov);gateRole();
   document.querySelectorAll("#gGrades input").forEach(i=>i.checked=Array.isArray(p.grades)&&p.grades.includes(Number(i.value)));
   const noAuth=!db||!myId;$("#gNoAuth").hidden=!noAuth;$("#gForm").hidden=noAuth;$("#gErr").textContent="";
   try{const d=new Date(),h=d.getHours();$("#gGateTime").textContent=(h>=4&&h<12?"صباح الخير":"مساء الخير")+" · "+d.toLocaleDateString("ar-OM",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+d.toLocaleTimeString("ar-OM",{hour:"numeric",minute:"2-digit"});}catch(e){}
@@ -3643,11 +3667,12 @@ function decideGate(){
 }
 $("#gGuest").addEventListener("click",()=>{guestFlag(true);hideGate();});
 $("#gForm").addEventListener("submit",async e=>{e.preventDefault();
-  const name=$("#g_name").value.trim(),school=$("#g_school").value.trim(),role=$("#g_role").value;
-  if(!name||!school){$("#gErr").textContent="اكتب/ي الاسم واسم المدرسة للدخول.";return;}
+  const name=$("#g_name").value.trim(),role=$("#g_role").value,gov=$("#g_gov").value,sup=isSupRole(role);const school=sup?"":$("#g_school").value.trim();
+  if(!role){$("#gErr").textContent="اختر/ي الصفة أولًا: معلم/ة أو مشرف/ة.";return;}
+  if(!name||!gov||(!sup&&!school)){$("#gErr").textContent=sup?"اكتب/ي الاسم واختر/ي المحافظة.":"اكتب/ي الاسم والمدرسة واختر/ي المحافظة.";return;}
   const grades=[...document.querySelectorAll("#gGrades input:checked")].map(i=>Number(i.value));
   $("#gGo").disabled=true;$("#gGo").textContent="جارٍ الدخول...";
-  try{await db.doc("profiles/"+myId).set(Object.assign({name,school,role,grades,updatedAt:new Date().toISOString()},realOwner?{sup:true}:{}));
+  try{await db.doc("profiles/"+myId).set(Object.assign({name,school,role,gov,grades:sup?[]:grades,updatedAt:new Date().toISOString()},realOwner?{sup:true}:{}));
     hideGate();toast("أهلًا بك "+name+" في منصة أثر");}
   catch(err){$("#gErr").textContent=writeErr(err)+" يمكنك التصفح كزائر.";}
   finally{$("#gGo").disabled=false;$("#gGo").textContent="دخول المنصة";}
