@@ -1820,6 +1820,18 @@ const TYPES=[
 const OLD_TYPES=[{k:"practical",t:"التعلم العملي",c:"#2f7dbd"},{k:"coop",t:"التعلم التعاوني",c:"#3d8a4f"},{k:"fair",t:"إشراك جميع الطلبة",c:"#d0662b"},{k:"formative",t:"التقويم أثناء الحصة",c:"#8a6d1f"},{k:"assess",t:"التقويم الختامي",c:"#c07a12"},{k:"ai",t:"توظيف الذكاء الاصطناعي",c:"#1f6f9e"},{k:"games",t:"الألعاب والأدوات التفاعلية",c:"#9e3f8a"},{k:"ct",t:"التفكير الحاسوبي",c:"#4b5fb0"},{k:"project",t:"التعلم بالمشروع",c:"#5e7f2a"},{k:"citizen",t:"المواطنة الرقمية",c:"#2a7f7a"},{k:"reinforce",t:"التعزيز وإدارة الصف",c:"#b5487a"},{k:"flipped",t:"الصف المقلوب",c:"#2d6fb0"},{k:"lab",t:"إدارة المختبر",c:"#6b6b6b"},{k:"initiative",t:"مبادرة",c:"#c9962e"}];
 const TY=Object.fromEntries([...TYPES,...OLD_TYPES].map(t=>[t.k,t]));
 const NEED_CATS=["توظيف الذكاء الاصطناعي في التعليم","تصميم أنشطة تفاعلية (Wordwall، Blooket، Quizizz)","أدوات التقويم المستمر وتصميم المهام","التمايز وتفريد التعلم","دعم الطلبة ذوي الاحتياجات التعليمية","التمهيد الفعال وإدارة زمن الحصة","إدارة مختبر الحاسوب","البرمجة والتفكير الحاسوبي","التصميم ثلاثي الأبعاد (Tinkercad)","قواعد البيانات والجداول الحسابية","الشبكات والأمن الرقمي","تصميم مواقع الويب","منصة نور والمحتوى الرقمي","مهارات المستقبل في التدريس"];
+const SHOW_STATIC=[
+ {id:"st-g7-net-1-3",title:"شبكات الحاسوب التفاعلية · الدرس 1-3",by:"الأستاذ نوح السيابي",grades:[7],kind:"",file:"works/g7-networks-1-3.html",dlname:"درس-شبكات-الحاسوب-1-3-السابع.html",btn:"فتح الدرس التفاعلي 🎮",order:20,
+  desc:"درس تفاعلي للصف السابع: 6 بطاقات قلّابة لمحتوى الدرس (الهيكليات، النماذج، حزم البيانات) و6 ألعاب تفاعلية، مع مؤقت 10 دقائق وعجلة اختيار للطلبة ونقاط تحفيزية."},
+ {id:"st-g7-repair-2-3",title:"اختيار الحاسوب وإصلاح الأنظمة · الدرس 2-3",by:"الأستاذ نوح السيابي",grades:[7],kind:"",file:"works/g7-computer-repair-2-3.html",dlname:"درس-اختيار-الحاسوب-وإصلاح-الأنظمة-2-3-السابع.html",btn:"فتح الدرس التفاعلي 🎮",order:21,
+  desc:"درس تفاعلي للصف السابع: بطاقات ملخص الدرس و6 تحديات (مستشار الأجهزة، طبيب الأعطال، محاكي مدير المهام، الشحن الآمن، صح أم خطأ، مختبر التوجيه للذكاء الاصطناعي)."},
+ {id:"st-g7-citizen-3-3",title:"المواطنة الرقمية والأمان الذكي · الدرس 3-3",by:"الأستاذ نوح السيابي",grades:[7],kind:"",file:"works/g7-digital-citizenship-3-3.html",dlname:"درس-المواطنة-الرقمية-3-3-السابع.html",btn:"فتح الدرس التفاعلي 🎮",order:22,
+  desc:"درس تفاعلي للصف السابع: بطاقات المواطنة الرقمية وحماية البيانات ومعايير الموثوقية والملكية الفكرية وآداب الإنترنت، و6 ألعاب منها «محقق الأخبار المزيفة»."},
+ {id:"st-g10-webkeys",title:"لوحة مفاتيح الويب الذكية · وسوم HTML",by:"أ. منيرة الحراصي · مشرفة تقنية المعلومات",grades:[10],kind:"",link:"https://moeom.my.canva.site/dagy1w3ve1u",pdf:"works/web-keyboard-g10.pdf",btn:"فتح اللوحة التفاعلية ↗",order:23,
+  desc:"وسيلة تفاعلية للصف العاشر (الفصل الدراسي الأول) لترسيخ وسوم HTML الأساسية بطريقة عملية وتعاونية قائمة على المنافسة والتحدي، مع دليل يوضّح الهدف وطريقة الاستخدام."},
+ {id:"st-grade-analyzer",title:"محلل الدرجات لمادة تقنية المعلومات",by:"الأستاذة فاطمة العوفي",grades:[],kind:"tool",link:"https://script.google.com/macros/s/AKfycbwPRJs3H7bwb4E3T2v5HvncoU834jL5ttpsHKG7CTpdkIu8x0_SmRhY1N_gUbwxTTQ_Cw/exec",btn:"فتح محلل الدرجات ↗",order:24,
+  desc:"أداة لتحليل درجات الطلبة في مادة تقنية المعلومات وقراءة نتائجهم بسرعة لدعم قرارات المتابعة والمعالجة."}];
+function mergeShow(list){const ids=new Set(list.map(x=>x.id));return list.concat(SHOW_STATIC.filter(x=>!ids.has(x.id))).sort((a,b)=>(Number(a.order)||99)-(Number(b.order)||99));}
 const TOOLS=[
   {f:"tools/timer-zikra.html",name:"مؤقت-الوقت-ذكرى-السعدي.html",t:"مؤقت الوقت",m:"⏰",by:"المعلمة ذكرى السعدي",d:"ست توقيتات من 30 ثانية إلى 10 دقائق، بشخصية مرحة ونجوم تتناقص وتنبيه صوتي واحتفال عند انتهاء الوقت.",c:"#6c5ce7"},
   {f:"tools/picker.html",name:"اختيار-الأسماء-منصة-أثر.html",t:"اختيار الأسماء",m:"🎯",by:"منصة أثر",d:"اختيار عشوائي عادل لأسماء الطلبة دون تكرار حتى يُختار الجميع، يُلصق من Excel."},
@@ -1864,7 +1876,7 @@ const roomKey=(g,lesson)=>"g"+g+"-"+hash(g+"|"+normL(lesson));
 
 /* ---------- State ---------- */
 let db=null,user=null,assets=null,myId=null,isOwner=false,realOwner=false,team=[],readOnly=false;
-let polls=[],downloads=null,showcase=[],profiles={},practiceDocs={},talkDocs={},models=[],initiatives=[],needDocs={},myNeedsDoc=null;
+let polls=[],downloads=null,showcase=mergeShow([]),profiles={},practiceDocs={},talkDocs={},models=[],initiatives=[],needDocs={},myNeedsDoc=null;
 const loaded={polls:false,profiles:false,practices:false,talk:false,models:false,initiatives:false,showcase:false};
 let SEM=1;try{SEM=Number(localStorage.getItem("athar-sem"))||(new Date().getMonth()>=1&&new Date().getMonth()<=6?2:1);}catch(e){}
 const SEM_N={1:"الأول",2:"الثاني"};
@@ -2043,7 +2055,7 @@ function renderInspire(){const G=$("#inGrades"),L=$("#inList");if(!G||!L)return;
   const card=(x,teacher)=>{const file=/^(ferdous|works)\/[a-z0-9-]+\.html$/.test(s(x.file))?s(x.file):null;const game=!!file&&file.startsWith("works/");const link=safeUrl(x.link)||file;const gs=gradesOf(x);
     return el("div",{class:"card in-c"},el("div",{class:"in-top"},el("span",{class:"tag v",text:teacher?"مبادرة معلم/ة":"عمل مميز"}),gs.length?el("span",{class:"sm muted",text:gs.map(g=>"الصف "+GN[g]).join("، ")}):null),
       el("h3",{text:s(x.title)}),el("div",{class:"by",text:teacher?(profName(x.uid)+(profSchool(x.uid)?" · "+profSchool(x.uid):"")):s(x.by)}),x.desc?el("p",{class:"sm",text:s(x.desc)}):null,
-      el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},file?(game?"فتح اللعبة 🎮":"فتح الكتاب 📖"):"زيارة ↗"):null,file&&typeof downloads!=="undefined"&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,
+      el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer"},s(x.btn)||(file?(game?"فتح اللعبة 🎮":"فتح الكتاب 📖"):"زيارة ↗")):null,/^works\/[a-z0-9-]+\.pdf$/.test(s(x.pdf))?el("a",{class:"btn s",href:x.pdf,target:"_blank",rel:"noopener"},"📄 الدليل PDF"):null,file&&typeof downloads!=="undefined"&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,
         teacher&&(x.uid===myId||isOwner)?el("button",{class:"btn s",type:"button",onclick:()=>openInitT(x)},"تعديل"):null,teacher&&(x.uid===myId||isOwner)?delBtn(()=>delPractice(x)):null,
         !teacher&&(isOwner||x.uid&&x.uid===myId)?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null));};
   const gl=st.inG?[st.inG]:[1,2,3,4,5,6,7,8,9,10,11,12];let any=false;
@@ -2957,7 +2969,7 @@ function showCard(x){
   const kt=x.kind==="workshop"?"ورشة ودليل":x.kind==="tool"?"أداة صفية":"إبداع من الميدان";
   return el("div",{class:"card init show"},el("div",{class:"cover"},el("b",{text:s(x.title)}),host?el("span",{text:host}):null),
     el("div",{class:"bd"},el("div",{class:"tagrow"},el("span",{class:"tag g",text:kt}),gl?el("span",{class:"tag v",text:gl}):null),el("div",{class:"by",text:s(x.by)}),el("p",{class:"sm",style:"white-space:pre-wrap",text:s(x.desc)}),anonNote(x.by)),
-    el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer",text:file?(game?"فتح اللعبة 🎮":"فتح الكتاب"):x.kind==="workshop"?"فتح الورشة":x.kind==="tool"?"فتح الأداة":"فتح المنصة"}):null,file&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,(isOwner||x.uid&&x.uid===myId)?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null,(isOwner||x.uid&&x.uid===myId)?delBtn(()=>delShow(x)):null));
+    el("div",{class:"ft"},link?el("a",{class:"btn s pri",href:link,target:"_blank",rel:"noopener noreferrer",text:s(x.btn)||(file?(game?"فتح اللعبة 🎮":"فتح الكتاب"):x.kind==="workshop"?"فتح الورشة":x.kind==="tool"?"فتح الأداة":"فتح المنصة")}):null,/^works\/[a-z0-9-]+\.pdf$/.test(s(x.pdf))?el("a",{class:"btn s",href:x.pdf,target:"_blank",rel:"noopener"},"📄 الدليل PDF"):null,file&&downloads?el("button",{class:"btn s",type:"button",onclick:ev=>dlFile(file,s(x.dlname)||"book.html",ev.currentTarget)},"⬇ تنزيل"):null,(isOwner||x.uid&&x.uid===myId)?el("button",{class:"btn s",type:"button",onclick:()=>openShow(x)},"تعديل"):null,(isOwner&&!/^st-/.test(s(x.id))||x.uid&&x.uid===myId)?delBtn(()=>delShow(x)):null));
 }
 function renderShowcase(){
   const H=$("#homeShow");H.replaceChildren();const gr=showcase.filter(x=>!x.kind);if(!gr.length)H.append(emptyBox(loaded.showcase?"لا توجد موارد بعد":"جارٍ التحميل…",""));gr.forEach(x=>H.append(showCard(x)));
@@ -3847,7 +3859,7 @@ buildStatic();route();renderAll();
   sub("practices","practices",snap=>{practiceDocs={};snap.docs.forEach(d=>practiceDocs[d.id]=d.data());});
   sub("talk","talk",snap=>{talkDocs={};snap.docs.forEach(d=>talkDocs[d.id]=d.data());});
   sub("models","models",snap=>{models=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(n(a.order)||99)-(n(b.order)||99));});
-  sub("showcase","showcase",snap=>{showcase=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(n(a.order)||99)-(n(b.order)||99));});
+  sub("showcase","showcase",snap=>{showcase=mergeShow(snap.docs.map(d=>Object.assign({id:d.id},d.data())));});
   db.doc("site/sup").onSnapshot(d=>{const x=d&&d.exists?(d.data()||{}):{};SUP.h=typeof x.h==="string"&&x.h?x.h:SUP_DEF;SUP.wa=s(x.wa);SUP.loaded=true;const w=$("#supWa");if(w&&!w.value)w.value=SUP.wa;if(location.hash==="#supervisor")renderSupLock();},()=>{SUP.loaded=true;});
   db.doc("site/team").onSnapshot(d=>{team=d&&d.exists&&Array.isArray((d.data()||{}).ids)?d.data().ids.map(String):[];const was=isOwner;isOwner=realOwner||(!!myId&&team.includes(myId));document.body.classList.toggle("is-owner",isOwner);if(!was&&isOwner&&!realOwner)toast("أهلًا بك في فريق إدارة المنصة");renderAll();},()=>{});
   setTimeout(markVisit,4000);
