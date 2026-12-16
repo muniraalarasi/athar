@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المعلم الذكية · منصة أثر</title>
+<style>
+:root{--teal:#0e7c78;--navy:#163f52;--gold:#c9962e;--ink:#1d2b33;--muted:#5f7480;--line:#d9e4e7;--paper:#fff;--bg:#f3f8f8;
+--l1:#b5487a;--l2:#2f7dbd;--l3:#0e8a5f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+button,input,select,textarea{font:inherit}
+header{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:22px}
+header .cr{font-size:13px;opacity:.92;line-height:1.7}
+header .cr b{color:#ffe7a6}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.s{padding:5px 10px;font-size:14px}
+.btn.on{background:var(--navy);color:#fff}
+header .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(22,63,82,.05)}
+h2{margin:0 0 10px;font-size:20px;color:var(--navy)}
+.muted{color:var(--muted)}.sm{font-size:14px}
+.lv{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;border:0}
+.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.legend span{font-size:14px}
+.students{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.st{display:flex;align-items:center;gap:6px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:#fbfdfd}
+.st.abs{opacity:.45;text-decoration:line-through}
+.st .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st .x{border:0;background:none;color:#b33;cursor:pointer;font-size:16px}
+.st .at{border:0;background:none;cursor:pointer;font-size:18px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:150px}
+.big{font-size:clamp(34px,7vw,80px);font-weight:900;text-align:center;margin:12px 0;min-height:1.3em;color:var(--navy)}
+.big.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.grp{border-radius:18px;padding:12px;border:2px solid var(--line);background:#fff}
+.grp h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.grp ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.grp li{display:flex;justify-content:space-between;gap:6px;align-items:center;font-weight:700}
+.pts{display:flex;gap:4px;align-items:center}
+.pts b{min-width:34px;text-align:center;font-size:20px;color:var(--gold)}
+.lead{display:flex;flex-direction:column;gap:6px}
+.lead .r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#fbfdfd;border:1px solid var(--line)}
+.lead .r .n{flex:1;font-weight:800}
+.lead .bar{height:10px;background:var(--line);border-radius:99px;flex:2;overflow:hidden}
+.lead .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f2c94c)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.task{border-radius:18px;padding:14px;color:#fff}
+.task h3{margin:0 0 6px;font-size:20px}
+.task textarea{background:rgba(255,255,255,.95);color:var(--ink);min-height:110px}
+.task .show{font-size:clamp(18px,2.4vw,26px);font-weight:700;line-height:1.7;white-space:pre-wrap}
+.timer{font-size:clamp(60px,14vw,150px);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--navy)}
+.timer.end{color:#c0392b;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+.hide{display:none!important}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:13px;line-height:1.9}
+footer b{color:var(--teal)}
+.badge-mark{position:fixed;bottom:8px;left:8px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--navy);z-index:20}
+body.proj{font-size:20px}
+body.proj nav,body.proj .noproj{display:none!important}
+.toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;z-index:50;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;border-radius:2px;animation:cff linear forwards}
+@keyframes cff{to{transform:translateY(105vh) rotate(720deg);opacity:.3}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🧑‍🏫 لوحة المعلم الذكية</h1>
+    <div class="cr">تراعي التمايز بثلاثة مستويات بمسميات ولايات عُمان<br>إعداد: <b>أ. منيرة الحراصي</b> · مشرفة مادة تقنية المعلومات · محافظة جنوب الباطنة · <b>منصة أثر</b></div>
+  </div>
+  <div class="bar">
+    <select id="cls" aria-label="الصف" style="width:auto;min-width:150px"></select>
+    <button class="btn s" id="addCls">+ صف جديد</button>
+    <button class="btn s" id="projBtn">🖥️ وضع العرض</button>
+  </div>
+</header>
+<nav id="tabs">
+  <button class="btn on" data-t="students">👥 طلابي والمستويات</button>
+  <button class="btn" data-t="picker">🎯 اختيار عشوائي</button>
+  <button class="btn" data-t="groups">🏰 مجموعات الولايات</button>
+  <button class="btn" data-t="stars">⭐ النجوم والتعزيز</button>
+  <button class="btn" data-t="tasks">📋 مهام التمايز</button>
+  <button class="btn" data-t="timer">⏱️ المؤقت</button>
+  <button class="btn" data-t="backup">💾 حفظ ونقل</button>
+</nav>
+<main>
+  <div class="legend card noproj sm">
+    <span><button class="lv lv1">🏰 نزوى</button> مستوى الدعم</span>
+    <span><button class="lv lv2">⛵ صور</button> المستوى الأساسي</span>
+    <span><button class="lv lv3">🌄 عبري</button> المستوى المتقدم</span>
+    <span class="muted">· اضغط/ي على مستوى الطالب لتغييره · ✅/🚫 للحضور</span>
+  </div>
+
+  <section id="t-students">
+    <div class="card noproj">
+      <h2>➕ إضافة الطلبة</h2>
+      <p class="sm muted">الصق/ي الأسماء (اسم في كل سطر)، ويمكن النسخ من Excel. تُحفظ البيانات على جهازك فقط ولا تُرسل إلى أي مكان.</p>
+      <textarea id="names" rows="4" placeholder="طالب 1&#10;طالب 2&#10;طالب 3"></textarea>
+      <div class="row" style="margin-top:8px">
+        <select id="newLv"><option value="2">المستوى الافتراضي: ⛵ صور (أساسي)</option><option value="1">🏰 نزوى (دعم)</option><option value="3">🌄 عبري (متقدم)</option></select>
+        <button class="btn pri" id="addNames">إضافة إلى الصف</button>
+        <button class="btn" id="allPresent">الكل حاضر ✅</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="stTitle">طلاب الصف</h2>
+      <div class="students" id="stList"></div>
+    </div>
+  </section>
+
+  <section id="t-picker" class="hide">
+    <div class="card">
+      <h2>🎯 اختيار عشوائي عادل (دون تكرار حتى يُختار الجميع)</h2>
+      <div class="row noproj">
+        <select id="pkLv"><option value="0">من جميع المستويات</option><option value="1">🏰 نزوى فقط</option><option value="2">⛵ صور فقط</option><option value="3">🌄 عبري فقط</option></select>
+        <button class="btn" id="pkReset">🔄 بداية جديدة</button>
+      </div>
+      <div class="big" id="pkOut">؟</div>
+      <div style="text-align:center"><button class="btn gold" id="pkGo" style="font-size:24px;padding:14px 40px">اختر/ي طالبًا 🎲</button></div>
+      <p class="sm muted" style="text-align:center" id="pkLeft"></p>
+      <div class="row" style="justify-content:center;gap:8px" id="pkStar"></div>
+    </div>
+  </section>
+
+  <section id="t-groups" class="hide">
+    <div class="card noproj">
+      <h2>🏰 مجموعات بأسماء ولايات عُمان</h2>
+      <div class="row">
+        <label class="sm">عدد المجموعات <input type="number" id="gN" min="2" max="12" value="4"></label>
+        <select id="gMode">
+          <option value="mix">متنوعة المستويات (كل مجموعة فيها نزوى وصور وعبري)</option>
+          <option value="same">متجانسة (كل مجموعة من مستوى واحد)</option>
+        </select>
+        <button class="btn pri" id="gMake">كوّن/ي المجموعات</button>
+      </div>
+    </div>
+    <div class="groups" id="gOut"></div>
+  </section>
+
+  <section id="t-stars" class="hide">
+    <div class="card">
+      <h2>⭐ لوحة التعزيز</h2>
+      <div class="row noproj"><select id="stMode"><option value="students">للطلبة</option><option value="groups">للمجموعات</option></select><button class="btn" id="stReset">تصفير النقاط</button></div>
+      <div class="lead" id="lead" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="t-tasks" class="hide">
+    <div class="card">
+      <h2>📋 مهام التمايز لهذه الحصة</h2>
+      <p class="sm muted noproj">اكتب/ي مهمة لكل مستوى، ثم اضغط/ي «عرض على السبورة».</p>
+      <div class="tasks" id="tasks"></div>
+      <div class="row noproj" style="margin-top:10px"><button class="btn pri" id="tkShow">🖥️ عرض على السبورة</button><button class="btn" id="tkEdit">✏️ تعديل</button></div>
+    </div>
+  </section>
+
+  <section id="t-timer" class="hide">
+    <div class="card">
+      <h2>⏱️ المؤقت</h2>
+      <div class="row noproj" id="tmPresets"></div>
+      <div class="timer" id="tmOut">05:00</div>
+      <div class="row" style="justify-content:center"><button class="btn pri" id="tmGo">▶ تشغيل</button><button class="btn" id="tmReset">↺ إعادة</button></div>
+      <p class="sm muted" style="text-align:center">نصيحة تمايز: امنح/ي 🏰 نزوى دقيقتين إضافيتين عند الحاجة.</p>
+    </div>
+  </section>
+
+  <section id="t-backup" class="hide">
+    <div class="card">
+      <h2>💾 حفظ ونقل بيانات صفوفي</h2>
+      <p class="sm muted">البيانات محفوظة تلقائيًا في هذا المتصفح على جهازك. لنقلها إلى جهاز آخر: نزّل/ي النسخة الاحتياطية ثم افتحها هناك.</p>
+      <div class="row"><button class="btn pri" id="bkSave">⬇️ تنزيل نسخة احتياطية</button><label class="btn" style="text-align:center">⬆️ استعادة نسخة<input type="file" id="bkLoad" accept=".json" hidden></label><button class="btn" id="delCls" style="color:#b33">🗑️ حذف الصف الحالي</button></div>
+    </div>
+  </section>
+</main>
+<footer>
+  لوحة المعلم الذكية · تراعي التمايز (🏰 نزوى · ⛵ صور · 🌄 عبري)<br>
+  إعداد: <b>أ. منيرة الحراصي</b> · مشرفة مادة تقنية المعلومات · محافظة جنوب الباطنة<br>
+  منصة أثر · مجتمع ممارسة مهني لمعلمي ومعلمات تقنية المعلومات · muniraalarasi.github.io/athar
+</footer>
+<div class="badge-mark">إعداد: أ. منيرة الحراصي · منصة أثر</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var LV={1:{n:"نزوى",ic:"🏰",d:"دعم",c:"lv1"},2:{n:"صور",ic:"⛵",d:"أساسي",c:"lv2"},3:{n:"عبري",ic:"🌄",d:"متقدم",c:"lv3"}};
+var WILAYAT=["مسقط","نزوى","صحار","صلالة","صور","عبري","الرستاق","بهلاء","إبراء","خصب","البريمي","نخل","سمائل","بركاء","المصنعة","الحمراء","أدم","مطرح","السويق","هيماء"];
+var GCOL=["#0e7c78","#2f7dbd","#b5487a","#c9962e","#6a3f9e","#0e8a5f","#d0662b","#163f52","#8a6d1f","#3f7d2a","#9b3d3d","#2a6f8f"];
+var KEY="athar-teacher-board-v1";
+var D=load();
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.classes)return x;}catch(e){}return {classes:[{id:uid(),name:"صفي الأول",students:[],groups:[],gpts:{},tasks:{1:"",2:"",3:""},picked:[]}],cur:0};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){toast("تعذّر الحفظ على هذا الجهاز");}}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function C(){if(!D.classes[D.cur])D.cur=0;return D.classes[D.cur];}
+function $(id){return document.getElementById(id);}
+function h(tag,attrs){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="text")e.textContent=attrs[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.appendChild(typeof c==="string"?document.createTextNode(c):c);}return e;}
+function toast(t){var T=$("toast");T.textContent=t;T.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){T.classList.remove("on");},1800);}
+function confetti(){var cs=["#0e7c78","#c9962e","#b5487a","#2f7dbd","#0e8a5f"];for(var i=0;i<50;i++){var d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=cs[i%cs.length];d.style.animationDuration=(1.4+Math.random()*1.6)+"s";document.body.appendChild(d);(function(x){setTimeout(function(){x.remove();},3500);})(d);}}
+function lvBtn(s){var l=LV[s.lv||2];return h("button",{class:"lv "+l.c,title:"اضغط/ي لتغيير المستوى",onclick:function(){s.lv=(s.lv||2)%3+1;save();renderStudents();}},l.ic+" "+l.n);}
+
+/* ---------- الصفوف ---------- */
+function renderClasses(){var S=$("cls");S.innerHTML="";D.classes.forEach(function(c,i){var o=h("option",{value:String(i)},c.name);if(i===D.cur)o.selected=true;S.appendChild(o);});}
+$("cls").addEventListener("change",function(e){D.cur=Number(e.target.value);save();renderAll();});
+$("addCls").addEventListener("click",function(){var n=prompt("اسم الصف (مثل: السابع 2)");if(!n)return;D.classes.push({id:uid(),name:n.trim(),students:[],groups:[],gpts:{},tasks:{1:"",2:"",3:""},picked:[]});D.cur=D.classes.length-1;save();renderAll();toast("أُضيف الصف "+n);});
+$("delCls").addEventListener("click",function(){if(D.classes.length<2){toast("يلزم صف واحد على الأقل");return;}if(!confirm("حذف الصف «"+C().name+"» وكل بياناته من هذا الجهاز؟"))return;D.classes.splice(D.cur,1);D.cur=0;save();renderAll();});
+
+/* ---------- الطلبة ---------- */
+$("addNames").addEventListener("click",function(){var lv=Number($("newLv").value)||2;var ns=$("names").value.split(/\r?\n|\t/).map(function(x){return x.trim();}).filter(Boolean);if(!ns.length){toast("اكتب/ي الأسماء أولًا");return;}var have=C().students.map(function(s){return s.name;});var n=0;ns.forEach(function(x){if(have.indexOf(x)<0){C().students.push({id:uid(),name:x,lv:lv,pr:true,pts:0});n++;}});$("names").value="";save();renderAll();toast("أُضيف "+n+" طالب/ة");});
+$("allPresent").addEventListener("click",function(){C().students.forEach(function(s){s.pr=true;});save();renderStudents();toast("سُجّل حضور الجميع ✅");});
+function renderStudents(){var L=$("stList");L.innerHTML="";var st=C().students;var c={1:0,2:0,3:0};st.forEach(function(s){c[s.lv||2]++;});
+  $("stTitle").textContent="طلاب «"+C().name+"» ("+st.length+") · 🏰 "+c[1]+" · ⛵ "+c[2]+" · 🌄 "+c[3];
+  if(!st.length){L.appendChild(h("p",{class:"muted"},"لا يوجد طلبة بعد. أضف/أضيفي الأسماء من الأعلى."));return;}
+  st.forEach(function(s,i){L.appendChild(h("div",{class:"st"+(s.pr===false?" abs":"")},h("button",{class:"at",title:"الحضور",onclick:function(){s.pr=s.pr===false;save();renderStudents();}},s.pr===false?"🚫":"✅"),h("span",{class:"nm",title:s.name},s.name),lvBtn(s),h("button",{class:"x noproj",title:"حذف",onclick:function(){if(confirm("حذف "+s.name+"؟")){st.splice(i,1);save();renderAll();}}},"✕")));});}
+
+/* ---------- الاختيار العشوائي ---------- */
+function pool(){var lv=Number($("pkLv").value);var c=C();c.picked=c.picked||[];return c.students.filter(function(s){return s.pr!==false&&(!lv||(s.lv||2)===lv)&&c.picked.indexOf(s.id)<0;});}
+function pkInfo(){var p=pool();$("pkLeft").textContent=p.length?("متبقٍّ "+p.length+" طالب/ة لم يُختاروا بعد"):"اختير الجميع 🎉 اضغط/ي «بداية جديدة»";}
+$("pkGo").addEventListener("click",function(){var p=pool();var out=$("pkOut");if(!p.length){out.textContent="اختير الجميع 🎉";pkInfo();return;}var t=0;var spin=setInterval(function(){var r=p[Math.floor(Math.random()*p.length)];out.textContent=r.name;if(++t>14){clearInterval(spin);var w=p[Math.floor(Math.random()*p.length)];C().picked.push(w.id);save();out.textContent=LV[w.lv||2].ic+" "+w.name;out.classList.remove("pop");void out.offsetWidth;out.classList.add("pop");pkInfo();
+  var S=$("pkStar");S.innerHTML="";S.appendChild(h("button",{class:"btn gold",onclick:function(){w.pts=(w.pts||0)+1;save();toast("⭐ +1 لـ "+w.name);confetti();}},"⭐ +1 نجمة لـ "+w.name));}},70);});
+$("pkReset").addEventListener("click",function(){C().picked=[];save();$("pkOut").textContent="؟";$("pkStar").innerHTML="";pkInfo();toast("بدأت جولة جديدة");});
+$("pkLv").addEventListener("change",pkInfo);
+
+/* ---------- المجموعات ---------- */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+$("gMake").addEventListener("click",function(){var c=C();var st=c.students.filter(function(s){return s.pr!==false;});if(st.length<2){toast("أضف/أضيفي الطلبة أولًا");return;}
+  var n=Math.max(2,Math.min(12,Number($("gN").value)||4));var mode=$("gMode").value;var names=shuffle(WILAYAT.slice()).slice(0,n);var G=names.map(function(w){return {name:w,ids:[]};});
+  if(mode==="mix"){var by=[3,2,1].map(function(l){return shuffle(st.filter(function(s){return (s.lv||2)===l;}));});var k=0;by.forEach(function(arr){arr.forEach(function(s){G[k%n].ids.push(s.id);k++;});});}
+  else{var lvs=[1,2,3].filter(function(l){return st.some(function(s){return (s.lv||2)===l;});});var per={};lvs.forEach(function(l){per[l]=[];});G.forEach(function(g,i){var l=lvs[i%lvs.length];g.lv=l;per[l].push(g);});lvs.forEach(function(l){var arr=shuffle(st.filter(function(s){return (s.lv||2)===l;}));arr.forEach(function(s,i){per[l][i%per[l].length].ids.push(s.id);});});G=G.filter(function(g){return g.ids.length;});}
+  c.groups=G;c.gpts={};save();renderGroups();toast("تكوّنت "+G.length+" مجموعات");});
+function renderGroups(){var O=$("gOut");O.innerHTML="";var c=C();if(!c.groups||!c.groups.length){O.appendChild(h("div",{class:"card muted"},"لم تُكوَّن مجموعات بعد. اختر/ي العدد والنوع ثم «كوّن/ي المجموعات»."));return;}
+  c.groups.forEach(function(g,i){var col=GCOL[i%GCOL.length];var ul=h("ul");g.ids.forEach(function(id){var s=c.students.find(function(x){return x.id===id;});if(s)ul.appendChild(h("li",null,h("span",null,s.name),h("span",{class:"lv "+LV[s.lv||2].c,style:"font-size:12px"},LV[s.lv||2].ic+" "+LV[s.lv||2].n)));});
+    O.appendChild(h("div",{class:"grp",style:"border-color:"+col},h("h3",{style:"color:"+col},h("span",null,"🏰 مجموعة "+g.name+(g.lv?" · "+LV[g.lv].n:"")),h("span",{class:"pts"},h("button",{class:"btn s",onclick:function(){c.gpts[g.name]=(c.gpts[g.name]||0)+1;save();renderGroups();renderLead();}},"⭐+"),h("b",null,String(c.gpts[g.name]||0)))),ul));});}
+
+/* ---------- النجوم ---------- */
+function renderLead(){var L=$("lead");L.innerHTML="";var c=C();var rows;if($("stMode").value==="groups"){rows=(c.groups||[]).map(function(g){return {n:"🏰 "+g.name,v:c.gpts[g.name]||0,inc:function(d){c.gpts[g.name]=Math.max(0,(c.gpts[g.name]||0)+d);}};});}
+  else rows=c.students.map(function(s){return {n:LV[s.lv||2].ic+" "+s.name,v:s.pts||0,inc:function(d){s.pts=Math.max(0,(s.pts||0)+d);}};});
+  if(!rows.length){L.appendChild(h("p",{class:"muted"},"لا يوجد طلبة أو مجموعات بعد."));return;}
+  rows.sort(function(a,b){return b.v-a.v;});var mx=Math.max(1,rows[0].v);
+  rows.forEach(function(r,i){L.appendChild(h("div",{class:"r"},h("span",null,["🥇","🥈","🥉"][i]&&r.v?["🥇","🥈","🥉"][i]:String(i+1)),h("span",{class:"n"},r.n),h("div",{class:"bar"},h("i",{style:"width:"+Math.round(r.v*100/mx)+"%"})),h("span",{class:"pts"},h("button",{class:"btn s",onclick:function(){r.inc(-1);save();renderLead();}},"−"),h("b",null,String(r.v)),h("button",{class:"btn s gold",onclick:function(){r.inc(1);save();renderLead();if(r.v+1>=mx&&r.v+1>1)confetti();}},"⭐+"))));});}
+$("stMode").addEventListener("change",renderLead);
+$("stReset").addEventListener("click",function(){if(!confirm("تصفير كل النقاط في هذا الصف؟"))return;var c=C();c.students.forEach(function(s){s.pts=0;});c.gpts={};save();renderLead();renderGroups();});
+
+/* ---------- مهام التمايز ---------- */
+var tkShowMode=false;
+function renderTasks(){var T=$("tasks");T.innerHTML="";var c=C();c.tasks=c.tasks||{1:"",2:"",3:""};var bg={1:"#b5487a",2:"#2f7dbd",3:"#0e8a5f"};var ph={1:"مثال: يطبّق الخطوات بالاستعانة ببطاقة مصوّرة.",2:"مثال: ينفّذ المهمة الأساسية كما في كتاب الطالب.",3:"مثال: يضيف لمسة إبداعية ويساعد زميلًا."};
+  [1,2,3].forEach(function(l){var box=h("div",{class:"task",style:"background:"+bg[l]},h("h3",null,LV[l].ic+" "+LV[l].n+" · مستوى "+LV[l].d));
+    if(tkShowMode)box.appendChild(h("div",{class:"show"},c.tasks[l]||"—"));else{var ta=h("textarea",{placeholder:ph[l]});ta.value=c.tasks[l]||"";ta.addEventListener("input",function(){c.tasks[l]=ta.value;save();});box.appendChild(ta);}T.appendChild(box);});}
+$("tkShow").addEventListener("click",function(){tkShowMode=true;renderTasks();});
+$("tkEdit").addEventListener("click",function(){tkShowMode=false;renderTasks();});
+
+/* ---------- المؤقت ---------- */
+var tmTotal=300,tmLeft=300,tmInt=null;
+[1,2,3,5,10,15].forEach(function(m){$("tmPresets").appendChild(h("button",{class:"btn",onclick:function(){setT(m*60);}},m+" د"));});
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function setT(s){clearInterval(tmInt);tmInt=null;tmTotal=tmLeft=s;$("tmGo").textContent="▶ تشغيل";draw();}
+function draw(){var o=$("tmOut");o.textContent=fmt(tmLeft);o.classList.toggle("end",tmLeft===0);}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(t){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18);});}catch(e){}}
+$("tmGo").addEventListener("click",function(){if(tmInt){clearInterval(tmInt);tmInt=null;this.textContent="▶ تشغيل";return;}if(tmLeft===0)tmLeft=tmTotal;this.textContent="⏸ إيقاف";tmInt=setInterval(function(){tmLeft--;draw();if(tmLeft<=0){clearInterval(tmInt);tmInt=null;$("tmGo").textContent="▶ تشغيل";beep();confetti();}},1000);});
+$("tmReset").addEventListener("click",function(){setT(tmTotal);});
+
+/* ---------- النسخ الاحتياطي ---------- */
+$("bkSave").addEventListener("click",function(){var b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});var a=h("a",{href:URL.createObjectURL(b),download:"لوحة-المعلم-نسخة-احتياطية.json"});document.body.appendChild(a);a.click();a.remove();toast("نُزّلت النسخة الاحتياطية");});
+$("bkLoad").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(!x||!x.classes)throw 0;D=x;save();renderAll();toast("استُعيدت بيانات صفوفك ✅");}catch(err){toast("الملف غير صالح");}};r.readAsText(f);e.target.value="";});
+
+/* ---------- التنقل ---------- */
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;[].forEach.call(document.querySelectorAll("#tabs button"),function(x){x.classList.toggle("on",x===b);});[].forEach.call(document.querySelectorAll("main>section"),function(s){s.classList.toggle("hide",s.id!=="t-"+b.dataset.t);});renderAll();});
+$("projBtn").addEventListener("click",function(){document.body.classList.toggle("proj");this.textContent=document.body.classList.contains("proj")?"✖️ إنهاء العرض":"🖥️ وضع العرض";try{if(document.body.classList.contains("proj"))document.documentElement.requestFullscreen();else if(document.fullscreenElement)document.exitFullscreen();}catch(e){}});
+function renderAll(){renderClasses();renderStudents();pkInfo();renderGroups();renderLead();renderTasks();draw();}
+renderAll();
+})();
+</script>
+</body>
+</html>
