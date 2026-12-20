@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الملفات والمجلدات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e8f6ff;--ink:#1b2a4a;--card:#fff;--line:#cfe3f5;--c1:#ff7a59;--c2:#ffb800;--c3:#7c5cff;--c4:#1fb5a0;--c5:#e63946;--good:#1fa95b;--bad:#e63946}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a33;--ink:#f1f5ff;--card:#1c2a4f;--line:#30457a}}
+:root[data-theme="dark"]{--bg:#101a33;--ink:#f1f5ff;--card:#1c2a4f;--line:#30457a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.7;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:clamp(38px,9vw,64px);margin:6px 0;line-height:1.3;text-align:center;color:var(--c3)}
+h2{font-size:clamp(30px,7vw,46px);margin:8px 0;text-align:center}
+.sub{text-align:center;font-size:26px;margin:0 0 12px}
+.hero{font-size:80px;text-align:center;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.card{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:18px;margin:14px 0}
+.goals li{margin:6px 0;font-size:26px}
+.goals ul{padding-inline-start:30px;margin:6px 0}
+.keys{display:flex;justify-content:center;gap:8px;font-size:44px;margin:8px 0;flex-wrap:wrap}
+.keys span{filter:grayscale(1) opacity(.35);transition:.4s}.keys span.on{filter:none;transform:scale(1.25)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.grid .st:last-child{grid-column:1/-1}}
+.st{border:0;border-radius:32px;padding:20px;color:#fff;cursor:pointer;font:inherit;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s}
+.st:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.st .ic{font-size:76px;line-height:1.1}.st .tt{font-size:36px;line-height:1.3}.st .ds{font-size:22px;opacity:.95}
+.st .no{position:absolute;top:10px;inset-inline-start:14px;background:rgba(255,255,255,.9);color:#333;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;font-size:30px}
+.st .kk{position:absolute;top:8px;inset-inline-end:14px;font-size:44px;display:none}.st.done .kk{display:block;animation:pop .6s}
+.st.done{outline:6px solid #fff;outline-offset:-10px}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+.s1{background:var(--c1)}.s2{background:var(--c2);color:#3a2a00}.s3{background:var(--c3)}.s4{background:var(--c4)}.s5{background:var(--c5)}
+.view{display:none}.view.on{display:block}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.btn{font:inherit;font-size:28px;border:0;border-radius:22px;padding:12px 26px;background:var(--c3);color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);margin:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.alt{background:#8894b3}.btn.go{background:var(--good)}
+.row{text-align:center}
+.big{font-size:clamp(28px,6vw,38px);margin:10px 0;line-height:1.7}
+.stage{position:relative;height:200px;background:linear-gradient(#bfe8ff,#fff7d1);border-radius:26px;overflow:hidden;border:4px solid var(--line)}
+.stage .fl{position:absolute;bottom:20px;font-size:72px;animation:bob 1.6s ease-in-out infinite}
+.dots{text-align:center;font-size:30px}
+.opts{display:grid;gap:12px}
+.opt{font:inherit;font-size:28px;padding:16px;border-radius:22px;border:4px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:80px}
+.opt.good{background:var(--good);color:#fff;border-color:var(--good)}.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{text-align:center;font-size:26px;margin-top:10px}
+.prog{text-align:center;font-size:22px;opacity:.8}
+.lv{text-align:center;font-size:30px;border-radius:20px;padding:6px;color:#fff;margin-bottom:6px}
+.lv.e{background:#1fa95b}.lv.m{background:#e69b00}.lv.h{background:#e63946}
+input{font:inherit;font-size:30px;width:100%;padding:14px;border-radius:20px;border:4px solid var(--line);background:var(--card);color:var(--ink);text-align:center;margin:10px 0}
+.cert{background:#fffbe6;color:#5a3d00;border:10px double #d4a017;border-radius:24px;padding:20px;text-align:center}
+.cert .nm{font-size:44px;color:#c1272d;margin:6px 0}
+.pool,.fold{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.chip{font:inherit;font-size:26px;padding:12px 18px;border-radius:20px;border:4px solid var(--c2);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.sel{background:var(--c2);color:#3a2a00;transform:scale(1.08)}.chip:disabled{display:none}
+.fd{font:inherit;font-size:30px;flex:1 1 200px;min-height:170px;border-radius:26px;border:5px dashed var(--c4);background:var(--card);color:var(--ink);cursor:pointer;padding:10px}
+.fi{display:block;font-size:64px}.in{font-size:20px;color:var(--good)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.roles div{background:var(--card);border:4px solid var(--line);border-radius:20px;padding:8px;text-align:center;font-size:24px}
+.flag{display:block;width:min(100%,520px);margin:10px auto;border-radius:12px;border:4px solid var(--line);cursor:pointer;animation:bob 3s ease-in-out infinite}
+#ov{position:fixed;inset:0;background:rgba(10,20,50,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#ov.on{display:flex}
+#ov .box{background:var(--card);border-radius:36px;padding:26px;text-align:center;max-width:520px;animation:pop .6s}
+#ov .em{font-size:110px;line-height:1.1}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ov"><div class="box"><div class="em" id="oe">🎉</div><h2 id="ot"></h2><p class="big" id="op"></p><button class="btn go" id="ob">رائع! 🎈</button></div></div>
+<div class="wrap">
+
+<section class="view on" id="v0">
+ <div class="hero">🧒📁</div>
+ <h1>الملفات والمجلدات</h1>
+ <p class="sub">رحلة غويفة في مدرسة ودام الغاف • الصف الخامس</p>
+ <div class="card goals"><h2>🎯 أهداف الدرس</h2>
+  <ul><li>أُعرّف الملف.</li><li>أُعرّف المجلد.</li><li>أُميّز بين الملف والمجلد.</li><li>أُنشئ مجلدًا وأختار له اسمًا مناسبًا.</li><li>أنقل الملفات إلى المجلد المناسب.</li></ul>
+  <div class="row"><button class="btn alt" id="sayGoals">🔊 اسمع الأهداف</button></div></div>
+ <h2>🗺️ خريطة المحطات</h2>
+ <div class="keys" id="keys"><span>📖</span><span>🧠</span><span>🏆</span><span>🤝</span><span>🇴🇲</span></div>
+ <p class="sub">اجمع المفاتيح الخمسة!</p>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v1"><div class="top"><button class="btn alt" data-home>🏠 الخريطة</button></div><h2>📖 قصة غويفة</h2><div class="body"></div></section>
+<section class="view" id="v2"><div class="top"><button class="btn alt" data-home>🏠 الخريطة</button></div><h2>🧠 التمهيد: لعبة ما أعرفه</h2><div class="body"></div></section>
+<section class="view" id="v3"><div class="top"><button class="btn alt" data-home>🏠 الخريطة</button></div><h2>🏆 مسابقتي الفردية</h2><div class="body"></div></section>
+<section class="view" id="v4"><div class="top"><button class="btn alt" data-home>🏠 الخريطة</button></div><h2>🤝 نتعلم معًا</h2><div class="body"></div></section>
+<section class="view" id="v5"><div class="top"><button class="btn alt" data-home>🏠 الخريطة</button></div><h2>🇴🇲 الولاء للوطن</h2><div class="body"></div></section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let AC;
+function tone(f,d,t,s,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const T=AC.currentTime+(s||0);g.gain.setValueAtTime(v||.15,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.start(T);o.stop(T+d)}catch(e){}}
+const snd={ok:()=>{tone(660,.15,'triangle');tone(880,.25,'triangle',.12)},no:()=>tone(200,.3,'sawtooth'),click:()=>tone(520,.08,'square',0,.07),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.14))};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+const ST=[
+ {n:'قصة متحركة',d:'غويفة تتعلّم ترتيب ملفاتها',i:'📖',k:'مفتاح الحكاية'},
+ {n:'التمهيد',d:'لعبة: ماذا أعرف عن الحاسوب؟',i:'🧠',k:'مفتاح التمهيد'},
+ {n:'مسابقة فردية',d:'٣ مستويات وشهادة تقدير',i:'🏆',k:'مفتاح التميّز'},
+ {n:'تعلّم تعاوني',d:'نرتّب المجلدات مع فريقي',i:'🤝',k:'مفتاح التعاون'},
+ {n:'الولاء للوطن',d:'سلطنة عُمان في مجلداتي',i:'🇴🇲',k:'مفتاح الولاء'}];
+const done=[0,0,0,0,0];
+function home(){const g=$('#grid');g.innerHTML=ST.map((s,i)=>`<button class="st s${i+1}${done[i]?' done':''}" data-s="${i+1}"><span class="no">${i+1}</span><span class="kk">🔑</span><span class="ic">${s.i}</span><span class="tt">${s.n}</span><span class="ds">${s.d}</span></button>`).join('');
+ g.querySelectorAll('.st').forEach(b=>b.onclick=()=>{snd.click();go(+b.dataset.s)});
+ document.querySelectorAll('#keys span').forEach((s,i)=>s.classList.toggle('on',!!done[i]))}
+function go(n){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('#v'+n).classList.add('on');window.scrollTo(0,0);if(n&&INIT[n])INIT[n]($('#v'+n+' .body'));if(!n)home()}
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{snd.click();go(0)});
+$('#sayGoals').onclick=()=>say('أهداف الدرس: أعرّف الملف. أعرّف المجلد. أميّز بين الملف والمجلد. أنشئ مجلدًا وأختار له اسمًا مناسبًا. أنقل الملفات إلى المجلد المناسب.');
+
+/* celebration */
+let parts=[],raf;
+function confetti(){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;parts=[];const cols=['#ff7a59','#ffb800','#7c5cff','#1fb5a0','#e63946','#2bb3ff'];
+ for(let i=0;i<160;i++)parts.push({x:Math.random()*c.width,y:-Math.random()*c.height*.6,r:6+Math.random()*8,c:cols[i%6],vy:2+Math.random()*4,vx:-2+Math.random()*4});
+ let t=0;cancelAnimationFrame(raf);(function f(){x.clearRect(0,0,c.width,c.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++t<260)raf=requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function celebrate(i,msg,after){done[i]=1;snd.win();confetti();const all=done.every(Boolean);
+ $('#oe').textContent=all?'👑':'🔑';$('#ot').textContent=all?'أنت بطل الملفات والمجلدات!':'حصلتَ على «'+ST[i].k+'»!';$('#op').textContent=all?'جمعتَ المفاتيح الخمسة، أحسنت يا بطل! 🎊':msg;
+ $('#ov').classList.add('on');$('#ob').onclick=()=>{$('#ov').classList.remove('on');snd.click();(after||(()=>go(0)))();home()}}
+
+/* quiz engine */
+function runQuiz(box,qs,fin){let i=0,sc=0;(function r(){const q=qs[i];
+ box.innerHTML=`${q.lv?`<div class="lv ${q.c}">${q.lv}</div>`:''}<div class="prog">السؤال ${i+1} من ${qs.length}</div><h3 class="big">${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+ const bs=box.querySelectorAll('.opt');
+ bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);const ok=+b.dataset.k===q.a;if(ok){sc++;b.classList.add('good');snd.ok()}else{b.classList.add('bad');bs[q.a].classList.add('good');snd.no()}
+  const f=box.querySelector('.fb');f.innerHTML=`${ok?'🌟 أحسنت!':'💡 لا بأس!'} ${q.w||''}<br><button class="btn">${i<qs.length-1?'التالي ⬅️':'إنهاء ✅'}</button>`;
+  f.querySelector('button').onclick=()=>{snd.click();if(++i<qs.length)r();else fin(sc)}})})()}
+
+/* sort engine */
+function sortGame(box,items,fold,fin){let sel=null,left=items.length;
+ box.innerHTML=`<div class="pool">${items.map((x,i)=>`<button class="chip" data-i="${i}">${x.t}</button>`).join('')}</div><div class="fold">${fold.map((f,j)=>`<button class="fd" data-j="${j}"><span class="fi">${f.e}</span>${f.n}<div class="in"></div></button>`).join('')}</div><div class="fb">اضغط على الملف ثم اضغط على المجلد المناسب 👆</div>`;
+ const cs=box.querySelectorAll('.chip');
+ cs.forEach(c=>c.onclick=()=>{snd.click();cs.forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=+c.dataset.i});
+ box.querySelectorAll('.fd').forEach(d=>d.onclick=()=>{if(sel===null){box.querySelector('.fb').textContent='اختر ملفًا أولًا 👆';return}
+  if(items[sel].f===+d.dataset.j){snd.ok();d.querySelector('.in').innerHTML+=items[sel].t+'<br>';cs[sel].disabled=true;sel=null;if(--left===0){box.querySelector('.fb').innerHTML='🎉 رتّبتَ كل الملفات!<br><button class="btn go" id="fin">خذ مفتاحك 🔑</button>';$('#fin').onclick=fin}}
+  else{snd.no();d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}})}
+
+const INIT={};
+/* 1 story */
+const SC=[
+ {e:['🏫','🧒','🌴'],t:'في مدرسة ودام الغاف، ذهبت غويفة مع صديقاتها إلى معمل الحاسوب بكل حماس.'},
+ {e:['🧒','📄','🖼️','🎬','📄'],t:'كتبت غويفة موضوعًا، ورسمت لوحة، وصوّرت فيديو قصيرًا. فصارت ملفاتها كثيرة ومبعثرة على الشاشة!'},
+ {e:['😵','📄','🖼️','🎬'],t:'لم تجد غويفة رسمتها! قالت المعلمة: «الملف» وعاء يحفظ المعلومات: نصًّا أو صورة أو فيديو.'},
+ {e:['👩‍🏫','📁','✨'],t:'ثم قالت: «المجلد» حاوية تجمع الملفات المتشابهة لتبقى مرتبة. ننقر بالزر الأيمن ← جديد ← مجلد.'},
+ {e:['🧒','📁','🎉'],t:'أنشأت غويفة مجلدًا اسمه «مشروعي» ونقلت إليه ملفاتها، فوجدت كل شيء بسهولة. ما أجمل الترتيب!'}];
+INIT[1]=b=>{let i=0;(function r(){const s=SC[i];
+ b.innerHTML=`<div class="stage">${s.e.map((x,k)=>`<span class="fl" style="animation-delay:${k*.35}s;right:${6+k*(78/s.e.length)}%">${x}</span>`).join('')}</div><p class="big">${s.t}</p>
+ <div class="dots">${SC.map((_,k)=>k<=i?'🟠':'⚪').join(' ')}</div>
+ <div class="row"><button class="btn alt" id="sp">🔊 اسمع</button>${i>0?'<button class="btn alt" id="pv">➡️ السابق</button>':''}<button class="btn" id="nx">${i<SC.length-1?'التالي ⬅️':'انتهت القصة ✅'}</button></div>`;
+ snd.click();$('#sp').onclick=()=>say(s.t);if(i>0)$('#pv').onclick=()=>{i--;r()};
+ $('#nx').onclick=()=>{if(i<SC.length-1){i++;r()}else celebrate(0,'تعلّمتَ ما الملف وما المجلد مع غويفة.')}})()};
+
+/* 2 warm-up */
+INIT[2]=b=>{b.innerHTML=`<div class="card"><p class="big">💭 غويفة تريد أن تكتب وتحفظ وترتب عملها. هل نتذكر أجزاء الحاسوب؟</p><div class="row"><button class="btn" id="go">هيّا نلعب! 🎮</button></div></div>`;
+ $('#go').onclick=()=>runQuiz(b,[
+ {q:'أريد أن أكتب اسمي. أي جهاز أستخدم؟',o:['⌨️ لوحة المفاتيح','🖨️ الطابعة','🔊 السماعة'],a:0,w:'لوحة المفاتيح للكتابة.'},
+ {q:'أريد تحريك المؤشر على الشاشة. ماذا أستخدم؟',o:['🖥️ الشاشة','🖱️ الفأرة','🎧 سماعة الرأس'],a:1,w:'الفأرة تحرّك المؤشر.'},
+ {q:'أين أرى الأيقونات عند تشغيل الحاسوب؟',o:['🖼️ سطح المكتب','🔌 قابس الكهرباء','🧴 الحقيبة'],a:0,w:'سطح المكتب يعرض الأيقونات.'},
+ {q:'أريد طباعة ورقة على الورق. ماذا أستخدم؟',o:['🖨️ الطابعة','⌨️ لوحة المفاتيح','🖱️ الفأرة'],a:0,w:'الطابعة تطبع على الورق.'}],
+ sc=>{b.innerHTML=`<div class="card row"><p class="big">حصلتَ على ${sc} من 4 ${sc>=3?'⭐':'💪'}</p>${sc>=3?'<button class="btn go" id="k">خذ مفتاحك 🔑</button>':'<button class="btn" id="k">حاول مرة أخرى 🔁</button>'}</div>`;
+ $('#k').onclick=()=>sc>=3?celebrate(1,'أنتَ جاهز لتعلّم الملفات والمجلدات!'):INIT[2](b)})};
+
+/* 3 contest */
+const Q=[
+ {lv:'المستوى ١: سهل 🟢',c:'e',q:'أي رمز يدل على «مجلد»؟',o:['📁','📄','🎬'],a:0,w:'المجلد يشبه الحقيبة التي تحمل الملفات.'},
+ {lv:'المستوى ١: سهل 🟢',c:'e',q:'صورة رحلتي المدرسية تُسمّى:',o:['مجلد','ملف','شاشة'],a:1,w:'الصورة ملف.'},
+ {lv:'المستوى ١: سهل 🟢',c:'e',q:'نستخدم المجلد من أجل:',o:['تنظيم الملفات','إطفاء الحاسوب','رفع الصوت'],a:0,w:'المجلد يجمع الملفات المتشابهة.'},
+ {lv:'المستوى ٢: متوسط 🟡',c:'m',q:'لإنشاء مجلد جديد ننقر بالزر الأيمن ثم:',o:['جديد ← مجلد','حذف','إعادة تشغيل'],a:0,w:'جديد ← مجلد.'},
+ {lv:'المستوى ٢: متوسط 🟡',c:'m',q:'أنسب اسم لمجلد واجبات الرياضيات:',o:['س123','واجبات الرياضيات','شيء'],a:1,w:'الاسم الواضح يساعدنا على إيجاد الملف.'},
+ {lv:'المستوى ٢: متوسط 🟡',c:'m',q:'أي مما يلي «ملف» وليس «مجلدًا»؟',o:['مجلد الصور','مجلد الفيديو','رسمة_النخلة.jpg'],a:2,w:'الرسمة ملف صورة.'},
+ {lv:'المستوى ٣: صعب 🔴',c:'h',q:'مجلد داخل مجلد آخر يسمّى:',o:['مجلد فرعي','ملف نصي','سطح المكتب'],a:0,w:'مثل مجلد «الرياضيات» داخل «المدرسة».'},
+ {lv:'المستوى ٣: صعب 🔴',c:'h',q:'ما نوع الملف «تقرير.docx»؟',o:['صورة','مستند كتابة (وورد)','فيديو'],a:1,w:'docx تدل على مستند وورد.'},
+ {lv:'المستوى ٣: صعب 🔴',c:'h',q:'لنقل ملف إلى مجلد آخر نستخدم:',o:['قص ثم لصق','فتح ثم إغلاق','تكبير ثم تصغير'],a:0,w:'قص ثم لصق ينقل الملف.'}];
+INIT[3]=b=>{b.innerHTML=`<div class="card row"><p class="big">اكتب اسمك لتحصل على شهادتك 🎓</p><input id="nm" placeholder="اسم الطالب/ـة" maxlength="30"><button class="btn" id="st">ابدأ المسابقة 🚀</button></div>`;
+ $('#st').onclick=()=>{const name=$('#nm').value.trim()||'البطل المتميّز';snd.click();
+ runQuiz(b,Q,sc=>{const ok=sc>=5;
+  b.innerHTML=`<div class="cert"><div style="font-size:80px">🏆</div><h2>شهادة تقدير</h2><p class="big">تُمنح هذه الشهادة إلى</p><div class="nm">${name.replace(/</g,'')}</div><p class="big">لإتمامه مسابقة «الملفات والمجلدات» بنتيجة ${sc} من 9</p><div style="font-size:50px">${sc>=8?'⭐⭐⭐':sc>=5?'⭐⭐':'⭐'}</div><p>مدرسة ودام الغاف • الصف الخامس</p></div>
+  <div class="row"><p class="big">${ok?'ممتاز! 🎉':'حاول مرة أخرى لتحصل على المفتاح 💪'}</p><button class="btn alt" id="rt">🔁 أعد المسابقة</button><button class="btn go" id="hm">🏠 الخريطة</button></div>`;
+  $('#rt').onclick=()=>INIT[3](b);$('#hm').onclick=()=>go(0);
+  if(ok)celebrate(2,'أكملتَ المسابقة ونلتَ الشهادة!',()=>{})})}};
+
+/* 4 cooperative */
+INIT[4]=b=>{b.innerHTML=`<div class="card"><p class="big">👥 كوّنوا فريقًا من ٤ طلاب ووزّعوا الأدوار:</p><div class="roles"><div>👑 القائد: ينظّم الحوار</div><div>✍️ الكاتب: يدوّن الإجابة</div><div>🖱️ المنفّذ: يضغط على الشاشة</div><div>🎤 المتحدث: يعرض النتيجة</div></div>
+ <p class="big">💬 ناقشوا: لماذا نختار أسماءً واضحة للمجلدات؟ ثم رتّبوا الملفات معًا.</p></div><div id="sg"></div>`;
+ sortGame($('#sg'),[
+  {t:'📄 واجب العلوم',f:0},{t:'📄 تقرير القراءة',f:0},{t:'🖼️ لوحة الألوان',f:1},{t:'🖼️ رسمة قلعة نزوى',f:1},{t:'📷 صورة يوم الرياضة',f:2},{t:'🎬 فيديو حفل المدرسة',f:2}],
+  [{e:'📚',n:'مجلد الدراسة'},{e:'🎨',n:'مجلد الفنون'},{e:'🏅',n:'مجلد الأنشطة'}],
+  ()=>celebrate(3,'عمل فريقكم رائع!'))};
+
+/* 5 loyalty */
+INIT[5]=b=>{b.innerHTML=`<svg class="flag" id="fl" viewBox="0 0 300 150" role="img" aria-label="علم سلطنة عُمان">
+ <rect width="300" height="50" fill="#fff"/><rect y="50" width="300" height="50" fill="#db161b"/><rect y="100" width="300" height="50" fill="#008000"/><rect width="80" height="150" fill="#db161b"/>
+ <g transform="translate(10,6) scale(.6)" stroke="#fff" fill="none" stroke-linecap="round">
+  <g stroke-width="4"><line x1="18" y1="22" x2="82" y2="78"/><line x1="82" y1="22" x2="18" y2="78"/></g>
+  <g stroke-width="4"><line x1="62" y1="73" x2="74" y2="59"/><line x1="38" y1="73" x2="26" y2="59"/></g>
+  <path d="M50 12 Q68 40 55 64 L45 64 Q50 38 50 12Z" fill="#fff" stroke="none"/><rect x="45" y="64" width="10" height="14" rx="3" fill="#fff" stroke="none"/>
+  <path d="M24 82 Q50 98 76 82" stroke-width="4"/><circle cx="50" cy="90" r="4" fill="#fff" stroke="none"/></g></svg>
+ <p class="row sub">👆 اضغط على العلم لتسمع لحنًا</p>
+ <div class="card"><p class="big">🇴🇲 في علم سلطنة عُمان شعار فيه <b>خنجر</b> و<b>سيفان متقاطعان</b>. الأبيض للسلام، والأحمر للدفاع عن الوطن، والأخضر للخير والنماء.</p><div class="row"><button class="btn alt" id="sy">🔊 اسمع</button></div></div>
+ <p class="big">📁 رتّب ملفاتك في مجلد «وطني عُمان»:</p><div id="sg"></div>`;
+ $('#fl').onclick=()=>[392,392,523,523,659,784].forEach((f,i)=>tone(f,.3,'triangle',i*.22));
+ $('#sy').onclick=()=>say('في علم سلطنة عمان شعار فيه خنجر وسيفان متقاطعان. الأبيض للسلام، والأحمر للدفاع عن الوطن، والأخضر للخير والنماء.');
+ sortGame($('#sg'),[
+  {t:'🖼️ صورة العلم',f:0},{t:'🎵 النشيد الوطني',f:0},{t:'🏰 صورة قلعة نزوى',f:0},{t:'🎮 لعبة السباق',f:1},{t:'🎬 فيديو كرتون',f:1}],
+  [{e:'🇴🇲',n:'وطني عُمان'},{e:'🎲',n:'ألعابي'}],
+  ()=>celebrate(4,'حبّ الوطن يبدأ بالاعتزاز برموزه. عاشت عُمان!'))};
+home();
+</script>
+</body>
+</html>
