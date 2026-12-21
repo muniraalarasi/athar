@@ -58,7 +58,8 @@ window.CARD=d=>{
    <section class="box"><h2><span class="i">🎯</span>أهداف الدرس</h2><ul>${li(d.goals)}</ul></section>
    <section class="box"><h2><span class="i">🔤</span>مفردات الدرس</h2><div class="chips">${(d.vocab||[]).map(v=>"<span>"+esc(v)+"</span>").join("")}</div>
      ${d.tools?`<h2 style="margin-top:12px"><span class="i">🧰</span>الأدوات</h2><p style="margin:0">${esc(d.tools)}</p>`:""}</section>
-   <section class="box warm full"><h2><span class="i">✨</span>التمهيد (3–5 دقائق)</h2><p style="margin:0">${esc(d.warm)}</p></section>
+   ${d.prior?`<section class="box full" style="background:#eef4ff;border-color:#cfdcf5"><h2><span class="i">🧠</span>التعلم القبلي</h2><p style="margin:0">${esc(d.prior)}</p></section>`:""}
+   <section class="box warm full"><h2><span class="i">✨</span>التمهيد (3–5 دقائق)${d.prior?" · من دليل المعلم":""}</h2><p style="margin:0">${esc(d.warm)}</p></section>
    <section class="box steps full"><h2><span class="i">🪜</span>خطوات تنفيذ الدرس</h2><ol>${li(d.steps)}</ol></section>
    <section class="box act full"><h2><span class="i">💻</span>النشاط العملي على الجهاز</h2><p style="margin:0">${esc(d.act)}</p></section>
    <section class="box exit"><h2><span class="i">🎟️</span>تذكرة الخروج</h2><ol>${li(d.exit)}</ol></section>

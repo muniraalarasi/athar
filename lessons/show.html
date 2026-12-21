@@ -195,6 +195,7 @@ function build(){
   S.push({cls:"cover",read:D.title,html:`<img class="lg" src="../img/logo-512.png" alt=""><span class="badge">${esc(D.badge||"")}</span><h1>${esc(D.title)}</h1><div class="unit">${D.unit?"الوحدة: "+esc(D.unit):""}</div><button class="go" data-next>ابدأ الدرس ←</button>`});
   // 2 goals (split if long)
   chunk(D.goals||[],5).forEach((part,pi,all)=>S.push({read:"أهداف الدرس. "+part.join(". "),html:head("🎯","أهداف الدرس"+(all.length>1?" ("+AR(pi+1)+"/"+AR(all.length)+")":""),"في نهاية الدرس سأكون قادرًا/ة على:")+`<div class="body"><ul class="list">${part.map((g,i)=>`<li class="f"><span class="n">${AR(pi*5+i+1)}</span><span>${esc(g)}</span></li>`).join("")}</ul></div>`}));
+  if(D.prior)S.push({read:"التعلم القبلي. "+D.prior,html:head("🧠","التعلم القبلي","ماذا نعرف من قبل؟")+`<div class="body"><div class="panel warm"><div class="big">${esc(D.prior)}</div></div><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="mini alt" data-act="pick">🎲 من يذكّرنا؟</button><button class="mini" data-timer="2">⏱️ دقيقتان</button></div></div>`});
   // 3 vocab
   if((D.vocab||[]).length)S.push({read:"مفردات الدرس. "+D.vocab.join("، "),html:head("🔤","مفردات الدرس","المس/ي البطاقة لتسمعها، ثم اشرحها بكلماتك")+`<div class="body"><div class="vgrid">${D.vocab.map(v=>`<div class="vcard" data-say="${esc(v)}">${esc(v)}<small>🔊 المس/ي للاستماع</small></div>`).join("")}</div><div style="margin-top:22px;display:flex;gap:12px"><button class="mini g" data-act="vrand">🎲 مفردة عشوائية + طالب يشرحها</button></div></div>`});
   // 4 warm-up
