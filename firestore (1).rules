@@ -41,6 +41,8 @@ service cloud.firestore {
     // مشاركات المعلمين: يقرؤها من سجّل دخوله، ويكتب كل شخص في مستنده فقط
     match /profiles/{uid}   { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
     match /practices/{uid}  { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
+    // «جربته في صفي»: لكل معلم/ة وثيقة واحدة بالأعمال التي جرّبها؛ يقرؤها الجميع لعدّ التجارب
+    match /tried/{uid}      { allow read: if true; allow write: if isSelf(uid); }
     match /talk/{uid}       { allow read: if signedIn(); allow write: if isSelf(uid) || isOwner(); }
 
     // مُعين التقويم: سجلّ خاص لكل معلم/ة لا يقرؤه غيره، وملاحظات عامة مجهولة يقرؤها المسجّلون
